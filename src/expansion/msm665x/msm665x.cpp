@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <filesystem>
 
+#include "common/u8path.h"
 #include "log/log.h"
 #include "sound/sound.h"
 
@@ -62,7 +63,7 @@ void reset_params()
 
 void initialize(std::string rom_path_str)
 {
-	fs::path rom_path(rom_path_str);
+	fs::path rom_path = Common::u8_path(rom_path_str);
 	if (rom_path.has_parent_path())
 	{
 		rom_path = rom_path.parent_path();
@@ -72,12 +73,16 @@ void initialize(std::string rom_path_str)
 		rom_path = ".";
 	}
 	fs::path pcm_path = rom_path / "pcm";
-	if (!fs::is_directory(pcm_path)) return;
-	Log::debug("[MSM665] found pcm path %s", pcm_path.string().c_str());
+	//error_code forms throughout: an unreadable folder must not throw into the frontend
+	std::error_code ec;
+	if (!fs::is_directory(pcm_path, ec)) return;
+	Log::debug("[MSM665] found pcm path %s", Common::path_u8(pcm_path).c_str());
 
-	for (auto const& dir_entry : std::filesystem::directory_iterator(pcm_path))
+	for (auto it = fs::directory_iterator(pcm_path, ec); !ec && it != fs::directory_iterator(); it.increment(ec))
 	{
-		if (!dir_entry.is_regular_file() || dir_entry.path().extension().string() != ".wav") continue;
+		const fs::directory_entry& dir_entry = *it;
+		std::error_code file_ec;
+		if (!dir_entry.is_regular_file(file_ec) || dir_entry.path().extension() != ".wav") continue;
 		wavs.push_back(dir_entry.path());
 	}
 	std::sort(wavs.begin(), wavs.end());
@@ -167,11 +172,11 @@ void write8(uint32_t addr, uint8_t value)
 			if (index >= 0 && index < wavs.size())
 			{
 				Log::debug("[MSM665] Play sample %d", data);
-				Sound::wav_queue(wavs[index].string(), computed_volume * WAV_MIX_SCALE);
+				Sound::wav_queue(wavs[index], computed_volume * WAV_MIX_SCALE);
 			}
 			else
 			{
-				Log::warn("[MSM665] Sample %d out of range [1-%d]", index, wavs.size());
+				Log::warn("[MSM665] Sample %d out of range [1-%u]", data, (unsigned)wavs.size());
 			}
 		}
 		else

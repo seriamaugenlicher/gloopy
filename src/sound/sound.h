@@ -17,6 +17,7 @@ Game support notes:
 
 #pragma once
 #include <cstdint>
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -74,7 +75,7 @@ void render(int16_t* output, uint32_t stereo_frames);
 // Final mix level (headroom) of the synth engine; see MIX_LEVEL in loopysound.h
 void set_mix_level(float level);
 
-void wav_queue(std::string path, float volume);
+void wav_queue(const std::filesystem::path& path, float volume);
 void wav_stop();
 
 void save_state(SaveState::Snapshot& ss);

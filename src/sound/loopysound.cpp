@@ -63,6 +63,7 @@ UPD937_Core::UPD937_Core(std::vector<uint8_t> &rom_in, float synthesis_rate)
 	set_channel_configuration(false, false);
 
 	this->synthesis_rate = synthesis_rate;
+	clk2_div = (int)round(CLK2_DIVP * synthesis_rate);
 
 	midi_running_status = 0;
 	midi_param_count = 0;
@@ -276,7 +277,6 @@ void UPD937_Core::update_sample()
 {
 	// Clock the volume & pitch envelope generators
 	if ((sample_count % (384/4)) == 0) update_volume_envelopes();
-	int clk2_div = (int)round(CLK2_DIVP * synthesis_rate);
 	clk2_counter += CLK2_MUL;
 	if (clk2_counter >= clk2_div)
 	{

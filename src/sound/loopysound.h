@@ -140,6 +140,7 @@ private:
 
 	// Audio output state
 	float synthesis_rate;
+	int clk2_div;  // round(CLK2_DIVP * synthesis_rate), fixed for the session
 
 	// Midi parsing
 	int midi_status = 0;

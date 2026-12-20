@@ -6,7 +6,7 @@ corename = "Gloopy"
 categories = "Emulator"
 license = "GPLv3"
 permissions = ""
-display_version = "1.2.0"
+display_version = "1.3.0"
 
 # Hardware Information
 manufacturer = "Casio"
@@ -29,6 +29,7 @@ hw_render = "false"
 needs_fullpath = "false"
 disk_control = "false"
 is_experimental = "false"
+description = "Casio Loopy emulator, a hard fork of LoopyMSE adapted to libretro. Emulates the console with CPU, bus and video timing measured on real hardware, the seal sticker printer (saved as PNG or BMP), the Loopy Mouse and the Wanwan Aijou Monogatari expansion audio."
 
 # Firmware / BIOS
 firmware_count = 2

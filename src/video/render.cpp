@@ -87,6 +87,31 @@ static inline void write_display_color(int x, int y, uint16_t color)
 	write_color_raw(vdp.display_output, x, y, display_encode(color));
 }
 
+//dst[i] = src[i] wherever src[i] is not 0 (transparent), eight pixels at a time:
+//a byte's top bit survives ((b & 0x7F) + 0x7F) | b exactly when the byte is not
+//zero, and widening that bit to the whole byte gives the select mask. Byte-wise
+//throughout, so independent of byte order.
+static inline void copy_opaque(uint8_t* dst, const uint8_t* src, int n)
+{
+	constexpr uint64_t LOW7 = 0x7F7F7F7F7F7F7F7FULL;
+	constexpr uint64_t HIGH = 0x8080808080808080ULL;
+	int i = 0;
+	for (; i + 8 <= n; i += 8)
+	{
+		uint64_t s, d;
+		memcpy(&s, src + i, 8);
+		memcpy(&d, dst + i, 8);
+		uint64_t opaque = ((((s & LOW7) + LOW7) | s) & HIGH) >> 7;
+		uint64_t mask = opaque * 0xFF;
+		d = (s & mask) | (d & ~mask);
+		memcpy(dst + i, &d, 8);
+	}
+	for (; i < n; i++)
+	{
+		dst[i] = src[i] ? src[i] : dst[i];
+	}
+}
+
 static int get_bg_tile_size(int index)
 {
 	int tile_size = (index == 0) ? vdp.bg_ctrl.tile_size0 : vdp.bg_ctrl.tile_size1;
@@ -208,7 +233,18 @@ static void draw_bg(int index, int screen_y)
 	bool y_flip = false;
 	uint32_t char_row_bits = 0;
 
-	for (int screen_x = 0; screen_x < DISPLAY_WIDTH; screen_x++)
+	//The line is walked a tile at a time: everything fixed for a tile (descriptor,
+	//target screen, palette bits, flip) is settled once per run, and the pixel loop
+	//only fetches, tests for transparency and stores. A run ends where the tile does
+	//(the map's wrap point is always a tile boundary), at a scroll Y split, or at the
+	//end of the line.
+	const uint16_t palsel = vdp.bg_palsel[index];
+	uint8_t tile_row[64];
+	uint8_t pal_bits = 0;
+	const uint8_t* tile_mem = vdp.tile;
+	const uint32_t data_start = tilemap.data_start;
+	int screen_x = 0;
+	while (screen_x < DISPLAY_WIDTH)
 	{
 		while (screen_x >= next_split_x)
 		{
@@ -225,7 +261,7 @@ static void draw_bg(int index, int screen_y)
 		{
 			last_map_offs = map_offs;
 
-			memcpy(&descriptor, &vdp.tile[map_start + (map_offs << 1)], 2);
+			memcpy(&descriptor, &tile_mem[map_start + (map_offs << 1)], 2);
 			descriptor = Common::bswp16(descriptor);
 
 			tile_index = descriptor & 0x7FF;
@@ -240,49 +276,59 @@ static void draw_bg(int index, int screen_y)
 				tile_y = tile_size_mask - tile_y;
 			}
 			char_row_bits = char_row_offset(tile_index, split_rows, tile_y);
+
+			pal_bits = (uint8_t)(((palsel >> (pal_descriptor * 4)) & 0xF) << 4);
 		}
 
-		int tile_x = x & tile_size_mask;
+		int run_end = std::min(screen_x + tile_size - (x & tile_size_mask), next_split_x);
+		run_end = std::min(run_end, (int)DISPLAY_WIDTH);
+		uint8_t* dst = vdp.screens[screen_index];
+		const int flip_mask = x_flip ? tile_size_mask : 0;
+
+		//Decode the part of the tile's pixel row this run shows into final screen
+		//values (0 transparent), indexed by the column within the tile after
+		//flipping, eight columns at a time. A character column's offset has its low
+		//three bits clear, so its eight pixels follow on from one base.
+		int first_col = x & tile_size_mask;
+		int last_col = first_col + (run_end - screen_x) - 1;
 		if (x_flip)
 		{
-			tile_x = tile_size_mask - tile_x;
+			std::swap(first_col, last_col);
+			first_col = tile_size_mask - first_col;
+			last_col = tile_size_mask - last_col;
 		}
-
-		uint32_t offs = char_row_bits | char_col_offset(tile_index, tile_x);
-
-		uint8_t tile_data;
-		if (is_8bit)
+		for (int group = first_col & ~7; group <= last_col; group += 8)
 		{
-			tile_data = vdp.tile[(tilemap.data_start + (offs & 0xFFFF)) & 0xFFFF];
-		}
-		else
-		{
-			tile_data = vdp.tile[(tilemap.data_start + (offs >> 1)) & 0xFFFF];
-			if (tile_x & 0x1)
+			uint32_t base = char_row_bits | char_col_offset(tile_index, group);
+			uint8_t* out = tile_row + group;
+			if (is_8bit)
 			{
-				tile_data &= 0xF;
+				for (int k = 0; k < 8; k++)
+				{
+					out[k] = tile_mem[(data_start + ((base | k) & 0xFFFF)) & 0xFFFF];
+				}
 			}
 			else
 			{
-				tile_data >>= 4;
+				for (int k = 0; k < 8; k += 2)
+				{
+					//Even columns hold the high nibble
+					uint8_t pair = tile_mem[(data_start + ((base | k) >> 1)) & 0xFFFF];
+					uint8_t hi = pair >> 4, lo = pair & 0xF;
+					out[k] = hi ? (uint8_t)(hi | pal_bits) : 0;
+					out[k + 1] = lo ? (uint8_t)(lo | pal_bits) : 0;
+				}
 			}
 		}
 
-		//0 is transparent, no matter if it's 4-bit or 8-bit
-		if (!tile_data)
+		//0 is transparent, no matter if it's 4-bit or 8-bit. (copy_opaque measured
+		//slower here: runs are short, and its wide reads of bytes just decoded one
+		//at a time stall store forwarding.)
+		for (; screen_x < run_end; screen_x++, x++)
 		{
-			continue;
+			uint8_t data = tile_row[(x & tile_size_mask) ^ flip_mask];
+			dst[screen_x] = data ? data : dst[screen_x];
 		}
-
-		uint8_t output = tile_data;
-		if (!is_8bit)
-		{
-			uint16_t palsel = vdp.bg_palsel[index];
-			int pal = (palsel >> (pal_descriptor * 4)) & 0xF;
-			output |= pal << 4;
-		}
-
-		write_screen(screen_index, screen_x, output);
 	}
 }
 
@@ -435,17 +481,34 @@ static void draw_bitmap(int index, int y)
 	}
 	else if (!use_color_buffer)
 	{
-		for (int x = 0; x <= bm_cache_end; x++)
+		//A nibble's palette index: 0 stays transparent, the rest take the subpalette
+		uint8_t nibble_color[16];
+		nibble_color[0] = 0;
+		for (int i = 1; i < 16; i++)
+		{
+			nibble_color[i] = (uint8_t)(i | subpalette_bits);
+		}
+		const uint8_t* bitmap = vdp.bitmap;
+		int x = 0;
+		//Even data x holds the high nibble. From an even data x on, pixels come in
+		//pairs from one byte (the VRAM width is even, so a pair never straddles the
+		//wrap).
+		if ((scrollx & 1) && x <= bm_cache_end)
 		{
 			int data_x = ((x + scrollx) & width_mask) | split_x_bits;
-			uint8_t data = vdp.bitmap[((data_x >> 1) + row_base) & 0x1FFFF];
-			//Even x holds the high nibble
-			data = (data >> (((data_x & 0x1) ^ 0x1) << 2)) & 0xF;
-			if (data)
-			{
-				data |= subpalette_bits;
-			}
-			bm_cache_line[x] = data;
+			bm_cache_line[x++] = nibble_color[bitmap[((data_x >> 1) + row_base) & 0x1FFFF] & 0xF];
+		}
+		for (; x + 1 <= bm_cache_end; x += 2)
+		{
+			int data_x = ((x + scrollx) & width_mask) | split_x_bits;
+			uint8_t data = bitmap[((data_x >> 1) + row_base) & 0x1FFFF];
+			bm_cache_line[x] = nibble_color[data >> 4];
+			bm_cache_line[x + 1] = nibble_color[data & 0xF];
+		}
+		if (x <= bm_cache_end)
+		{
+			int data_x = ((x + scrollx) & width_mask) | split_x_bits;
+			bm_cache_line[x] = nibble_color[bitmap[((data_x >> 1) + row_base) & 0x1FFFF] >> 4];
 		}
 	}
 	else
@@ -482,25 +545,24 @@ static void draw_bitmap(int index, int y)
 	//Now draw the appropriate part of the cache line to the screen according to screenx
 	//visible_left/right are already clamped to [0, 255], so the screens can be
 	//written directly without write_screen's wrap/bounds handling
+	//The cache line is read from (x - screenx) & 0xFF on, so the visible span is
+	//at most two contiguous pieces of it: up to its end, then from its start
 	uint8_t* screen_a = vdp.screens[0];
 	uint8_t* screen_b = vdp.screens[1];
-	for (int x = visible_left; x <= visible_right; x++)
+	int x = visible_left;
+	while (x <= visible_right)
 	{
-		uint8_t data = bm_cache_line[(x - screenx) & 0xFF];
-		if (data == 0)
-		{
-			continue;
-		}
-
+		int cache_x = (x - screenx) & 0xFF;
+		int n = std::min(visible_right - x + 1, 256 - cache_x);
 		if (output_mode & 0x1)
 		{
-			screen_b[x] = data;
+			copy_opaque(screen_b + x, bm_cache_line + cache_x, n);
 		}
-
 		if (output_mode & 0x2)
 		{
-			screen_a[x] = data;
+			copy_opaque(screen_a + x, bm_cache_line + cache_x, n);
 		}
+		x += n;
 	}
 }
 
@@ -812,21 +874,61 @@ void reset()
 //transparent. A screen switched off at SCREEN_CTRL is black, which is how modes
 //0-3 treat it. Modes 4 and 5 treat an off top screen as transparent instead, and
 //check for that themselves.
-static inline uint16_t screen_a_color(int x)
+//
+//The blend settings are read once per line into a Blend, so the per-pixel loops work
+//from locals: stores into the display buffer could otherwise alias the VDP's
+//palette and backdrop arrays and force every setting to be re-read for every pixel.
+struct Blend
 {
-	return vdp.color_prio.output_screen_a ? read_screen(0, x) : 0;
+	const uint8_t* screen_a;
+	const uint8_t* screen_b;
+	const uint16_t* palette;
+	uint16_t backdrop_a, backdrop_b;
+	bool output_a, output_b, b_backdrop_only, subtract;
+};
+
+static inline Blend blend_state()
+{
+	Blend s;
+	s.screen_a = vdp.screens[0];
+	s.screen_b = vdp.screens[1];
+	s.palette = vdp.palette_cache;
+	s.backdrop_a = vdp.backdrops[0];
+	s.backdrop_b = vdp.backdrops[1];
+	s.output_a = vdp.color_prio.output_screen_a;
+	s.output_b = vdp.color_prio.output_screen_b;
+	s.b_backdrop_only = vdp.color_prio.screen_b_backdrop_only;
+	s.subtract = vdp.color_prio.blend_mode;
+	return s;
 }
 
-static inline uint16_t screen_b_color(int x)
+static inline uint16_t screen_a_color(const Blend& s, int x)
 {
-	return vdp.color_prio.output_screen_b ? read_screen(1, x) : 0;
+	if (!s.output_a) return 0;
+	uint8_t c = s.screen_a[x];
+	return c ? s.palette[c] : s.backdrop_a;
 }
 
-//Modes 0 and 1: per-channel add or subtract (CSUB), optionally halved, clamped
-static inline uint16_t color_math_pixel(int x, bool half)
+static inline uint16_t screen_b_color(const Blend& s, int x)
 {
-	uint16_t input_a = screen_a_color(x);
-	uint16_t input_b = screen_b_color(x);
+	if (!s.output_b) return 0;
+	uint8_t c = s.screen_b[x];
+	return (c && !s.b_backdrop_only) ? s.palette[c] : s.backdrop_b;
+}
+
+#if defined(_MSC_VER)
+#define ALWAYS_INLINE __forceinline
+#else
+#define ALWAYS_INLINE inline __attribute__((always_inline))
+#endif
+
+//Modes 0 and 1: per-channel add or subtract (CSUB), optionally halved, clamped.
+//Inlined by force: left as a call, it cost the colour-math modes a function call
+//per pixel.
+static ALWAYS_INLINE uint16_t color_math_pixel(const Blend& s, int x, bool half)
+{
+	uint16_t input_a = screen_a_color(s, x);
+	uint16_t input_b = screen_b_color(s, x);
 
 	int a_r = (input_a >> 10) & 0x1F;
 	int a_g = (input_a >> 5) & 0x1F;
@@ -838,7 +940,7 @@ static inline uint16_t color_math_pixel(int x, bool half)
 
 	int out_r, out_g, out_b;
 
-	if (vdp.color_prio.blend_mode)
+	if (s.subtract)
 	{
 		//Subtractive blending
 		out_r = a_r - b_r;
@@ -870,43 +972,43 @@ static inline uint16_t color_math_pixel(int x, bool half)
 //Modes 4 (B over A) and 5 (A over B). The top screen shows only where it drew a
 //layer; where it is transparent (or switched off) the bottom one shows, or black if
 //that is off. In mode 4 an SBCOL screen B covers A with its backdrop everywhere.
-static inline uint16_t overlay_pixel(int x, bool screen_b_on_top)
+static inline uint16_t overlay_pixel(const Blend& s, int x, bool screen_b_on_top)
 {
 	if (screen_b_on_top)
 	{
-		if (vdp.color_prio.output_screen_b && vdp.color_prio.screen_b_backdrop_only)
+		if (s.output_b && s.b_backdrop_only)
 		{
-			return vdp.backdrops[1];
+			return s.backdrop_b;
 		}
-		uint8_t b = vdp.screens[1][x];
-		bool b_drew = b && vdp.color_prio.output_screen_b && !vdp.color_prio.screen_b_backdrop_only;
-		return b_drew ? read_palette(b) : screen_a_color(x);
+		uint8_t b = s.screen_b[x];
+		bool b_drew = b && s.output_b && !s.b_backdrop_only;
+		return b_drew ? s.palette[b] : screen_a_color(s, x);
 	}
 
-	uint8_t a = vdp.screens[0][x];
-	bool a_drew = a && vdp.color_prio.output_screen_a;
-	return a_drew ? read_palette(a) : screen_b_color(x);
+	uint8_t a = s.screen_a[x];
+	bool a_drew = a && s.output_a;
+	return a_drew ? s.palette[a] : screen_b_color(s, x);
 }
 
 //The blend result for one pixel in 15bpp: what the display shows, and what
 //capture format 0 records. Hi-res has no single blended colour; the megadoc
 //defines its "blended output" as screen B alone.
-static uint16_t blended_pixel(int x)
+static uint16_t blended_pixel(const Blend& s, int x)
 {
 	switch (vdp.dispmode)
 	{
 	case 0x00:
-		return color_math_pixel(x, false);
+		return color_math_pixel(s, x, false);
 	case 0x01:
-		return color_math_pixel(x, true);
+		return color_math_pixel(s, x, true);
 	case 0x02:
-		return screen_a_color(x);
+		return screen_a_color(s, x);
 	case 0x03:
-		return screen_b_color(x);
+		return screen_b_color(s, x);
 	case 0x04:
-		return overlay_pixel(x, true);
+		return overlay_pixel(s, x, true);
 	case 0x05:
-		return overlay_pixel(x, false);
+		return overlay_pixel(s, x, false);
 	default:
 		return 0;
 	}
@@ -917,28 +1019,204 @@ static uint16_t blended_pixel(int x)
 static int seg_x0 = 0;
 static int seg_x1 = DISPLAY_WIDTH;
 
-static void draw_color_math(int y, bool half)
+//The display row for line y. Segments lie within [0, DISPLAY_WIDTH), so the mode
+//loops write it directly.
+static inline uint16_t* display_row(int y)
+{
+	return vdp.display_output.get() + (size_t)y * DISPLAY_WIDTH;
+}
+
+//The common case - both screens on, no SBCOL - from colour tables that carry each
+//screen's backdrop at index 0. They are rebuilt only when the palette or a
+//backdrop has changed since the last line (compared outright, so no write path
+//can leave them stale), which is rarely more than a few times a frame.
+//
+//"Spread" colours keep each 5-bit channel 10 bits apart (R at 20, G at 10, B at
+//0), so all three channels are added, subtracted and clamped in one integer:
+//  add:      the sum's bit 5 in a channel means it overflowed; that channel is
+//            saturated to 31 by OR-ing in (overflow - overflow >> 5)
+//  subtract: each channel of A gets a guard bit 5 before B is taken away; the
+//            guard survives exactly where A >= B, and the other channels clamp to 0
+//  halving:  a shift, after the clamp at 0, which equals color_math_pixel's
+//            arithmetic halving of a negative difference followed by its clamp;
+//            a halved sum never exceeds 31
+struct ColorCache
+{
+	bool valid = false;
+	uint16_t palette[256];
+	uint16_t backdrop_a, backdrop_b;
+	uint32_t spread_a[256], spread_b[256];
+	uint16_t encoded_palette[256], encoded_a[256], encoded_b[256];
+	//Screen B under SBCOL: its backdrop at every index
+	uint32_t spread_b_fill[256];
+	uint16_t encoded_b_fill[256];
+};
+
+static ColorCache color_cache;
+
+//A switched-off screen: black at every index
+static const uint32_t spread_black[256] = {};
+static const uint16_t encoded_black[256] = {};
+
+static constexpr uint32_t SPREAD_LOW5 = (0x1Fu << 20) | (0x1Fu << 10) | 0x1Fu;
+static constexpr uint32_t SPREAD_BIT5 = (0x20u << 20) | (0x20u << 10) | 0x20u;
+
+static inline uint32_t spread_color(uint16_t c)
+{
+	return ((uint32_t)((c >> 10) & 0x1F) << 20) | ((uint32_t)((c >> 5) & 0x1F) << 10) | (c & 0x1F);
+}
+
+//display_encode of a spread colour
+static inline uint16_t encode_spread(uint32_t c)
+{
+	return (uint16_t)(((c >> 9) & 0xF800) | ((c >> 4) & 0x07C0) | ((c >> 9) & 0x0020) | (c & 0x1F));
+}
+
+static const ColorCache& line_color_cache()
+{
+	ColorCache& c = color_cache;
+	if (c.valid && c.backdrop_a == vdp.backdrops[0] && c.backdrop_b == vdp.backdrops[1] &&
+		!memcmp(c.palette, vdp.palette_cache, sizeof(c.palette)))
+	{
+		return c;
+	}
+	c.valid = true;
+	memcpy(c.palette, vdp.palette_cache, sizeof(c.palette));
+	c.backdrop_a = vdp.backdrops[0];
+	c.backdrop_b = vdp.backdrops[1];
+	for (int i = 0; i < 256; i++)
+	{
+		uint32_t spread = spread_color(c.palette[i]);
+		c.spread_a[i] = c.spread_b[i] = spread;
+		c.encoded_palette[i] = c.encoded_a[i] = c.encoded_b[i] = display_encode(c.palette[i]);
+	}
+	c.spread_a[0] = spread_color(c.backdrop_a);
+	c.spread_b[0] = spread_color(c.backdrop_b);
+	c.encoded_a[0] = display_encode(c.backdrop_a);
+	c.encoded_b[0] = display_encode(c.backdrop_b);
+	std::fill(std::begin(c.spread_b_fill), std::end(c.spread_b_fill), c.spread_b[0]);
+	std::fill(std::begin(c.encoded_b_fill), std::end(c.encoded_b_fill), c.encoded_b[0]);
+	return c;
+}
+
+//What screen_a_color / screen_b_color give for each index, as table pointers
+static inline const uint32_t* spread_table_a(const Blend& s, const ColorCache& c)
+{
+	return s.output_a ? c.spread_a : spread_black;
+}
+
+static inline const uint32_t* spread_table_b(const Blend& s, const ColorCache& c)
+{
+	return !s.output_b ? spread_black : s.b_backdrop_only ? c.spread_b_fill : c.spread_b;
+}
+
+static inline const uint16_t* encoded_table_a(const Blend& s, const ColorCache& c)
+{
+	return s.output_a ? c.encoded_a : encoded_black;
+}
+
+static inline const uint16_t* encoded_table_b(const Blend& s, const ColorCache& c)
+{
+	return !s.output_b ? encoded_black : s.b_backdrop_only ? c.encoded_b_fill : c.encoded_b;
+}
+
+//Modes 0 and 1, one loop per combination so neither choice is re-made per pixel
+template <bool HALF, bool SUBTRACT>
+static void draw_color_math_loop(const uint8_t* screen_a, const uint32_t* colors_a,
+	const uint8_t* screen_b, const uint32_t* colors_b, uint16_t* row)
 {
 	for (int x = seg_x0; x < seg_x1; x++)
 	{
-		write_display_color(x, y, color_math_pixel(x, half));
+		uint32_t in_a = colors_a[screen_a[x]];
+		uint32_t in_b = colors_b[screen_b[x]];
+		uint32_t out;
+		if (SUBTRACT)
+		{
+			uint32_t diff = (in_a | SPREAD_BIT5) - in_b;
+			uint32_t keep = ((diff & SPREAD_BIT5) >> 5) * 0x1F;
+			out = diff & keep;
+		}
+		else
+		{
+			out = in_a + in_b;
+			if (!HALF)
+			{
+				uint32_t overflow = out & SPREAD_BIT5;
+				out = (out | (overflow - (overflow >> 5))) & SPREAD_LOW5;
+			}
+		}
+		if (HALF)
+		{
+			out = (out >> 1) & SPREAD_LOW5;
+		}
+		row[x] = encode_spread(out);
 	}
 }
 
+static void draw_color_math(int y, bool half)
+{
+	const Blend s = blend_state();
+	const ColorCache& c = line_color_cache();
+	const uint32_t* colors_a = spread_table_a(s, c);
+	const uint32_t* colors_b = spread_table_b(s, c);
+	uint16_t* row = display_row(y);
+	if (half)
+	{
+		s.subtract ? draw_color_math_loop<true, true>(s.screen_a, colors_a, s.screen_b, colors_b, row)
+			: draw_color_math_loop<true, false>(s.screen_a, colors_a, s.screen_b, colors_b, row);
+	}
+	else
+	{
+		s.subtract ? draw_color_math_loop<false, true>(s.screen_a, colors_a, s.screen_b, colors_b, row)
+			: draw_color_math_loop<false, false>(s.screen_a, colors_a, s.screen_b, colors_b, row);
+	}
+}
+
+//Modes 4 and 5, as overlay_pixel: the top screen's drawn pixels cover the other
+//screen's colour (its layers, its backdrop, or black when it is off). A top screen
+//that is switched off draws nothing, which reading it as an empty line gives; in
+//mode 4, screen B under SBCOL covers everything with its backdrop.
 static void draw_screen_overlay(int y, bool screen_b_on_top)
 {
+	static const uint8_t empty_line[DISPLAY_WIDTH] = {};
+	const Blend s = blend_state();
+	const ColorCache& c = line_color_cache();
+	uint16_t* row = display_row(y);
+
+	const uint8_t* top;
+	const uint8_t* under;
+	const uint16_t* under_colors;
+	if (screen_b_on_top)
+	{
+		bool b_covers = s.output_b && s.b_backdrop_only;
+		top = (s.output_b && !s.b_backdrop_only) ? s.screen_b : empty_line;
+		under = s.screen_a;
+		under_colors = b_covers ? c.encoded_b_fill : encoded_table_a(s, c);
+	}
+	else
+	{
+		top = s.output_a ? s.screen_a : empty_line;
+		under = s.screen_b;
+		under_colors = encoded_table_b(s, c);
+	}
+
 	for (int x = seg_x0; x < seg_x1; x++)
 	{
-		write_display_color(x, y, overlay_pixel(x, screen_b_on_top));
+		uint8_t t = top[x];
+		uint16_t top_color = c.encoded_palette[t];
+		uint16_t under_color = under_colors[under[x]];
+		row[x] = t ? top_color : under_color;
 	}
 }
 
 //Mode 2: screen A alone, screen B unused
 static void draw_screen_a_only(int y)
 {
+	const Blend s = blend_state();
+	uint16_t* row = display_row(y);
 	for (int x = seg_x0; x < seg_x1; x++)
 	{
-		write_display_color(x, y, screen_a_color(x));
+		row[x] = display_encode(screen_a_color(s, x));
 	}
 }
 
@@ -947,14 +1225,16 @@ static void draw_screen_a_only(int y)
 //mode's "blended output".
 static void draw_hires(int y)
 {
+	const Blend s = blend_state();
 	uint16_t* row = vdp.display_output_hires.get() + (size_t)y * HIRES_DISPLAY_WIDTH;
+	uint16_t* row_256 = display_row(y);
 	for (int x = seg_x0; x < seg_x1; x++)
 	{
-		uint16_t a = screen_a_color(x);
-		uint16_t b = screen_b_color(x);
+		uint16_t a = screen_a_color(s, x);
+		uint16_t b = screen_b_color(s, x);
 		row[x * 2] = display_encode(a);
 		row[x * 2 + 1] = display_encode(b);
-		write_display_color(x, y, b);
+		row_256[x] = display_encode(b);
 	}
 	vdp.line_is_hires[y] = 1;
 	vdp.frame_has_hires = true;
@@ -978,9 +1258,12 @@ static void display_capture(int y)
 		//The blended output as displayed, backdrops included, in 15bpp (screen B
 		//alone in hi-res), from the same helpers as the display
 		report_once(RARE_CAPTURE_BLENDED, "scanline capture of the blended output (format 0) in use");
-		for (int x = seg_x0; x < seg_x1; x++)
 		{
-			capture_buffer_15bpp[x] = Common::bswp16(blended_pixel(x) & 0x7FFF);
+			const Blend s = blend_state();
+			for (int x = seg_x0; x < seg_x1; x++)
+			{
+				capture_buffer_15bpp[x] = Common::bswp16(blended_pixel(s, x) & 0x7FFF);
+			}
 		}
 		break;
 	case 1:

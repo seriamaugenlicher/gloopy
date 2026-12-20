@@ -18,10 +18,11 @@ static State state;
 
 void initialize(Config::CartInfo& info)
 {
-	state = {};
-
+	//The SRAM buffer is refilled in place, not replaced: on a reset (same size) it stays
+	//at the address the frontend was given by retro_get_memory_data, which it keeps
+	//using to write the .srm
 	state.rom = info.rom;
-	state.sram = info.sram;
+	state.sram.assign(info.sram.begin(), info.sram.end());
 
 	//Ensure that the ROM and SRAM are aligned to a 4 KB boundary
 	if (state.rom.size() & 0xFFF)

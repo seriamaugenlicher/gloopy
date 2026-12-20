@@ -4,7 +4,7 @@
 frontends. It is a fork of [LoopyMSE](https://github.com/LoopyMSE/LoopyMSE) by PSI and kasami,
 whose emulator and reverse engineering it is built on (see [`NOTICES.md`](NOTICES.md)).
 
-**Status:** version 1.2.0 runs the full commercial library. It is provided as-is, and
+**Status:** version 1.3.0 runs the full commercial library. It is provided as-is, and
 without warranty. It is GPL v3, so you are free to fork, rebuild and redistribute it.
 
 ## Features

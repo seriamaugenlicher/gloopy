@@ -3,7 +3,6 @@ INCFLAGS := -I$(CORE_DIR)/src \
 
 SOURCES_CXX := \
 	$(CORE_DIR)/libretro.cpp \
-	$(CORE_DIR)/src/common/bswp.cpp \
 	$(CORE_DIR)/src/core/cart.cpp \
 	$(CORE_DIR)/src/core/loopy_io.cpp \
 	$(CORE_DIR)/src/core/memory.cpp \

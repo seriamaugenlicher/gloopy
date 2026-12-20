@@ -3,6 +3,7 @@
 #include <core/sh2/peripherals/sh2_pfc.h>
 #include <core/sh2/sh2_bus.h>
 #include <core/sh2/sh2_local.h>
+#include <common/u8path.h>
 #include <log/log.h>
 #include <imgwriter/imgwriter.h>
 
@@ -129,7 +130,8 @@ static bool print_hook(uint32_t addr)
 	{
 		fs::path print_name = imagew::make_unique_name("loopyseal_");
 		print_name += imagew::image_extension(output_type);
-		fs::path print_path = fs::absolute(output_dir) / print_name;
+		std::error_code abs_ec;
+		fs::path print_path = fs::absolute(output_dir, abs_ec) / print_name;
 
 		if (pixel_format == 3)
 		{
@@ -180,11 +182,11 @@ static bool print_hook(uint32_t addr)
 
 		if (print_success)
 		{
-			Log::info("[Printer] saved print to %s", print_name.string().c_str());
+			Log::info("[Printer] saved print to %s", Common::path_u8(print_name).c_str());
 		}
 		else
 		{
-			Log::warn("[Printer] failed to open %s", print_name.string().c_str());
+			Log::warn("[Printer] failed to open %s", Common::path_u8(print_name).c_str());
 		}
 	}
 	else
@@ -235,11 +237,11 @@ void set_output_directory(const fs::path& dir)
 		if (!fs::is_directory(output_dir, ec))
 		{
 			Log::warn("[Printer] cannot use %s as the print directory; prints will fail",
-					  fs::absolute(output_dir).string().c_str());
+					  Common::path_u8(fs::absolute(output_dir, ec)).c_str());
 		}
 		else
 		{
-			Log::info("[Printer] prints will be saved to %s", fs::absolute(output_dir).string().c_str());
+			Log::info("[Printer] prints will be saved to %s", Common::path_u8(fs::absolute(output_dir, ec)).c_str());
 		}
 	}
 }

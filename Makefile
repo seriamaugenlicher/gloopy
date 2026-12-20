@@ -79,12 +79,16 @@ else ifneq (,$(findstring win,$(platform)))
    TARGET := $(OUTDIR)/$(TARGET_NAME)_libretro.dll
    # Fully static, or the posix MinGW runtime leaves an import of libwinpthread-1.dll
    SHARED := -shared -static -Wl,--no-undefined -Wl,--version-script=link.T
-   ifneq ($(findstring MINGW,$(shell uname -s))$(findstring MSYS,$(shell uname -s)),)
-      CC ?= gcc
-      CXX ?= g++
-   else
-      CC = x86_64-w64-mingw32-gcc
-      CXX = x86_64-w64-mingw32-g++
+   # A compiler given on the command line or in the environment wins (the libretro
+   # build-bot passes CC/CXX as environment variables, e.g. i686-w64-mingw32.static-g++);
+   # only make's built-in defaults are replaced. ?= would not do: CC always has a default.
+   ifeq ($(findstring MINGW,$(shell uname -s))$(findstring MSYS,$(shell uname -s)),)
+      ifeq ($(origin CC),default)
+         CC = x86_64-w64-mingw32-gcc
+      endif
+      ifeq ($(origin CXX),default)
+         CXX = x86_64-w64-mingw32-g++
+      endif
    endif
 
 # Generic fallback (static library, e.g. for consoles; untested)

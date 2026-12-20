@@ -14,6 +14,7 @@ Game support notes:
 - PC Collection title screen goes a bit fast and some sounds get stuck (timing issue?)
 */
 
+#include <common/u8path.h>
 #include <common/wordops.h>
 #include <core/timing.h>
 #include <log/log.h>
@@ -240,7 +241,7 @@ static void buffer_callback(float* sample_buffer, uint32_t sample_count)
 //Minimal RIFF/WAVE reader for the expansion PCM files: PCM 8/16/24/32-bit
 //or 32-bit float, mono or stereo, any rate. Replaces SDL_LoadWAV.
 static bool load_wav_file(
-	const std::string& path, std::vector<uint8_t>& raw, int& channels, int& rate, int& bits, bool& is_float
+	const std::filesystem::path& path, std::vector<uint8_t>& raw, int& channels, int& rate, int& bits, bool& is_float
 )
 {
 	std::ifstream file(path, std::ios::binary);
@@ -248,6 +249,13 @@ static bool load_wav_file(
 	{
 		return false;
 	}
+
+	//Chunk sizes are checked against what is left of the file, so a damaged header
+	//cannot ask for gigabytes
+	file.seekg(0, std::ios::end);
+	const uint64_t file_size = (uint64_t)file.tellg();
+	file.seekg(0, std::ios::beg);
+	auto remaining = [&]() { return file_size - (uint64_t)file.tellg(); };
 
 	char riff[12];
 	file.read(riff, 12);
@@ -268,9 +276,11 @@ static bool load_wav_file(
 
 		if (!memcmp(chunk_hdr, "fmt ", 4))
 		{
+			if (chunk_size < 16 || chunk_size > 1024 || chunk_size > remaining()) return false;
 			std::vector<uint8_t> fmt(chunk_size);
 			file.read((char*)fmt.data(), chunk_size);
-			if (chunk_size < 16) return false;
+			if (!file.good()) return false;
+			file.seekg(chunk_size & 1, std::ios::cur);
 			memcpy(&format_tag, &fmt[0], 2);
 			uint16_t ch;
 			uint32_t sr;
@@ -290,8 +300,10 @@ static bool load_wav_file(
 		}
 		else if (!memcmp(chunk_hdr, "data", 4))
 		{
-			raw.resize(chunk_size);
-			file.read((char*)raw.data(), chunk_size);
+			//A data chunk running past the end of the file is common; take what is there
+			raw.resize((size_t)std::min<uint64_t>(chunk_size, remaining()));
+			file.read((char*)raw.data(), raw.size());
+			raw.resize((size_t)file.gcount());
 			break;
 		}
 		else
@@ -306,6 +318,8 @@ static bool load_wav_file(
 	if (is_float && bits != 32) return false;
 	if (!is_float && bits != 8 && bits != 16 && bits != 24 && bits != 32) return false;
 	if (channels != 1 && channels != 2) return false;
+	//The resampler divides by the rate and allocates in proportion to output/rate
+	if (rate < 1000 || rate > 384000) return false;
 	return true;
 }
 
@@ -340,7 +354,7 @@ static inline float wav_sample_to_float(const uint8_t* raw, size_t index, int bi
 	return (raw[index] - 128) / 128.f;
 }
 
-void wav_queue(std::string path, float volume)
+void wav_queue(const std::filesystem::path& path, float volume)
 {
 	wav_volume = std::clamp(volume, 0.f, 1.f);
 
@@ -349,10 +363,10 @@ void wav_queue(std::string path, float volume)
 	bool is_float;
 	if (!load_wav_file(path, raw, channels, rate, bits, is_float))
 	{
-		Log::error("[Sound] WAV failed to load at %s", path.c_str());
+		Log::error("[Sound] WAV failed to load at %s", Common::path_u8(path).c_str());
 		return;
 	}
-	Log::debug("[Sound] WAV playing %s", path.c_str());
+	Log::debug("[Sound] WAV playing %s", Common::path_u8(path).c_str());
 
 	//Convert to interleaved stereo float at the output rate (linear resampling),
 	//appending to anything still queued (matches SDL_AudioStreamPut semantics)

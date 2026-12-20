@@ -23,11 +23,13 @@ this fork makes, and NOTICES.md for attribution.
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <exception>
 #include <fstream>
 #include <string>
 #include <vector>
 
 #include <common/bswp.h>
+#include <common/u8path.h>
 #include <core/cart.h>
 #include <core/config.h>
 #include <core/loopy_io.h>
@@ -51,7 +53,7 @@ this fork makes, and NOTICES.md for attribution.
 #endif
 
 #define CORE_NAME "Gloopy"
-#define CORE_VERSION "1.2.0" GIT_VERSION
+#define CORE_VERSION "1.3.0" GIT_VERSION
 
 static constexpr int AUDIO_FRAMES_PER_VIDEO_FRAME = Sound::SAMPLES_PER_FRAME;
 
@@ -471,10 +473,10 @@ static void apply_printer_option()
 	{
 		dir = !save_dir.empty() ? save_dir : system_dir;
 	}
-	config.emulator.image_save_directory = dir;
+	config.emulator.image_save_directory = Common::u8_path(dir);
 	if (game_loaded)
 	{
-		Printer::set_output_directory(dir);
+		Printer::set_output_directory(config.emulator.image_save_directory);
 	}
 }
 
@@ -577,7 +579,7 @@ static void apply_controller_choice()
 
 static bool read_file(const std::string& path, std::vector<uint8_t>& out)
 {
-	std::ifstream file(path, std::ios::binary);
+	std::ifstream file(Common::u8_path(path), std::ios::binary);
 	if (!file.is_open())
 	{
 		return false;
@@ -640,13 +642,20 @@ RETRO_API void retro_init(void)
 {
 	//LOOPY_DEBUG in the environment enables verbose core logging
 	Log::set_level(getenv("LOOPY_DEBUG") ? Log::VERBOSE : Log::INFO);
+}
 
+//Asked for at load, not in retro_init: a frontend may give each content its own save
+//directory (RetroArch's "sort saves by content directory"), known only once it is loaded
+static void read_frontend_directories()
+{
 	const char* dir = NULL;
+	system_dir.clear();
 	if (environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir)
 	{
 		system_dir = dir;
 	}
 	dir = NULL;
+	save_dir.clear();
 	if (environ_cb(RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY, &dir) && dir)
 	{
 		save_dir = dir;
@@ -699,12 +708,8 @@ RETRO_API void retro_set_controller_port_device(unsigned port, unsigned device)
 	(void)device;
 }
 
-RETRO_API void retro_reset(void)
+static void reset_game()
 {
-	if (!game_loaded)
-	{
-		return;
-	}
 
 	//Pick up any option changes made since the last load/reset
 	check_variables(false);
@@ -717,6 +722,29 @@ RETRO_API void retro_reset(void)
 
 	//The sound engine was just recreated; re-apply live audio options
 	check_variables(false);
+}
+
+//Nothing may throw across the libretro API: an exception escaping into the frontend
+//ends the whole process. These catch it at the boundary, log it, and carry on.
+static void log_exception(const char* where, const std::exception& e)
+{
+	Log::error("[libretro] %s failed: %s", where, e.what());
+}
+
+RETRO_API void retro_reset(void)
+{
+	if (!game_loaded)
+	{
+		return;
+	}
+	try
+	{
+		reset_game();
+	}
+	catch (const std::exception& e)
+	{
+		log_exception("reset", e);
+	}
 }
 
 static unsigned target_display_height()
@@ -832,7 +860,7 @@ static std::string timestamp_now()
 static void session_log_open(const struct retro_game_info* game)
 {
 	std::string path = debug_output_dir() + "/" + content_stem() + "_" + timestamp_now() + ".log";
-	session_log = fopen(path.c_str(), "w");
+	session_log = Common::fopen_u8(path, "w");
 	if (!session_log)
 	{
 		Log::warn("[libretro] could not open debug log %s", path.c_str());
@@ -872,19 +900,19 @@ static void dump_crash_state()
 	bool ok_state = !state.empty() && retro_serialize(state.data(), state.size());
 	if (ok_state)
 	{
-		std::ofstream(base + ".state", std::ios::binary).write((const char*)state.data(), state.size());
+		std::ofstream(Common::u8_path(base + ".state"), std::ios::binary).write((const char*)state.data(), state.size());
 	}
 	const void* wram = retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
 	size_t wram_size = retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM);
 	if (wram && wram_size)
 	{
-		std::ofstream(base + "_wram.bin", std::ios::binary).write((const char*)wram, wram_size);
+		std::ofstream(Common::u8_path(base + "_wram.bin"), std::ios::binary).write((const char*)wram, wram_size);
 	}
 	Log::error("[libretro] CPU ran into invalid code at %08X; saved %s.state%s and %s_wram.bin",
 			   SH2::Interpreter::unrecognized_first_pc, base.c_str(), ok_state ? "" : " (failed)", base.c_str());
 }
 
-RETRO_API void retro_run(void)
+static void run_frame()
 {
 	bool updated = false;
 	if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE, &updated) && updated)
@@ -939,6 +967,18 @@ RETRO_API void retro_run(void)
 	}
 }
 
+RETRO_API void retro_run(void)
+{
+	try
+	{
+		run_frame();
+	}
+	catch (const std::exception& e)
+	{
+		log_exception("frame", e);
+	}
+}
+
 RETRO_API size_t retro_serialize_size(void)
 {
 	if (!game_loaded)
@@ -966,7 +1006,15 @@ RETRO_API bool retro_serialize(void* data, size_t size)
 	}
 
 	SaveState::Snapshot ss;
-	System::save_state(ss);
+	try
+	{
+		System::save_state(ss);
+	}
+	catch (const std::exception& e)
+	{
+		log_exception("save state", e);
+		return false;
+	}
 	if (ss.size() > size)
 	{
 		Log::error("[libretro] save state exceeds reported size (%u > %u)", (unsigned)ss.size(), (unsigned)size);
@@ -985,9 +1033,34 @@ RETRO_API bool retro_unserialize(const void* data, size_t size)
 		return false;
 	}
 
-	SaveState::Snapshot ss;
-	ss.assign(data, size);
-	return System::load_state(ss);
+	//A state can only fail part-way through when it is cut short, and a complete one is
+	//never smaller than the size reported for this session. Only then is the machine
+	//saved first, so a failed load leaves it as it was rather than half-loaded; the
+	//every-frame loads of rewind and run-ahead pay nothing.
+	try
+	{
+		SaveState::Snapshot backup;
+		if (size < retro_serialize_size())
+		{
+			System::save_state(backup);
+		}
+
+		SaveState::Snapshot ss;
+		ss.assign(data, size);
+		if (System::load_state(ss))
+		{
+			return true;
+		}
+		if (backup.size() && !System::load_state(backup))
+		{
+			Log::error("[libretro] could not restore the machine after a failed state load");
+		}
+	}
+	catch (const std::exception& e)
+	{
+		log_exception("load state", e);
+	}
+	return false;
 }
 
 RETRO_API void retro_cheat_reset(void)
@@ -1074,7 +1147,7 @@ static bool load_bios_files()
 	return true;
 }
 
-RETRO_API bool retro_load_game(const struct retro_game_info* game)
+static bool load_game(const struct retro_game_info* game)
 {
 	if (!game || !game->data || game->size < 0x18)
 	{
@@ -1092,6 +1165,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	config = {};
 	serialize_size_cache = 0;
 	content_path = game->path ? game->path : "";
+	read_frontend_directories();
 
 	if (!load_bios_files())
 	{
@@ -1155,6 +1229,25 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
 	update_geometry_if_needed(Video::DISPLAY_WIDTH);
 
 	return true;
+}
+
+RETRO_API bool retro_load_game(const struct retro_game_info* game)
+{
+	try
+	{
+		return load_game(game);
+	}
+	catch (const std::exception& e)
+	{
+		log_exception("loading the game", e);
+		session_log_close();
+		if (game_loaded)
+		{
+			System::shutdown(config);
+			game_loaded = false;
+		}
+		return false;
+	}
 }
 
 RETRO_API bool retro_load_game_special(unsigned game_type, const struct retro_game_info* info, size_t num_info)

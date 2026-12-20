@@ -19,7 +19,10 @@ struct State
 	uint8_t ram[RAM_SIZE];
 };
 
-std::unique_ptr<State> state;
+//Allocated once and kept for the life of the core, so work RAM stays at one address
+//across a reset: the frontend keeps the pointer retro_get_memory_data gave it
+static std::unique_ptr<State> state_storage;
+static State* state;
 
 static void map_pagetable(std::vector<uint8_t*>& table, uint8_t* data, uint32_t start, uint32_t size)
 {
@@ -34,7 +37,12 @@ static void map_pagetable(std::vector<uint8_t*>& table, uint8_t* data, uint32_t 
 
 void initialize(std::vector<uint8_t>& bios_rom)
 {
-	state = std::make_unique<State>();
+	if (!state_storage)
+	{
+		state_storage = std::make_unique<State>();
+	}
+	state = state_storage.get();
+	memset(state->ram, 0, RAM_SIZE);
 
 	memcpy(state->bios, bios_rom.data(), BIOS_SIZE);
 
