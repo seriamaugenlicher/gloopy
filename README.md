@@ -50,6 +50,12 @@ that is, putting them **next to your ROMs** works too.
 
 Without a usable main BIOS, content fails to load.
 
+**If content won't load:** check the MD5 of your files against the table (a file with the right
+name but a different MD5 is a different or bad dump), then check the folder. In RetroArch,
+**Information → Core Information** lists each BIOS file as present or missing; it only looks in
+the system folder itself, so files in `loopy/` or next to your ROMs show as missing even though
+Gloopy finds them.
+
 ## Controls
 
 ### Gamepad
@@ -102,6 +108,12 @@ only while booting.
 | Performance > Idle Loop Skip | enabled | Leave on: it makes the core 2–3x faster without changing how games play |
 | Performance > Frameskip | disabled | For hardware that cannot draw every frame |
 | Debugging > Debug Log File | disabled | A session log in the save folder, for homebrew authors. Restart required |
+
+## Problems
+
+Gloopy is provided as-is. [Issues](https://github.com/seriamaugenlicher/gloopy/issues) are open
+for bug reports, but they are not watched closely and may go unanswered. For BIOS trouble, see
+[BIOS](#bios) above.
 
 ## More
 

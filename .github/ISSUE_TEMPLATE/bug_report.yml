@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in Gloopy doesn't work as it should.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gloopy is provided as-is. Issues are open, but they are not watched closely and may go
+        unanswered. A clear report still helps anyone who forks or picks up the core.
+
+        **Content won't load, or no sound?** That is nearly always the BIOS: see the
+        [BIOS section of the README](https://github.com/seriamaugenlicher/gloopy#bios).
+
+        Please don't attach or link ROMs or BIOS files.
+  - type: checkboxes
+    id: bios
+    attributes:
+      label: BIOS
+      options:
+        - label: My `loopy_bios.bin` matches the MD5 in the README (`d527e3ed1bf9bd0661154c202a65c5bd`).
+          required: true
+        - label: I have `loopy_soundbios.bin` with the README's MD5 (`c0f1c899c9ca098663d046d60779711d`).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Which game, and where in it (for example "title screen", "after the first level").
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Device and operating system
+      description: For example "Windows 11 PC", "Steam Deck", "Anbernic RG35XX with muOS 2410".
+    validations:
+      required: true
+  - type: input
+    id: frontend
+    attributes:
+      label: Frontend and Gloopy version
+      description: For example "RetroArch 1.22.2, Gloopy 1.3.0". RetroArch shows the core version under Information > Core Information.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Core options changed from the defaults
+      description: Input Device, Refresh Rate and so on. Leave empty if none.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Optional. A RetroArch log with logging enabled, or the Debug Log File from the core options.
+      render: text
