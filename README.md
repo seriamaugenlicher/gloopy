@@ -36,7 +36,9 @@ The Loopy cannot boot without its BIOS. **No BIOS is included — you must suppl
 | `loopy_bios.bin` | 32,768 bytes | **Yes** | `8C57FF9F` | `d527e3ed1bf9bd0661154c202a65c5bd` |
 | `loopy_soundbios.bin` | 524,288 bytes | No, but without it there is no sound | `8F51FA17` | `c0f1c899c9ca098663d046d60779711d` |
 
-The filenames are exact (and case-sensitive outside Windows). Put the files in your
+The filenames are exact (and case-sensitive outside Windows). They differ from LoopyMSE's
+`bios.bin` and `soundbios.bin` on purpose: RetroArch's system folder is shared by every core, so
+generic names would collide. If your files came from LoopyMSE, rename them. Put the files in your
 frontend's **system** folder, or in a `loopy/` folder inside it. If you are not sure where
 that is, putting them **next to your ROMs** works too.
 
