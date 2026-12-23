@@ -23,7 +23,7 @@ RAMPS_AT, VOLUME_AT, PITCH_AT = 0x1000, 0x1400, 0x1600
 INSTRUMENTS_AT, INSTRUMENTS = 0x2200, 110
 KEYMAPS_AT = 0x3da0
 VOICES_AT = 0x4800
-TUNING_AT, LOUDNESS_AT = 0x7000, 0x7a80         # or later, if the tables before need it
+TABLES_END = 0xc000             # the MiSTer core reads no tables past here
 LOWEST_KEY, HIGHEST_KEY = 36, 96
 
 
@@ -146,10 +146,11 @@ def main():
     entries = list(dict.fromkeys((v[0], v[1]) for v in voices))
     keymaps = list(dict.fromkeys(keymap(i['zones']) for i in instruments))
     voices_end = VOICES_AT+len(voices)*6
-    tuning_at = max(TUNING_AT, round_up(voices_end))
-    loudness_at = max(LOUDNESS_AT, round_up(tuning_at+len(tunings)*32))
-    entries_at = round_up(loudness_at+len(curves)*64)
-    samples_at = round_up(entries_at+len(entries)*10)
+    entries_at = round_up(INSTRUMENTS_AT+INSTRUMENTS*4)
+    tuning_at = round_up(voices_end)
+    loudness_at = tuning_at+len(tunings)*32
+    samples_at = loudness_at+len(curves)*64
+    assert entries_at+len(entries)*10 <= KEYMAPS_AT and samples_at <= TABLES_END
     tables = VOICES_AT, tuning_at, loudness_at, entries_at, 0
     put(0, struct.pack('<5H', *(at//32 for at in tables)))
     put(KEYMAPS_AT, b''.join(keymaps))
@@ -160,9 +161,8 @@ def main():
     with ProcessPoolExecutor() as workers:
         whole = [item for item in recipes.items() if item[1].get('kind') != 'part']
         waves = dict(workers.map(make_wave, whole, chunksize=4))
-    gaps = [(10, RAMPS_AT), (INSTRUMENTS_AT+INSTRUMENTS*4, KEYMAPS_AT),
-            (KEYMAPS_AT+len(keymaps)*32, VOICES_AT), (voices_end, tuning_at),
-            (tuning_at+len(tunings)*32, loudness_at), (entries_at+len(entries)*10, samples_at)]
+    gaps = [(10, RAMPS_AT), (entries_at+len(entries)*10, KEYMAPS_AT),
+            (KEYMAPS_AT+len(keymaps)*32, VOICES_AT), (voices_end, tuning_at)]
     addresses, free_at, places = fill_gaps(gaps, waves), samples_at, {}
     for name, (samples, start) in waves.items():
         if name not in addresses:

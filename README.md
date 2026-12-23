@@ -126,8 +126,8 @@ only while booting.
 ## For other Loopy emulators
 
 You're welcome to include Gloopy's built-in BIOS files, which are released under CC0 1.0. Download
-`gloopy-bios-files.zip` from the release page. They are the same size as the originals, but have
-only been tested in Gloopy.
+`gloopy-bios-files.zip` from the release page. They are the same size as the originals, and have
+been tested in Gloopy and on the MiSTer core.
 
 I would appreciate it if you would provide them unmodified, but if you do modify them, please
 change the file names to avoid confusion.
