@@ -33,6 +33,9 @@ constexpr uint32_t fourcc(const char (&s)[5])
 class Snapshot
 {
 public:
+	//Set when a load failed because the state was made with a BIOS that is not available
+	bool needs_other_bios = false;
+
 	template <typename T>
 	void write(const T& value)
 	{

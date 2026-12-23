@@ -14,28 +14,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: x86_64
-            packages: ""
-            cxx: g++
-            optimize: "-O3 -flto -DNDEBUG"
-            optimize_ld: "-O3 -flto"
-          - arch: aarch64
-            packages: g++-aarch64-linux-gnu
-            cxx: aarch64-linux-gnu-g++
-            optimize: "-O3 -flto -mcpu=cortex-a53 -DNDEBUG"
-            optimize_ld: "-O3 -flto -mcpu=cortex-a53"
+        arch: [x86_64, aarch64]
+    env:
+      # zig sets which glibc the core is linked for, so it also loads on older
+      # systems (many ARM handhelds); the runner's own g++ would need its glibc
+      ZIG_NAME: zig-linux-x86_64-0.13.0
+      ZIG_SHA256: d45312e61ebcc48032b77bc4cf7fd6915c11fa16e4aad116b66c9468211230ea
     steps:
       - uses: actions/checkout@v4
-      - name: Install toolchain
-        if: matrix.packages != ''
-        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.packages }}
+      - name: Install zig
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/zig.tar.xz" \
+            "https://ziglang.org/download/0.13.0/$ZIG_NAME.tar.xz"
+          echo "$ZIG_SHA256  $RUNNER_TEMP/zig.tar.xz" | sha256sum -c
+          tar xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP"
       - name: Build
         run: |
-          make -j$(nproc) platform=unix BUILD_TAG=${{ matrix.arch }} \
-            CXX="${{ matrix.cxx }}" \
-            OPTIMIZE="${{ matrix.optimize }}" OPTIMIZE_LD="${{ matrix.optimize_ld }}"
-          mv dist/gloopy_libretro.so gloopy_libretro_linux_${{ matrix.arch }}.so
+          ZIG="$RUNNER_TEMP/$ZIG_NAME/zig" bash scripts/build-release.sh linux-${{ matrix.arch }}
+          mv dist/gloopy_libretro_linux_${{ matrix.arch }}.so .
+      - name: Check the oldest glibc it loads on
+        run: |
+          newest=$(readelf -V gloopy_libretro_linux_${{ matrix.arch }}.so |
+            grep -oE 'GLIBC_[0-9.]+' | sort -uV | tail -1)
+          echo "needs $newest"
+          [ "$(printf '%s\nGLIBC_2.28\n' "$newest" | sort -V | tail -1)" = GLIBC_2.28 ]
       - uses: actions/upload-artifact@v4
         with:
           name: gloopy_libretro_linux_${{ matrix.arch }}
@@ -118,7 +120,7 @@ jobs:
           path: gloopy_libretro_android_${{ matrix.abi }}.so
 
   # On a version tag, collect every platform's binary (macOS included — it can only
-  # be built here, not locally), package one zip per platform plus the source bundle,
+  # be built here, not locally), package one zip per platform, the BIOS files and the source bundle,
   # and create a DRAFT release. Draft means CI does all the building and packaging but
   # publishing stays a manual click.
   release:
@@ -153,6 +155,7 @@ jobs:
         run: |
           gh release create "${GITHUB_REF_NAME}" \
             dist/gloopy_libretro-*.zip dist/gloopy_libretro-*.zip.sha256 \
+            dist/gloopy-bios-files.zip dist/gloopy-bios-files.zip.sha256 \
             dist/gloopy-*-src.tar.gz dist/gloopy-*-src.tar.gz.sha256 \
             --draft \
             --title "Gloopy ${GITHUB_REF_NAME}" \

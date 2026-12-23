@@ -654,6 +654,12 @@ void UPD937_Core::prog_chg(int channel, int prog)
 	prog = midi_prog_to_bank(prog, 0);
 	// Update channel's instrument parameters
 	ch->instrument = prog;
+	load_instrument(ch);
+}
+
+void UPD937_Core::load_instrument(UPD937_ChannelState *ch)
+{
+	int prog = ch->instrument;
 	ch->partials_offset = read_rom_16(ptr_instdesc + prog * 4 + 0);
 	ch->keymap_no = read_rom_8(ptr_instdesc + prog * 4 + 2);
 	int flags = read_rom_8(ptr_instdesc + prog * 4 + 3);
@@ -1018,6 +1024,15 @@ void UPD937_Core::load_state(SaveState::Snapshot& ss)
 	ss.read(midi_in_sysex);
 }
 
+//After loading a state made with a different sound ROM: the notes in progress and the
+//channels' instrument parameters point into that ROM. Drop the notes and look the same
+//instruments up in this one.
+void UPD937_Core::reload_instruments()
+{
+	for (auto &voice : voices) voice = {};
+	for (int c = 0; c < 4; c++) load_instrument(&channels[c]);
+}
+
 void BiquadStereoFilter::save_state(SaveState::Snapshot& ss)
 {
 	ss.write_blob(x1, sizeof(x1));
@@ -1064,6 +1079,11 @@ void LoopySound::save_state(SaveState::Snapshot& ss)
 	ss.write(queue_read);
 	ss.write(midi_overflowed);
 	ss.write(last_enqueued_timestamp);
+}
+
+void LoopySound::reload_instruments()
+{
+	synth->reload_instruments();
 }
 
 void LoopySound::load_state(SaveState::Snapshot& ss)

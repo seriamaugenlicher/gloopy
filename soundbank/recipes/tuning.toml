@@ -1,0 +1,413 @@
+# Tuning curves. curves.py describes the fields (see `tuning`).
+#
+# Offsets are in cents and come in steps of 3.125; times are in steps of 8.192 ms.
+# "steady", "flat" and "sharp" stay where they are, "glide" moves once, "vibrato"
+# repeats. The last two have the name of the first instrument and key that use them.
+
+[glide-piano-36-left]
+cents = 0
+moves = [[3.125, 8]]
+
+[steady]
+cents = 0
+
+[flat-3]
+cents = -3.125
+
+[sharp-3]
+cents = 3.125
+
+[vibrato-soft-brass]
+cents = 0
+wait = 246
+moves = [[-31.25, 57], [31.25, 106], [0, 57]]
+repeat = 1
+
+[flat-6]
+cents = -6.25
+
+[vibrato-ensemble-synth-36-b-right]
+cents = 3.125
+wait = 492
+moves = [[-43.75, 49], [50, 98], [3.125, 49]]
+repeat = 1
+
+[sharp-6]
+cents = 6.25
+
+[vibrato-effects-36]
+cents = 1562.5
+moves = [[312.5, 344], [1562.5, 213]]
+repeat = 1
+
+[vibrato-effects-55]
+cents = 0
+moves = [[-31.25, 66]]
+repeat = 1
+
+[vibrato-effects-92-right]
+cents = 1406.25
+moves = [[156.25, 344], [1406.25, 213]]
+repeat = 1
+
+[vibrato-reed-e-piano-36-left]
+cents = 0
+wait = 410
+moves = [[-6.25, 49], [6.25, 90], [0, 49]]
+repeat = 1
+
+[glide-detuned-bell-36-left]
+cents = -6.25
+moves = [[9.375, 16], [-6.25, 25]]
+
+[glide-detuned-bell-36-right]
+cents = -28.125
+moves = [[34.375, 66], [3.125, 49]]
+
+[glide-detuned-bell-60-left]
+cents = -25
+moves = [[12.5, 41], [-6.25, 33]]
+
+[glide-detuned-bell-60-right]
+cents = -15.625
+moves = [[21.875, 41], [3.125, 33]]
+
+[glide-detuned-bell-72-left]
+cents = -18.75
+moves = [[6.25, 33], [-6.25, 25]]
+
+[glide-detuned-bell-72-right]
+cents = -9.375
+moves = [[15.625, 33], [3.125, 25]]
+
+[glide-detuned-bell-84-left]
+cents = -18.75
+moves = [[6.25, 25], [-6.25, 16]]
+
+[glide-detuned-bell-84-right]
+cents = -9.375
+moves = [[15.625, 25], [3.125, 16]]
+
+[vibrato-chime-ensemble-36-right]
+cents = -62.5
+moves = [[0, 41], [-6.25, 131], [6.25, 106], [0, 90]]
+repeat = 2
+
+[flat-9]
+cents = -9.375
+
+[vibrato-slow-wind]
+cents = 0
+wait = 573
+moves = [[9.375, 49], [-9.375, 98], [0, 49]]
+repeat = 1
+
+[vibrato-reed-vibrato]
+cents = 0
+wait = 655
+moves = [[6.25, 49], [-6.25, 90], [0, 49]]
+repeat = 1
+
+[vibrato-swell-brass-36-left]
+cents = -3.125
+wait = 328
+moves = [[-9.375, 16], [-21.875, 41], [-3.125, 49], [15.625, 49], [3.125, 41], [-3.125, 16]]
+repeat = 1
+
+[vibrato-swell-brass-36-right]
+cents = 0
+wait = 328
+moves = [[-6.25, 16], [-18.75, 41], [0, 49], [18.75, 49], [6.25, 41], [0, 16]]
+repeat = 1
+
+[vibrato-two-swell-brass]
+cents = 0
+wait = 246
+moves = [[-3.125, 33], [3.125, 57], [0, 33]]
+repeat = 1
+
+[glide-bent-bass-36]
+cents = 218.75
+moves = [[0, 115]]
+
+[glide-bent-bass-51]
+cents = 156.25
+moves = [[0, 82]]
+
+[glide-bent-bass-63]
+cents = 93.75
+moves = [[0, 41]]
+
+[glide-bent-bass-75]
+cents = -62.5
+moves = [[0, 25]]
+
+[glide-detuned-wind-36-left]
+cents = -6.25
+moves = [[3.125, 393], [-6.25, 393], [-3.125, 131], [-6.25, 131]]
+
+[glide-detuned-wind-36-right]
+cents = 6.25
+moves = [[15.625, 393], [6.25, 393], [9.375, 131], [6.25, 131]]
+
+[vibrato-quick-lead]
+cents = 0
+wait = 246
+moves = [[-15.625, 49], [15.625, 90], [0, 49]]
+repeat = 1
+
+[glide-vibrato-lead-36-right]
+cents = -187.5
+moves = [[0, 98]]
+
+[glide-growing-synth-36-right]
+cents = 156.25
+moves = [[0, 49]]
+
+[glide-growing-synth-52-right]
+cents = 156.25
+moves = [[0, 41]]
+
+[glide-growing-synth-64-right]
+cents = -156.25
+moves = [[0, 57]]
+
+[vibrato-bent-lead]
+cents = -375
+moves = [[-6.25, 123], [0, 16], [31.25, 57], [-31.25, 106], [0, 57]]
+repeat = 3
+
+[glide-hollow-organ]
+cents = 0
+moves = [[15.625, 66], [0, 66], [-9.375, 131], [0, 131]]
+
+[vibrato-moving-synth-36-left]
+cents = -3.125
+wait = 164
+moves = [[-18.75, 33], [12.5, 66], [-3.125, 33]]
+repeat = 1
+
+[vibrato-moving-synth-36-right]
+cents = 3.125
+wait = 164
+moves = [[-12.5, 33], [18.75, 66], [3.125, 33]]
+repeat = 1
+
+[flat-38]
+cents = -37.5
+
+[vibrato-bass-moving-synth-60-right]
+cents = -156.25
+moves = [[-6.25, 49], [0, 262], [-15.625, 115], [15.625, 66], [0, 57]]
+repeat = 3
+
+[vibrato-sweep-synth-36-left]
+cents = -6.25
+wait = 246
+moves = [[-37.5, 57], [25, 106], [-6.25, 57]]
+repeat = 1
+
+[vibrato-sweep-synth-36-right]
+cents = 3.125
+wait = 246
+moves = [[-28.125, 57], [34.375, 106], [3.125, 57]]
+repeat = 1
+
+[glide-bent-e-piano-36-left]
+cents = 37.5
+moves = [[-15.625, 115]]
+
+[glide-bent-e-piano-36-right]
+cents = 37.5
+moves = [[6.25, 66]]
+
+[glide-wavering-synth]
+cents = -218.75
+moves = [[0, 66]]
+
+[vibrato-buzz-effects-36-left]
+cents = -3.125
+moves = [[934.375, 2621], [-3.125, 156]]
+repeat = 1
+
+[vibrato-buzz-effects-36-right]
+cents = 3.125
+moves = [[940.625, 2621], [3.125, 156]]
+repeat = 1
+
+[vibrato-buzz-effects-60-left]
+cents = 1218.75
+moves = [[-31.25, 213], [1218.75, 213]]
+repeat = 1
+
+[vibrato-buzz-effects-60-right]
+cents = 1281.25
+moves = [[31.25, 213], [1281.25, 213]]
+repeat = 1
+
+[vibrato-sweep-effects-36-left]
+cents = 2187.5
+moves = [[2156.25, 8], [2218.75, 16], [2187.5, 8]]
+repeat = 1
+
+[vibrato-sweep-effects-36-right]
+cents = 2500
+moves = [[2468.75, 8], [2531.25, 16], [2500, 8]]
+repeat = 1
+
+[vibrato-sweep-effects-60-left]
+cents = 1875
+moves = [[1859.375, 8], [1890.625, 8], [1875, 8]]
+repeat = 1
+
+[vibrato-sweep-effects-60-right]
+cents = 2500
+moves = [[2484.375, 8], [2515.625, 8], [2500, 8]]
+repeat = 1
+
+[vibrato-sweep-effects-84-left]
+cents = 1250
+moves = [[1203.125, 8], [1296.875, 16], [1250, 8]]
+repeat = 1
+
+[vibrato-sweep-effects-84-right]
+cents = 2500
+moves = [[2453.125, 8], [2546.875, 16], [2500, 8]]
+repeat = 1
+
+[glide-one-shot-synth]
+cents = 0
+moves = [[-468.75, 393]]
+
+[vibrato-harmonic-strike]
+cents = 0
+wait = 328
+moves = [[-15.625, 164], [-46.875, 147], [0, 328], [46.875, 123], [15.625, 90], [0, 25]]
+repeat = 1
+
+[vibrato-stereo-sweep-36-left]
+cents = -3.125
+wait = 164
+moves = [[-6.25, 131], [0, 262], [-3.125, 131]]
+repeat = 1
+
+[vibrato-stereo-sweep-36-right]
+cents = 3.125
+wait = 164
+moves = [[-6.25, 41], [12.5, 82], [3.125, 41]]
+repeat = 1
+
+[glide-late-ensemble-36-left]
+cents = -228.125
+moves = [[-9.375, 131]]
+
+[vibrato-late-ensemble-36-right]
+cents = 6.25
+wait = 328
+moves = [[-9.375, 57], [21.875, 115], [6.25, 57]]
+repeat = 1
+
+[vibrato-late-ensemble-52-right]
+cents = 3.125
+wait = 328
+moves = [[-12.5, 57], [18.75, 115], [3.125, 57]]
+repeat = 1
+
+[glide-late-ensemble-76-left]
+cents = -228.125
+moves = [[-9.375, 106]]
+
+[vibrato-crossing-synth-36-left]
+cents = -62.5
+moves = [[-6.25, 49], [0, 262], [-15.625, 115], [15.625, 66], [0, 57]]
+repeat = 3
+
+[glide-crossing-synth-36-right]
+cents = 31.25
+moves = [[0, 82]]
+
+[vibrato-crossing-synth-87-left]
+cents = -187.5
+moves = [[-6.25, 49], [0, 262], [-15.625, 115], [15.625, 66], [0, 57]]
+repeat = 3
+
+[glide-four-voice-synth-75-a-left]
+cents = -93.75
+moves = [[0, 41]]
+
+[vibrato-mallet-strings-77-b-left]
+cents = -15.625
+wait = 262
+moves = [[-12.5, 66], [-18.75, 131], [-15.625, 66]]
+repeat = 1
+
+[vibrato-feedback-guitar-36-b]
+cents = 0
+wait = 295
+moves = [[6.25, 57], [-6.25, 106], [0, 57]]
+repeat = 1
+
+[vibrato-fuzz-guitar-60]
+cents = 0
+wait = 295
+moves = [[9.375, 66], [-9.375, 131], [0, 66]]
+repeat = 1
+
+[flat-12]
+cents = -12.5
+
+[vibrato-mallet-strings-36-b-left]
+cents = -28.125
+wait = 262
+moves = [[-25, 66], [-31.25, 131], [-28.125, 66]]
+repeat = 1
+
+[vibrato-mallet-strings-36-b-right]
+cents = -15.625
+wait = 303
+moves = [[-12.5, 49], [-18.75, 90], [-15.625, 49]]
+repeat = 1
+
+[vibrato-mallet-strings-60-b-left]
+cents = -25
+wait = 262
+moves = [[-21.875, 66], [-28.125, 131], [-25, 66]]
+repeat = 1
+
+[vibrato-mallet-strings-60-b-right]
+cents = -12.5
+wait = 303
+moves = [[-9.375, 49], [-15.625, 90], [-12.5, 49]]
+repeat = 1
+
+[vibrato-mallet-strings-77-b-right]
+cents = -3.125
+wait = 303
+moves = [[0, 49], [-6.25, 90], [-3.125, 49]]
+repeat = 1
+
+[sharp-9]
+cents = 9.375
+
+[vibrato-wide-strings-36-a-right]
+cents = 0
+moves = [[15.625, 49], [-15.625, 90], [0, 49]]
+repeat = 1
+
+[vibrato-fuzz-guitar-36-right]
+cents = 12.5
+wait = 295
+moves = [[21.875, 66], [3.125, 131], [12.5, 66]]
+repeat = 1
+
+[vibrato-fuzz-guitar-36-left]
+cents = 6.25
+wait = 295
+moves = [[15.625, 66], [-3.125, 131], [6.25, 66]]
+repeat = 1
+
+[vibrato-feedback-guitar-36-a]
+cents = 6.25
+wait = 295
+moves = [[12.5, 57], [0, 106], [6.25, 57]]
+repeat = 1

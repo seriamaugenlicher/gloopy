@@ -32,6 +32,8 @@ struct SystemInfo
 	CartInfo cart;
 	EmulatorOpts emulator;
 	std::vector<uint8_t> bios_rom;
+	//The BIOS not in use, if there is one, for save states made with it
+	std::vector<uint8_t> other_bios_rom;
 	std::vector<uint8_t> sound_rom;
 };
 

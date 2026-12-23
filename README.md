@@ -1,14 +1,15 @@
 # Gloopy — a Casio Loopy libretro core
 
 **Gloopy** is a libretro core for the **Casio Loopy**, for RetroArch and other libretro
-frontends. It is a fork of [LoopyMSE](https://github.com/LoopyMSE/LoopyMSE) by PSI and kasami,
-whose emulator and reverse engineering it is built on (see [`NOTICES.md`](NOTICES.md)).
+frontends. It is a fork of [LoopyMSE](https://github.com/LoopyMSE/LoopyMSE) by PSI, kasami and
+partlyhuman, whose emulator and reverse engineering it is built on (see [`NOTICES.md`](NOTICES.md)).
 
-**Status:** version 1.3.0 runs the full commercial library. It is provided as-is, and
+**Status:** version 1.4.0 runs the full commercial library. It is provided as-is, and
 without warranty. It is GPL v3, so you are free to fork, rebuild and redistribute it.
 
 ## Features
 
+- Works without BIOS files, using its own built-in BIOS and sound BIOS
 - Full-speed Casio Loopy emulation
 - Savestates, rewind and run-ahead
 - Battery saves, through the frontend's `.srm` files
@@ -24,17 +25,22 @@ without warranty. It is GPL v3, so you are free to fork, rebuild and redistribut
 2. Put the core file (`gloopy_libretro.dll`, `.so` or `.dylib`) in your frontend's `cores`
    folder and `gloopy_libretro.info` in its `info` folder. On Android, use RetroArch's
    **Load Core → Install or Restore a Core** instead.
-3. Add the BIOS files (below).
+3. Optional: add the original BIOS files (below).
 4. Load a Loopy ROM (`.bin`) with the Gloopy core.
 
 ## BIOS
 
-The Loopy cannot boot without its BIOS. **No BIOS is included — you must supply your own.**
+Gloopy works without any external BIOS files. It has its own built-in BIOS and sound BIOS, written
+for this project. These files are not Casio's, and as a result, some music, sounds, and behaviors
+may differ slightly from the original console's.
 
-| File | Size | Required | CRC32 | MD5 |
-| --- | --- | --- | --- | --- |
-| `loopy_bios.bin` | 32,768 bytes | **Yes** | `8C57FF9F` | `d527e3ed1bf9bd0661154c202a65c5bd` |
-| `loopy_soundbios.bin` | 524,288 bytes | No, but without it there is no sound | `8F51FA17` | `c0f1c899c9ca098663d046d60779711d` |
+While the built-in files should work as expected, the original BIOS files are preferred for
+accuracy and authenticity. If you provide the original files, Gloopy will use them instead:
+
+| File | Size | CRC32 | MD5 |
+| --- | --- | --- | --- |
+| `loopy_bios.bin` | 32,768 bytes | `8C57FF9F` | `d527e3ed1bf9bd0661154c202a65c5bd` |
+| `loopy_soundbios.bin` | 524,288 bytes | `8F51FA17` | `c0f1c899c9ca098663d046d60779711d` |
 
 The filenames are exact (and case-sensitive outside Windows). They differ from LoopyMSE's
 `bios.bin` and `soundbios.bin` on purpose: RetroArch's system folder is shared by every core, so
@@ -50,9 +56,12 @@ that is, putting them **next to your ROMs** works too.
 | RetroArch (Android) | `RetroArch/system/` on internal storage |
 | Handheld distros (muOS, Knulli, TrimUI, ROCKNIX…) | Usually a top-level `BIOS/` folder on the SD card |
 
-Without a usable main BIOS, content fails to load.
+**Which BIOS is in use?** A message displays the in-use BIOS files when a game starts. This message
+can be disabled with the **Show BIOS Status** core option. If it says your file is not valid, the
+file may be damaged or a different version, so Gloopy used its built-in one. Check the file's MD5
+against the table.
 
-**If content won't load:** check the MD5 of your files against the table (a file with the right
+**If your files aren't used:** check the MD5 of your files against the table (a file with the right
 name but a different MD5 is a different or bad dump), then check the folder. In RetroArch,
 **Information → Core Information** lists each BIOS file as present or missing; it only looks in
 the system folder itself, so files in `loopy/` or next to your ROMs show as missing even though
@@ -109,7 +118,19 @@ only while booting.
 | Peripherals > Seal Printer | enabled | Off: games act as if no sticker cartridge is present |
 | Performance > Idle Loop Skip | enabled | Leave on: it makes the core 2–3x faster without changing how games play |
 | Performance > Frameskip | disabled | For hardware that cannot draw every frame |
+| System > BIOS | Automatic | Automatic uses your original `loopy_bios.bin` if you have it, otherwise the built-in BIOS. Built-in always uses the built-in one. Restart required |
+| System > Sound BIOS | Automatic | The same behavior as BIOS, for `loopy_soundbios.bin`. Restart required |
+| System > Show BIOS Status | enabled | Shows which BIOS files are in use when a game starts |
 | Debugging > Debug Log File | disabled | A session log in the save folder, for homebrew authors. Restart required |
+
+## For other Loopy emulators
+
+You're welcome to include Gloopy's built-in BIOS files, which are released under CC0 1.0. Download
+`gloopy-bios-files.zip` from the release page. They are the same size as the originals, but have
+only been tested in Gloopy.
+
+I would appreciate it if you would provide them unmodified, but if you do modify them, please
+change the file names to avoid confusion.
 
 ## Problems
 
@@ -128,4 +149,4 @@ for bug reports, but they are not watched closely and may go unanswered. For BIO
 
 GNU General Public License, version 3, the same as LoopyMSE. The full text is in `LICENSE`
 and the modification notice is in `NOTICES.md`. No copyright is claimed over the
-modifications. No BIOS or game data is distributed with this core.
+modifications. No Casio BIOS or game data is distributed with this core.

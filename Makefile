@@ -126,6 +126,18 @@ OBJDIR := obj/$(platform)$(if $(BUILD_TAG),-$(BUILD_TAG),)
 OBJECTS := $(addprefix $(OBJDIR)/,$(SOURCES_CXX:.cpp=.o))
 
 FLAGS += $(INCFLAGS) -D__LIBRETRO__ $(fpic)
+
+#The built-in BIOS and sound BIOS: committed images, embedded in the core
+.DEFAULT_GOAL := all
+BUILTIN_BIOS ?= bios/gloopy_bios.bin
+BUILTIN_SOUNDBANK ?= soundbank/gloopy_soundbank.bin
+FLAGS += -I$(OBJDIR)
+$(OBJDIR)/$(CORE_DIR)/libretro.o: $(OBJDIR)/builtin_bios.inc $(OBJDIR)/builtin_soundbank.inc
+$(OBJDIR)/builtin_bios.inc: $(BUILTIN_BIOS)
+$(OBJDIR)/builtin_soundbank.inc: $(BUILTIN_SOUNDBANK)
+$(OBJDIR)/builtin_%.inc:
+	@mkdir -p $(OBJDIR)
+	od -An -v -tu1 $< | tr -s ' \n' ',' | sed 's/^,//' > $@
 CXXFLAGS += $(FLAGS) -std=c++17
 
 all: $(TARGET)

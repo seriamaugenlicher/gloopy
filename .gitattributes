@@ -2,3 +2,4 @@
 # Without this, a Windows clone gets CRLF and the shell scripts break on their
 # shebang line.
 * text=auto eol=lf
+*.bin binary

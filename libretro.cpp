@@ -29,6 +29,7 @@ this fork makes, and NOTICES.md for attribution.
 #include <vector>
 
 #include <common/bswp.h>
+#include <common/crc32.h>
 #include <common/u8path.h>
 #include <core/cart.h>
 #include <core/config.h>
@@ -53,7 +54,7 @@ this fork makes, and NOTICES.md for attribution.
 #endif
 
 #define CORE_NAME "Gloopy"
-#define CORE_VERSION "1.3.0" GIT_VERSION
+#define CORE_VERSION "1.4.0" GIT_VERSION
 
 static constexpr int AUDIO_FRAMES_PER_VIDEO_FRAME = Sound::SAMPLES_PER_FRAME;
 
@@ -998,6 +999,28 @@ RETRO_API size_t retro_serialize_size(void)
 	return serialize_size_cache;
 }
 
+static void show_message(const char* text, unsigned seconds = 4)
+{
+	unsigned version = 0;
+	if (environ_cb(RETRO_ENVIRONMENT_GET_MESSAGE_INTERFACE_VERSION, &version) && version >= 1)
+	{
+		struct retro_message_ext message = {};
+		message.msg = text;
+		message.duration = seconds * 1000;
+		message.priority = 1;
+		message.level = RETRO_LOG_INFO;
+		message.target = RETRO_MESSAGE_TARGET_OSD;
+		message.type = RETRO_MESSAGE_TYPE_NOTIFICATION;
+		message.progress = -1;
+		environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE_EXT, &message);
+	}
+	else
+	{
+		struct retro_message message = {text, seconds * 60};
+		environ_cb(RETRO_ENVIRONMENT_SET_MESSAGE, &message);
+	}
+}
+
 RETRO_API bool retro_serialize(void* data, size_t size)
 {
 	if (!game_loaded || size < retro_serialize_size())
@@ -1047,9 +1070,20 @@ RETRO_API bool retro_unserialize(const void* data, size_t size)
 
 		SaveState::Snapshot ss;
 		ss.assign(data, size);
+		const uint32_t bios_crc = System::get_bios_crc();
 		if (System::load_state(ss))
 		{
+			if (System::get_bios_crc() != bios_crc)
+			{
+				show_message(System::get_bios_crc() == System::ORIGINAL_BIOS_CRC
+								 ? "Switched to the original BIOS, which this save state was made with."
+								 : "Switched to the built-in BIOS, which this save state was made with.");
+			}
 			return true;
+		}
+		if (ss.needs_other_bios)
+		{
+			show_message("This save state needs a BIOS that was not found.");
 		}
 		if (backup.size() && !System::load_state(backup))
 		{
@@ -1074,21 +1108,31 @@ RETRO_API void retro_cheat_set(unsigned index, bool enabled, const char* code)
 	(void)code;
 }
 
+enum class FirmwareSource
+{
+	Original,	//a verified copy of Casio's file
+	Missing,	//no file found: built-in replacement
+	Unverified, //only files that are not the original: built-in replacement
+	Selected	//built-in replacement chosen in the options
+};
+
 //Firmware lives flat in the system directory, but a loopy/ subdirectory is
 //accepted as well since users commonly organize BIOS files into subfolders,
 //and the directory containing the loaded ROM is searched last (the standalone
 //emulator does the same)
 //
-//A candidate of the wrong size is rejected and the search continues, so a stray
-//file cannot shadow a good copy further down the list. Both firmware files have
-//exactly one correct size, and the wrong ones fail badly but quietly.
-static bool find_firmware(const char* filename, size_t expected_size, std::vector<uint8_t>& out,
-						  std::string& found_path)
+//Only a file identical to the original is accepted. Anything else (a bad dump, a
+//truncated copy, an unrelated file with the same name) is reported and the search
+//continues, so it cannot shadow a good copy further down the list.
+static FirmwareSource find_firmware(const char* filename, size_t expected_size, uint32_t expected_crc,
+									std::vector<uint8_t>& out)
 {
-	std::vector<std::string> candidates = {
-		system_dir + "/" + filename,
-		system_dir + "/loopy/" + filename,
-	};
+	std::vector<std::string> candidates;
+	if (!system_dir.empty())
+	{
+		candidates.push_back(system_dir + "/" + filename);
+		candidates.push_back(system_dir + "/loopy/" + filename);
+	}
 
 	size_t dir_end = content_path.find_last_of("/\\");
 	if (dir_end != std::string::npos)
@@ -1098,6 +1142,7 @@ static bool find_firmware(const char* filename, size_t expected_size, std::vecto
 		candidates.push_back(content_dir + "/loopy/" + filename);
 	}
 
+	FirmwareSource result = FirmwareSource::Missing;
 	for (const auto& path : candidates)
 	{
 		if (!read_file(path, out))
@@ -1107,44 +1152,95 @@ static bool find_firmware(const char* filename, size_t expected_size, std::vecto
 		{
 			Log::warn("[libretro] ignoring %s: it is %u bytes, expected %u", path.c_str(), (unsigned)out.size(),
 					  (unsigned)expected_size);
-			out.clear();
-			continue;
 		}
-
-		found_path = path;
-		return true;
+		else if (uint32_t crc = Common::crc32(out); crc != expected_crc)
+		{
+			Log::warn("[libretro] ignoring %s: its CRC-32 is %08X, the original's is %08X", path.c_str(), (unsigned)crc,
+					  (unsigned)expected_crc);
+		}
+		else
+		{
+			Log::info("[libretro] found the original %s", path.c_str());
+			return FirmwareSource::Original;
+		}
+		result = FirmwareSource::Unverified;
 	}
-	return false;
+	out.clear();
+	return result;
 }
 
-static bool load_bios_files()
+//Loads one firmware file, or its built-in replacement when there is no verified original
+static FirmwareSource load_firmware(const char* option, const char* filename, size_t size, uint32_t crc,
+									const uint8_t* builtin, std::vector<uint8_t>& out)
 {
-	//An empty system_dir means the frontend served no system directory, and the
-	//paths above degrade to the filesystem root; say so rather than printing ()
-	const char* where = system_dir.empty() ? "(the frontend reported no system directory)" : system_dir.c_str();
+	FirmwareSource source = FirmwareSource::Selected;
+	if (!get_option_bool(option, "builtin", false))
+	{
+		source = find_firmware(filename, size, crc, out);
+	}
+	if (source != FirmwareSource::Original)
+	{
+		out.assign(builtin, builtin + size);
+		Log::info("[libretro] using the built-in replacement for %s (%s)", filename,
+				  source == FirmwareSource::Selected	 ? "selected in the options"
+				  : source == FirmwareSource::Unverified ? "the file found is not the original"
+														 : "file not found");
+	}
+	return source;
+}
 
-	std::string bios_path;
-	if (!find_firmware("loopy_bios.bin", Memory::BIOS_SIZE, config.bios_rom, bios_path))
-	{
-		Log::error("[libretro] missing required BIOS: place loopy_bios.bin (%u bytes) in the frontend system "
-				   "directory %s",
-				   (unsigned)Memory::BIOS_SIZE, where);
-		return false;
-	}
-	Log::info("[libretro] loaded BIOS from %s", bios_path.c_str());
+//Puts the firmware in use where the player can see it: a short on-screen message, and
+//the text of the two BIOS options
+static void show_firmware_in_use(FirmwareSource bios, FirmwareSource sound_bios)
+{
+	auto name = [](FirmwareSource source, const char* invalid) {
+		return source == FirmwareSource::Original	  ? "original"
+			   : source == FirmwareSource::Unverified ? invalid
+													  : "built-in";
+	};
+	const char* bios_name = name(bios, "built-in (loopy_bios.bin is not valid)");
+	const char* sound_bios_name = name(sound_bios, "built-in (loopy_soundbios.bin is not valid)");
+	libretro_describe_firmware(bios_name, sound_bios_name);
+	libretro_set_core_options(environ_cb);
 
-	std::string sound_bios_path;
-	if (find_firmware("loopy_soundbios.bin", Sound::SOUND_ROM_SIZE, config.sound_rom, sound_bios_path))
+	if (!get_option_bool("loopy_bios_status", "enabled", true))
 	{
-		Log::info("[libretro] loaded sound BIOS from %s", sound_bios_path.c_str());
+		return;
 	}
-	else
+	char text[160];
+	snprintf(text, sizeof(text), "BIOS: %s. Sound BIOS: %s.", bios_name, sound_bios_name);
+	//Longer when there is a problem to read about
+	const bool unverified = bios == FirmwareSource::Unverified || sound_bios == FirmwareSource::Unverified;
+	show_message(text, unverified ? 4 : 2);
+}
+
+static void load_bios_files()
+{
+	//The replacement BIOS and sound bank: new work built from behavioural specifications
+	static const uint8_t builtin_bios[] = {
+#include "builtin_bios.inc"
+	};
+	static_assert(sizeof(builtin_bios) == Memory::BIOS_SIZE, "built-in BIOS size");
+	static const uint8_t builtin_soundbank[] = {
+#include "builtin_soundbank.inc"
+	};
+	static_assert(sizeof(builtin_soundbank) == Sound::SOUND_ROM_SIZE, "built-in sound bank size");
+
+	FirmwareSource bios = load_firmware("loopy_bios", "loopy_bios.bin", Memory::BIOS_SIZE, System::ORIGINAL_BIOS_CRC,
+										builtin_bios, config.bios_rom);
+	FirmwareSource sound_bios = load_firmware("loopy_soundbios", "loopy_soundbios.bin", Sound::SOUND_ROM_SIZE,
+											  System::ORIGINAL_SOUND_BIOS_CRC, builtin_soundbank, config.sound_rom);
+
+	//A save state runs only with the BIOS it was made with, so keep the other one at hand
+	if (bios == FirmwareSource::Original)
 	{
-		//Degrade the same way a missing sound BIOS already does: silent, not broken
-		Log::warn("[libretro] no usable loopy_soundbios.bin (%u bytes) found in %s; emulation continues without sound",
-				  (unsigned)Sound::SOUND_ROM_SIZE, where);
+		config.other_bios_rom.assign(builtin_bios, builtin_bios + sizeof(builtin_bios));
 	}
-	return true;
+	else if (bios == FirmwareSource::Selected)
+	{
+		find_firmware("loopy_bios.bin", Memory::BIOS_SIZE, System::ORIGINAL_BIOS_CRC, config.other_bios_rom);
+	}
+	show_firmware_in_use(bios, sound_bios);
 }
 
 static bool load_game(const struct retro_game_info* game)
@@ -1167,10 +1263,7 @@ static bool load_game(const struct retro_game_info* game)
 	content_path = game->path ? game->path : "";
 	read_frontend_directories();
 
-	if (!load_bios_files())
-	{
-		return false;
-	}
+	load_bios_files();
 
 	const uint8_t* rom = (const uint8_t*)game->data;
 	config.cart.rom.assign(rom, rom + game->size);

@@ -7,7 +7,10 @@
 #include <video/video.h>
 #include <printer/printer.h>
 
+#include <common/crc32.h>
+
 #include <exception>
+#include <vector>
 
 #include "core/cart.h"
 #include "core/loopy_io.h"
@@ -26,10 +29,27 @@
 namespace System
 {
 
+//The BIOS images a save state can ask for: the one in use at power-on, then the other one
+struct BiosImage
+{
+	uint32_t crc;
+	std::vector<uint8_t> rom;
+};
+static std::vector<BiosImage> bios_images;
+static uint32_t bios_crc;
+static uint32_t sound_bios_crc;
+
 void initialize(Config::SystemInfo& config)
 {
 	//Memory must initialize first
 	Memory::initialize(config.bios_rom);
+	bios_crc = Common::crc32(config.bios_rom);
+	sound_bios_crc = Common::crc32(config.sound_rom);
+	bios_images = {{bios_crc, config.bios_rom}};
+	if (!config.other_bios_rom.empty())
+	{
+		bios_images.push_back({Common::crc32(config.other_bios_rom), config.other_bios_rom});
+	}
 
 	//Ensure that timing initializes before any CPUs
 	Timing::initialize();
@@ -102,8 +122,16 @@ uint16_t* get_display_output()
 
 constexpr static uint32_t SAVE_STATE_MAGIC = SaveState::fourcc("LMSE");
 
-//Bumped whenever the layout changes; states of another version are rejected
-constexpr static uint32_t SAVE_STATE_VERSION = 39;
+//Bumped whenever the layout changes; states of another version are rejected, except
+//version 39, which only lacks the BIOS checksums and is taken to come from the
+//original files
+constexpr static uint32_t SAVE_STATE_VERSION = 40;
+constexpr static uint32_t SAVE_STATE_VERSION_NO_BIOS = 39;
+
+uint32_t get_bios_crc()
+{
+	return bios_crc;
+}
 
 void save_state(SaveState::Snapshot& ss)
 {
@@ -111,6 +139,8 @@ void save_state(SaveState::Snapshot& ss)
 	//when no CPU timeslice is in progress
 	ss.write(SAVE_STATE_MAGIC);
 	ss.write(SAVE_STATE_VERSION);
+	ss.write(bios_crc);
+	ss.write(sound_bios_crc);
 
 	Cart::save_state(ss);
 	Memory::save_state(ss);
@@ -141,15 +171,48 @@ bool load_state(SaveState::Snapshot& ss)
 			Log::error("[System] not a LoopyMSE save state");
 			return false;
 		}
-		if (version != SAVE_STATE_VERSION)
+		if (version != SAVE_STATE_VERSION && version != SAVE_STATE_VERSION_NO_BIOS)
 		{
 			Log::error("[System] save state version %d not supported", version);
+			return false;
+		}
+
+		//The CPU and the stack usually point into the BIOS, so a state only runs with
+		//the BIOS it was made with
+		uint32_t state_bios_crc = ORIGINAL_BIOS_CRC;
+		uint32_t state_sound_bios_crc = ORIGINAL_SOUND_BIOS_CRC;
+		if (version != SAVE_STATE_VERSION_NO_BIOS)
+		{
+			ss.read(state_bios_crc);
+			ss.read(state_sound_bios_crc);
+		}
+		const BiosImage* bios = nullptr;
+		for (const auto& image : bios_images)
+		{
+			if (image.crc == state_bios_crc)
+			{
+				bios = &image;
+				break;
+			}
+		}
+		if (!bios)
+		{
+			ss.needs_other_bios = true;
+			Log::error("[System] this save state was made with a BIOS that is not available (CRC-32 %08X)%s",
+					   (unsigned)state_bios_crc,
+					   state_bios_crc == ORIGINAL_BIOS_CRC ? ": it needs the original loopy_bios.bin" : "");
 			return false;
 		}
 
 		//Cart is first: it verifies the state belongs to the loaded ROM before
 		//any emulation state has been modified
 		Cart::load_state(ss);
+		if (bios->crc != bios_crc)
+		{
+			Log::info("[System] switching to the BIOS the save state was made with (CRC-32 %08X)", (unsigned)bios->crc);
+			Memory::set_bios(bios->rom);
+			bios_crc = bios->crc;
+		}
 		Memory::load_state(ss);
 		SH2::load_state(ss);
 		SH2::OCPM::load_state(ss);
@@ -163,6 +226,10 @@ bool load_state(SaveState::Snapshot& ss)
 		Video::load_state(ss);
 		LoopyIO::load_state(ss);
 		Sound::load_state(ss);
+		if (state_sound_bios_crc != sound_bios_crc)
+		{
+			Sound::reload_instruments();
+		}
 		Expansion::load_state(ss);
 	}
 	catch (const std::exception& e)

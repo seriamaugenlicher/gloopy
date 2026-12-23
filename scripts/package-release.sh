@@ -7,6 +7,9 @@
 # core under its canonical libretro filename, plus the info file, README, and the
 # licence/notices. Also writes a .sha256 next to each zip.
 #
+# gloopy-bios-files.zip holds the built-in BIOS and sound BIOS on their own, for other
+# Loopy emulators, under CC0 1.0. The cores have both embedded and do not need it.
+#
 # Run scripts/build-release.sh first (and stage the macOS dylibs). Missing binaries
 # are skipped with a warning, so a partial set still packages what is present.
 set -euo pipefail
@@ -44,6 +47,16 @@ make_zip() {
 	fi
 }
 
+# Zip the staged directory into dist/$2 with its checksum, then remove the directory.
+pack() {
+	make_zip "$1" "$DIST/$2"
+	rm -rf "$1"
+	# checksum records the bare filename, so the sidecar is portable
+	( cd "$DIST" && sha "$2" > "$2.sha256" )
+	echo "made  $2"
+	made=$((made+1))
+}
+
 made=0 skipped=0
 while IFS='|' read -r key src canon; do
 	key="$(echo "$key" | xargs)"; src="$(echo "$src" | xargs)"; canon="$(echo "$canon" | xargs)"
@@ -55,16 +68,17 @@ while IFS='|' read -r key src canon; do
 	stage="$(mktemp -d)"
 	cp "$DIST/$src" "$stage/$canon"
 	cp gloopy_libretro.info README.md LICENSE NOTICES.md "$stage/"
-	out="$DIST/gloopy_libretro-$key.zip"
-	make_zip "$stage" "$out"
-	rm -rf "$stage"
-	# checksum records the bare filename, so the sidecar is portable
-	( cd "$DIST" && sha "$(basename "$out")" > "$(basename "$out").sha256" )
-	echo "made  $(basename "$out")"
-	made=$((made+1))
+	# The Windows core is statically linked with the mingw-w64 runtime, whose notices go with it
+	case "$key" in windows-*) cp licenses/mingw-w64.txt "$stage/LICENSE-mingw-w64.txt" ;; esac
+	pack "$stage" "gloopy_libretro-$key.zip"
 done <<EOF
 $ROWS
 EOF
+
+stage="$(mktemp -d)"
+cp bios/gloopy_bios.bin soundbank/gloopy_soundbank.bin licenses/CC0-1.0.txt "$stage/"
+cp licenses/bios-files-README.txt "$stage/README.txt"
+pack "$stage" gloopy-bios-files.zip
 
 echo
 echo "packaged $made zip(s), skipped $skipped, version $VER, in dist/"

@@ -1,0 +1,1658 @@
+# The instruments, in the order of their numbers.
+#
+# A zone is a row: keys, side, wave, root, tuning, loudness. Keys go from 36 to 96.
+# The wave sounds at its own pitch on the root key. Zones with four voices have
+# two pairs of rows.
+
+[[instrument]]
+number = 0
+name = "Piano, bright"
+zones = [
+    ["36-47", "left",  "piano-36", 69,  "glide-piano-36-left", "piano-36"],
+    ["36-47", "right", "piano-36", 69,  "steady",              "piano-36"],
+    ["48-53", "left",  "piano-48", 76,  "glide-piano-36-left", "piano-48"],
+    ["48-53", "right", "piano-48", 76,  "steady",              "piano-48"],
+    ["54-59", "left",  "piano-54", 81,  "glide-piano-36-left", "piano-54"],
+    ["54-59", "right", "piano-54", 81,  "steady",              "piano-54"],
+    ["60-65", "left",  "piano-60", 88,  "glide-piano-36-left", "piano-60"],
+    ["60-65", "right", "piano-60", 88,  "steady",              "piano-60"],
+    ["66-71", "left",  "piano-66", 93,  "glide-piano-36-left", "piano-66"],
+    ["66-71", "right", "piano-66", 93,  "steady",              "piano-66"],
+    ["72-77", "left",  "piano-72", 100, "glide-piano-36-left", "piano-72"],
+    ["72-77", "right", "piano-72", 100, "steady",              "piano-72"],
+    ["78-83", "left",  "piano-78", 105, "glide-piano-36-left", "piano-78"],
+    ["78-83", "right", "piano-78", 105, "steady",              "piano-78"],
+    ["84-89", "left",  "piano-84", 112, "glide-piano-36-left", "piano-84"],
+    ["84-89", "right", "piano-84", 112, "steady",              "piano-84"],
+    ["90-96", "left",  "piano-84", 112, "glide-piano-36-left", "piano-90"],
+    ["90-96", "right", "piano-84", 112, "steady",              "piano-90"],
+]
+
+[[instrument]]
+number = 1
+name = "Piano with a chiming edge"
+zones = [
+    ["36-59", "both", "chime-36", 69,  "steady", "chime-piano-36"],
+    ["60-71", "both", "chime-60", 81,  "steady", "chime-piano-60"],
+    ["72-83", "both", "chime-72", 93,  "steady", "chime-piano-72"],
+    ["84-95", "both", "chime-84", 105, "steady", "chime-piano-84"],
+    ["96",    "both", "chime-96", 117, "steady", "chime-piano-96"],
+]
+
+[[instrument]]
+number = 2
+name = "Organ, smooth stop with a brighter one"
+zones = [
+    ["36-63", "left",  "soft-organ-36-a", 81,  "flat-3",  "soft-organ-36-a"],
+    ["36-63", "right", "soft-organ-36-a", 81,  "sharp-3", "soft-organ-36-a"],
+    ["36-63", "left",  "soft-organ-36-b", 81,  "flat-3",  "soft-organ-36-b"],
+    ["36-63", "right", "soft-organ-36-b", 81,  "sharp-3", "soft-organ-36-b"],
+    ["64-75", "left",  "soft-organ-64-a", 93,  "flat-3",  "soft-organ-36-a"],
+    ["64-75", "right", "soft-organ-64-a", 93,  "sharp-3", "soft-organ-36-a"],
+    ["64-75", "left",  "soft-organ-64-b", 93,  "flat-3",  "soft-organ-36-b"],
+    ["64-75", "right", "soft-organ-64-b", 93,  "sharp-3", "soft-organ-36-b"],
+    ["76-87", "left",  "soft-organ-76-a", 117, "flat-3",  "soft-organ-36-a"],
+    ["76-87", "right", "soft-organ-76-a", 117, "sharp-3", "soft-organ-36-a"],
+    ["76-87", "left",  "soft-organ-76-b", 105, "flat-3",  "soft-organ-36-b"],
+    ["76-87", "right", "soft-organ-76-b", 105, "sharp-3", "soft-organ-36-b"],
+    ["88-96", "left",  "soft-organ-88-a", 117, "flat-3",  "soft-organ-36-a"],
+    ["88-96", "right", "soft-organ-88-a", 117, "sharp-3", "soft-organ-36-a"],
+    ["88-96", "left",  "soft-organ-88-b", 117, "flat-3",  "soft-organ-36-b"],
+    ["88-96", "right", "soft-organ-88-b", 117, "sharp-3", "soft-organ-36-b"],
+]
+
+[[instrument]]
+number = 3
+name = "Electric guitar, picked and dying away"
+zones = [
+    ["36-57", "left",  "guitar-fuzz", 81,  "sharp-6", "picked-guitar-36-left"],
+    ["36-57", "right", "guitar-fuzz", 81,  "sharp-9", "picked-guitar-36-right"],
+    ["58-71", "left",  "guitar-mid",  89,  "sharp-3", "picked-guitar-58-left"],
+    ["58-71", "right", "guitar-mid",  89,  "sharp-6", "picked-guitar-58-right"],
+    ["72-83", "left",  "guitar-high", 97,  "sharp-3", "picked-guitar-72-left"],
+    ["72-83", "right", "guitar-high", 97,  "sharp-6", "picked-guitar-72-right"],
+    ["84-96", "left",  "guitar-top",  106, "sharp-3", "picked-guitar-72-left"],
+    ["84-96", "right", "guitar-top",  106, "sharp-6", "picked-guitar-84-right"],
+]
+
+[[instrument]]
+number = 4
+name = "Reed, bright and steady"
+zones = [
+    ["36-47", "left",  "reed-36",       81,  "flat-3", "reed-36-left"],
+    ["36-47", "right", "reed-36",       81,  "steady", "reed-36-right"],
+    ["48-71", "left",  "reed-48",       93,  "flat-3", "reed-36-left"],
+    ["48-71", "right", "reed-48",       93,  "steady", "reed-36-right"],
+    ["72-83", "left",  "reed-72-left",  105, "flat-3", "reed-36-left"],
+    ["72-83", "right", "reed-72-right", 105, "steady", "reed-36-right"],
+    ["84-96", "left",  "reed-84-left",  117, "flat-3", "reed-36-left"],
+    ["84-96", "right", "reed-84-right", 117, "steady", "reed-36-right"],
+]
+
+[[instrument]]
+number = 5
+name = "Synth brass, rounded"
+zones = [
+    ["36-51", "left",  "soft-brass-36", 81,  "vibrato-soft-brass", "soft-brass-36-left"],
+    ["36-51", "right", "soft-brass-36", 81,  "vibrato-soft-brass", "soft-brass-36-right"],
+    ["52-63", "left",  "soft-brass-52", 93,  "vibrato-soft-brass", "soft-brass-36-left"],
+    ["52-63", "right", "soft-brass-52", 93,  "vibrato-soft-brass", "soft-brass-36-right"],
+    ["64-75", "left",  "soft-brass-64", 105, "vibrato-soft-brass", "soft-brass-36-left"],
+    ["64-75", "right", "soft-brass-64", 105, "vibrato-soft-brass", "soft-brass-36-right"],
+    ["76-87", "left",  "soft-brass-76", 117, "vibrato-soft-brass", "soft-brass-36-left"],
+    ["76-87", "right", "soft-brass-76", 117, "vibrato-soft-brass", "soft-brass-36-right"],
+    ["88-96", "left",  "soft-brass-88", 117, "vibrato-soft-brass", "soft-brass-36-left"],
+    ["88-96", "right", "soft-brass-88", 117, "vibrato-soft-brass", "soft-brass-36-right"],
+]
+
+[[instrument]]
+number = 6
+name = "Organ, one round and one bright stop"
+zones = [
+    ["36-63", "left",  "two-stop-organ-36-a", 81,  "flat-3",  "two-stop-organ-36-a"],
+    ["36-63", "right", "two-stop-organ-36-a", 81,  "sharp-3", "two-stop-organ-36-a"],
+    ["36-63", "left",  "two-stop-organ-36-b", 81,  "flat-3",  "two-stop-organ-36-b"],
+    ["36-63", "right", "two-stop-organ-36-b", 81,  "sharp-3", "two-stop-organ-36-b"],
+    ["64-75", "left",  "two-stop-organ-64-a", 105, "flat-3",  "two-stop-organ-36-a"],
+    ["64-75", "right", "two-stop-organ-64-a", 105, "sharp-3", "two-stop-organ-36-a"],
+    ["64-75", "left",  "two-stop-organ-64-b", 105, "flat-3",  "two-stop-organ-36-b"],
+    ["64-75", "right", "two-stop-organ-64-b", 105, "sharp-3", "two-stop-organ-36-b"],
+    ["76-87", "left",  "two-stop-organ-76-a", 117, "flat-3",  "two-stop-organ-36-a"],
+    ["76-87", "right", "two-stop-organ-76-a", 117, "sharp-3", "two-stop-organ-36-a"],
+    ["76-87", "left",  "two-stop-organ-76-b", 117, "flat-3",  "two-stop-organ-36-b"],
+    ["76-87", "right", "two-stop-organ-76-b", 117, "sharp-3", "two-stop-organ-36-b"],
+    ["88-96", "left",  "two-stop-organ-88-a", 129, "flat-3",  "two-stop-organ-36-a"],
+    ["88-96", "right", "two-stop-organ-88-a", 129, "sharp-3", "two-stop-organ-36-a"],
+    ["88-96", "left",  "two-stop-organ-88-b", 129, "flat-3",  "two-stop-organ-36-b"],
+    ["88-96", "right", "two-stop-organ-88-b", 129, "sharp-3", "two-stop-organ-36-b"],
+]
+
+[[instrument]]
+number = 7
+name = "Low string with a strong attack and a buzz"
+zones = [
+    ["36-47", "left",  "buzzing-string-36", 81,  "flat-6",  "buzzing-string-36"],
+    ["36-47", "right", "buzzing-string-36", 81,  "sharp-3", "buzzing-string-36"],
+    ["48-59", "left",  "buzzing-string-36", 93,  "flat-6",  "buzzing-string-36"],
+    ["48-59", "right", "buzzing-string-36", 93,  "sharp-3", "buzzing-string-36"],
+    ["60-83", "left",  "buzzing-string-60", 93,  "flat-6",  "buzzing-string-36"],
+    ["60-83", "right", "buzzing-string-60", 93,  "sharp-3", "buzzing-string-36"],
+    ["84-96", "left",  "buzzing-string-84", 117, "flat-6",  "buzzing-string-84"],
+    ["84-96", "right", "buzzing-string-84", 117, "sharp-3", "buzzing-string-84"],
+]
+
+[[instrument]]
+number = 8
+name = "Ensemble, round body with a brighter layer"
+zones = [
+    ["36-50", "left",  "ensemble-synth-36-a",       81,  "steady",                            "ensemble-synth-36-a-left"],
+    ["36-50", "right", "ensemble-synth-36-a",       81,  "flat-3",                            "ensemble-synth-36-a-right"],
+    ["36-50", "left",  "ensemble-synth-36-b-left",  81,  "steady",                            "ensemble-synth-36-b-left"],
+    ["36-50", "right", "ensemble-synth-36-b-right", 69,  "vibrato-ensemble-synth-36-b-right", "ensemble-synth-36-b-right"],
+    ["51-62", "left",  "ensemble-synth-51-a",       93,  "flat-6",                            "ensemble-synth-36-a-right"],
+    ["51-62", "right", "ensemble-synth-51-a",       93,  "flat-3",                            "ensemble-synth-36-a-right"],
+    ["51-62", "left",  "ensemble-synth-51-b-left",  93,  "steady",                            "ensemble-synth-36-b-left"],
+    ["51-62", "right", "ensemble-synth-51-b-right", 93,  "vibrato-ensemble-synth-36-b-right", "ensemble-synth-36-b-left"],
+    ["63-64", "left",  "ensemble-synth-63-a",       93,  "flat-6",                            "ensemble-synth-36-a-right"],
+    ["63-64", "right", "ensemble-synth-63-a",       93,  "flat-3",                            "ensemble-synth-36-a-right"],
+    ["63-64", "left",  "ensemble-synth-63-b-left",  93,  "steady",                            "ensemble-synth-36-b-right"],
+    ["63-64", "right", "ensemble-synth-63-b-right", 105, "vibrato-ensemble-synth-36-b-right", "ensemble-synth-36-b-right"],
+    ["65-74", "left",  "ensemble-synth-63-a",       93,  "flat-6",                            "ensemble-synth-65-a"],
+    ["65-74", "right", "ensemble-synth-63-a",       93,  "flat-3",                            "ensemble-synth-65-a"],
+    ["65-74", "left",  "ensemble-synth-63-b-left",  93,  "steady",                            "ensemble-synth-65-b"],
+    ["65-74", "right", "ensemble-synth-63-b-right", 105, "vibrato-ensemble-synth-36-b-right", "ensemble-synth-65-b"],
+    ["75-86", "left",  "ensemble-synth-75-a",       117, "flat-6",                            "ensemble-synth-65-a"],
+    ["75-86", "right", "ensemble-synth-75-a",       117, "flat-3",                            "ensemble-synth-65-a"],
+    ["75-86", "left",  "ensemble-synth-75-b-left",  105, "steady",                            "ensemble-synth-65-b"],
+    ["75-86", "right", "ensemble-synth-75-b-right", 105, "vibrato-ensemble-synth-36-b-right", "ensemble-synth-65-b"],
+    ["87-96", "left",  "ensemble-synth-87-a",       117, "flat-6",                            "ensemble-synth-87-a"],
+    ["87-96", "right", "ensemble-synth-87-a",       117, "flat-3",                            "ensemble-synth-87-a"],
+    ["87-96", "left",  "ensemble-synth-87-b-left",  117, "steady",                            "ensemble-synth-87-b"],
+    ["87-96", "right", "ensemble-synth-87-b-right", 117, "vibrato-ensemble-synth-36-b-right", "ensemble-synth-87-b"],
+]
+
+[[instrument]]
+number = 9
+name = "String ensemble, two pairs, the second one late"
+zones = [
+    ["36-64", "left",  "strings-low",  81, "steady",                          "wide-strings-36-a-left"],
+    ["36-64", "right", "strings-low",  81, "vibrato-wide-strings-36-a-right", "wide-strings-36-a-right"],
+    ["36-64", "left",  "strings-low",  81, "flat-6",                          "wide-strings-36-b-left"],
+    ["36-64", "right", "strings-low",  81, "sharp-6",                         "wide-strings-36-b-right"],
+    ["65-76", "left",  "strings-mid",  91, "steady",                          "wide-strings-65-a"],
+    ["65-76", "right", "strings-mid",  91, "vibrato-wide-strings-36-a-right", "wide-strings-65-a"],
+    ["65-76", "left",  "strings-mid",  91, "flat-6",                          "wide-strings-65-b"],
+    ["65-76", "right", "strings-mid",  91, "sharp-6",                         "wide-strings-65-b"],
+    ["77-96", "left",  "strings-high", 99, "steady",                          "wide-strings-77-a-left"],
+    ["77-96", "right", "strings-high", 99, "vibrato-wide-strings-36-a-right", "wide-strings-77-a-right"],
+    ["77-96", "left",  "strings-high", 99, "flat-6",                          "wide-strings-77-b-left"],
+    ["77-96", "right", "strings-high", 99, "sharp-6",                         "wide-strings-77-b-right"],
+]
+
+[[instrument]]
+number = 10
+name = "Effects, noise and struck tones by key"
+zones = [
+    ["36-54", "both",  "effects-36", 48,  "vibrato-effects-36",       "effects-36"],
+    ["55-75", "both",  "effects-55", 88,  "vibrato-effects-55",       "effects-55"],
+    ["76-79", "both",  "effects-76", 93,  "steady",                   "effects-76"],
+    ["80-83", "both",  "effects-80", 93,  "steady",                   "effects-80"],
+    ["84-89", "both",  "effects-84", 105, "steady",                   "effects-84"],
+    ["90-91", "both",  "effects-90", 117, "steady",                   "effects-90"],
+    ["92-95", "left",  "effects-92", 48,  "vibrato-effects-36",       "effects-92"],
+    ["92-95", "right", "effects-92", 48,  "vibrato-effects-92-right", "effects-92"],
+    ["96",    "both",  "effects-90", 119, "steady",                   "effects-96"],
+]
+
+[[instrument]]
+number = 11
+name = "Piano, brighter variant"
+zones = [
+    ["36-41", "left",  "piano-36", 69,  "flat-3", "piano-36"],
+    ["36-41", "right", "piano-36", 69,  "steady", "piano-36"],
+    ["42-47", "left",  "piano-48", 76,  "flat-3", "piano-48"],
+    ["42-47", "right", "piano-48", 76,  "steady", "piano-48"],
+    ["48-53", "left",  "piano-54", 81,  "flat-3", "piano-54"],
+    ["48-53", "right", "piano-54", 81,  "steady", "piano-54"],
+    ["54-59", "left",  "piano-60", 88,  "flat-3", "piano-60"],
+    ["54-59", "right", "piano-60", 88,  "steady", "piano-60"],
+    ["60-65", "left",  "piano-66", 93,  "flat-3", "piano-66"],
+    ["60-65", "right", "piano-66", 93,  "steady", "piano-66"],
+    ["66-71", "left",  "piano-72", 100, "flat-3", "piano-72"],
+    ["66-71", "right", "piano-72", 100, "steady", "piano-72"],
+    ["72-77", "left",  "piano-78", 105, "flat-3", "piano-78"],
+    ["72-77", "right", "piano-78", 105, "steady", "piano-78"],
+    ["78-83", "left",  "piano-84", 112, "flat-3", "piano-84"],
+    ["78-83", "right", "piano-84", 112, "steady", "piano-84"],
+    ["84-96", "left",  "piano-84", 112, "flat-3", "piano-90"],
+    ["84-96", "right", "piano-84", 112, "steady", "piano-90"],
+]
+
+[[instrument]]
+number = 12
+name = "Electric piano, rounded"
+zones = [
+    ["36-50", "left",  "round-e-piano-36", 81,  "flat-3", "round-e-piano-36-left"],
+    ["36-50", "right", "round-e-piano-36", 81,  "steady", "round-e-piano-36-right"],
+    ["51-62", "left",  "round-e-piano-51", 93,  "flat-3", "round-e-piano-51-left"],
+    ["51-62", "right", "round-e-piano-51", 93,  "steady", "round-e-piano-36-right"],
+    ["63-74", "left",  "round-e-piano-63", 105, "flat-3", "round-e-piano-51-left"],
+    ["63-74", "right", "round-e-piano-63", 105, "steady", "round-e-piano-36-right"],
+    ["75-96", "left",  "round-e-piano-75", 105, "flat-3", "round-e-piano-36-left"],
+    ["75-96", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+]
+
+[[instrument]]
+number = 13
+name = "Electric piano with tremolo"
+zones = [
+    ["36-62", "left",  "tremolo-e-piano-36", 81,  "flat-3",  "tremolo-e-piano-36"],
+    ["36-62", "right", "tremolo-e-piano-36", 81,  "sharp-3", "tremolo-e-piano-36"],
+    ["63-74", "left",  "tremolo-e-piano-63", 105, "flat-3",  "tremolo-e-piano-36"],
+    ["63-74", "right", "tremolo-e-piano-63", 105, "sharp-3", "tremolo-e-piano-36"],
+    ["75-86", "left",  "tremolo-e-piano-63", 105, "flat-3",  "tremolo-e-piano-75"],
+    ["75-86", "right", "tremolo-e-piano-63", 105, "sharp-3", "tremolo-e-piano-75"],
+    ["87-96", "left",  "tremolo-e-piano-87", 129, "flat-3",  "tremolo-e-piano-75"],
+    ["87-96", "right", "tremolo-e-piano-87", 129, "sharp-3", "tremolo-e-piano-75"],
+]
+
+[[instrument]]
+number = 14
+name = "Electric piano, detuned"
+zones = [
+    ["36-47", "left",  "round-e-piano-36", 81,  "flat-6",  "detuned-e-piano"],
+    ["36-47", "right", "round-e-piano-36", 81,  "sharp-3", "detuned-e-piano"],
+    ["48-65", "left",  "round-e-piano-51", 93,  "flat-6",  "detuned-e-piano"],
+    ["48-65", "right", "round-e-piano-51", 93,  "sharp-3", "detuned-e-piano"],
+    ["66-76", "left",  "round-e-piano-63", 105, "flat-6",  "detuned-e-piano"],
+    ["66-76", "right", "round-e-piano-63", 105, "sharp-3", "detuned-e-piano"],
+    ["77-96", "left",  "round-e-piano-75", 105, "flat-6",  "detuned-e-piano"],
+    ["77-96", "right", "round-e-piano-75", 105, "sharp-3", "detuned-e-piano"],
+]
+
+[[instrument]]
+number = 15
+name = "Electric piano, soft"
+zones = [
+    ["36-50", "left",  "soft-e-piano-36", 81,  "flat-3", "tremolo-e-piano-36"],
+    ["36-50", "right", "soft-e-piano-36", 81,  "steady", "tremolo-e-piano-36"],
+    ["51-62", "left",  "soft-e-piano-51", 93,  "flat-3", "tremolo-e-piano-36"],
+    ["51-62", "right", "soft-e-piano-51", 93,  "steady", "tremolo-e-piano-36"],
+    ["63-86", "left",  "soft-e-piano-63", 105, "flat-3", "tremolo-e-piano-36"],
+    ["63-86", "right", "soft-e-piano-63", 105, "steady", "tremolo-e-piano-36"],
+    ["87-96", "left",  "soft-e-piano-87", 129, "flat-3", "tremolo-e-piano-36"],
+    ["87-96", "right", "soft-e-piano-87", 129, "steady", "tremolo-e-piano-36"],
+]
+
+[[instrument]]
+number = 16
+name = "Piano left, electric piano right"
+zones = [
+    ["36-47", "left",  "piano-36",         69,  "flat-3", "piano-36"],
+    ["36-47", "right", "round-e-piano-36", 81,  "steady", "round-e-piano-36-right"],
+    ["48-53", "left",  "piano-48",         76,  "flat-3", "piano-48"],
+    ["48-53", "right", "round-e-piano-51", 93,  "steady", "round-e-piano-36-right"],
+    ["54-59", "left",  "piano-54",         81,  "flat-3", "piano-54"],
+    ["54-59", "right", "round-e-piano-51", 93,  "steady", "round-e-piano-36-right"],
+    ["60-65", "left",  "piano-60",         88,  "flat-3", "piano-60"],
+    ["60-65", "right", "round-e-piano-63", 105, "steady", "round-e-piano-36-right"],
+    ["66-71", "left",  "piano-66",         93,  "flat-3", "piano-66"],
+    ["66-71", "right", "round-e-piano-63", 105, "steady", "round-e-piano-36-right"],
+    ["72-77", "left",  "piano-72",         100, "flat-3", "piano-72"],
+    ["72-77", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+    ["78-83", "left",  "piano-78",         105, "flat-3", "piano-78"],
+    ["78-83", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+    ["84-89", "left",  "piano-84",         112, "steady", "piano-84"],
+    ["84-89", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+    ["90-96", "left",  "piano-84",         112, "flat-3", "piano-90"],
+    ["90-96", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+]
+
+[[instrument]]
+number = 17
+name = "Piano left, string ensemble right"
+zones = [
+    ["36-47", "left",  "piano-36",     69,  "steady",  "piano-strings-36-left"],
+    ["36-47", "right", "strings-low",  81,  "steady",  "piano-strings-36-right"],
+    ["48-53", "left",  "piano-48",     76,  "steady",  "piano-36"],
+    ["48-53", "right", "strings-low",  81,  "steady",  "piano-strings-36-right"],
+    ["54-59", "left",  "piano-54",     81,  "steady",  "piano-54"],
+    ["54-59", "right", "strings-low",  81,  "steady",  "piano-strings-36-right"],
+    ["60-64", "left",  "piano-60",     88,  "steady",  "piano-strings-60-left"],
+    ["60-64", "right", "strings-low",  81,  "steady",  "piano-strings-36-right"],
+    ["65",    "left",  "piano-60",     88,  "steady",  "piano-strings-60-left"],
+    ["65",    "right", "strings-mid",  91,  "steady",  "piano-strings-65-right"],
+    ["66-71", "left",  "piano-66",     93,  "steady",  "piano-strings-66-left"],
+    ["66-71", "right", "strings-mid",  91,  "steady",  "piano-strings-65-right"],
+    ["72-76", "left",  "piano-72",     100, "steady",  "piano-72"],
+    ["72-76", "right", "strings-mid",  91,  "steady",  "piano-strings-65-right"],
+    ["77",    "left",  "piano-72",     100, "steady",  "piano-72"],
+    ["77",    "right", "strings-high", 99,  "steady",  "piano-strings-77-right"],
+    ["78-83", "left",  "piano-78",     105, "steady",  "piano-strings-78-left"],
+    ["78-83", "right", "strings-high", 99,  "steady",  "piano-strings-77-right"],
+    ["84-89", "left",  "piano-84",     112, "sharp-3", "piano-strings-84-left"],
+    ["84-89", "right", "strings-high", 99,  "steady",  "piano-strings-77-right"],
+    ["90-96", "left",  "piano-84",     112, "sharp-3", "piano-strings-90-left"],
+    ["90-96", "right", "strings-high", 99,  "steady",  "piano-strings-77-right"],
+]
+
+[[instrument]]
+number = 18
+name = "Reed with an electric piano body"
+zones = [
+    ["36-47", "left",  "reed-e-piano-36-left", 81,  "vibrato-reed-e-piano-36-left", "reed-e-piano-36-left"],
+    ["36-47", "right", "round-e-piano-36",     81,  "flat-3",                       "detuned-e-piano"],
+    ["48-64", "left",  "reed-e-piano-36-left", 81,  "vibrato-reed-e-piano-36-left", "reed-e-piano-36-left"],
+    ["48-64", "right", "round-e-piano-51",     93,  "flat-3",                       "detuned-e-piano"],
+    ["65-76", "left",  "reed-e-piano-65-left", 105, "vibrato-reed-e-piano-36-left", "reed-e-piano-65-left"],
+    ["65-76", "right", "round-e-piano-63",     105, "flat-3",                       "detuned-e-piano"],
+    ["77-96", "left",  "reed-e-piano-77-left", 117, "vibrato-reed-e-piano-36-left", "reed-e-piano-65-left"],
+    ["77-96", "right", "round-e-piano-75",     105, "flat-3",                       "detuned-e-piano"],
+]
+
+[[instrument]]
+number = 19
+name = "Bass below, electric piano above"
+zones = [
+    ["36-47", "both",  "bass-e-piano-36",  69,  "flat-3", "bass-e-piano-36"],
+    ["48-59", "both",  "bass-e-piano-48",  93,  "steady", "bass-e-piano-36"],
+    ["60-74", "left",  "round-e-piano-63", 105, "flat-3", "round-e-piano-51-left"],
+    ["60-74", "right", "round-e-piano-63", 105, "steady", "round-e-piano-36-right"],
+    ["75-96", "left",  "round-e-piano-75", 105, "flat-3", "round-e-piano-36-left"],
+    ["75-96", "right", "round-e-piano-75", 105, "steady", "round-e-piano-36-right"],
+]
+
+[[instrument]]
+number = 20
+name = "Plucked strings, two registers"
+zones = [
+    ["36-59", "left",  "pluck-pair-36-left",  69,  "flat-3", "pluck-pair-36-left"],
+    ["36-59", "right", "pluck-pair-36-right", 69,  "steady", "pluck-pair-36-right"],
+    ["60-71", "left",  "pluck-pair-36-right", 81,  "flat-3", "pluck-pair-36-left"],
+    ["60-71", "right", "pluck-pair-60-right", 81,  "steady", "pluck-pair-60-right"],
+    ["72-83", "left",  "pluck-pair-60-right", 93,  "flat-3", "pluck-pair-72-left"],
+    ["72-83", "right", "pluck-pair-72-right", 93,  "steady", "pluck-pair-72-right"],
+    ["84-95", "left",  "pluck-pair-72-right", 105, "flat-3", "pluck-pair-72-right"],
+    ["84-95", "right", "pluck-pair-84-right", 105, "steady", "pluck-pair-84-right"],
+    ["96",    "left",  "pluck-pair-84-right", 117, "flat-3", "pluck-pair-96-left"],
+    ["96",    "right", "pluck-pair-96-right", 117, "steady", "pluck-pair-96-right"],
+]
+
+[[instrument]]
+number = 21
+name = "Bell-like plucked strings"
+zones = [
+    ["36-59", "left",  "bell-pluck-36-left", 69,  "steady", "bell-pluck-36-left"],
+    ["36-59", "right", "chime-36",           69,  "steady", "bell-pluck-36-right"],
+    ["60-71", "left",  "chime-36",           81,  "steady", "bell-pluck-60-left"],
+    ["60-71", "right", "chime-60",           81,  "steady", "bell-pluck-60-right"],
+    ["72-83", "left",  "chime-60",           93,  "steady", "bell-pluck-36-left"],
+    ["72-83", "right", "chime-72",           93,  "steady", "bell-pluck-72-right"],
+    ["84-95", "left",  "chime-72",           105, "steady", "bell-pluck-84-left"],
+    ["84-95", "right", "chime-84",           105, "steady", "bell-pluck-84-right"],
+    ["96",    "left",  "chime-84",           117, "steady", "bell-pluck-60-left"],
+    ["96",    "right", "chime-96",           117, "steady", "bell-pluck-96-right"],
+]
+
+[[instrument]]
+number = 22
+name = "Bell-like plucked strings, softer"
+zones = [
+    ["36-59", "both", "chime-36", 69,  "steady", "bell-pluck-soft-36"],
+    ["60-71", "both", "chime-60", 81,  "steady", "bell-pluck-soft-60"],
+    ["72-83", "both", "chime-72", 93,  "steady", "bell-pluck-soft-72"],
+    ["84-95", "both", "chime-84", 105, "steady", "bell-pluck-soft-84"],
+    ["96",    "both", "chime-96", 117, "steady", "bell-pluck-soft-96"],
+]
+
+[[instrument]]
+number = 23
+name = "Bell, detuned"
+zones = [
+    ["36-59", "left",  "detuned-bell-36", 69,  "glide-detuned-bell-36-left",  "detuned-bell-36-left"],
+    ["36-59", "right", "detuned-bell-36", 69,  "glide-detuned-bell-36-right", "detuned-bell-36-right"],
+    ["60-71", "left",  "detuned-bell-60", 81,  "glide-detuned-bell-60-left",  "detuned-bell-60-left"],
+    ["60-71", "right", "detuned-bell-60", 81,  "glide-detuned-bell-60-right", "detuned-bell-60-right"],
+    ["72-83", "left",  "detuned-bell-72", 93,  "glide-detuned-bell-72-left",  "detuned-bell-72-left"],
+    ["72-83", "right", "detuned-bell-72", 93,  "glide-detuned-bell-72-right", "detuned-bell-72-right"],
+    ["84-95", "left",  "detuned-bell-84", 105, "glide-detuned-bell-84-left",  "detuned-bell-84-left"],
+    ["84-95", "right", "detuned-bell-84", 105, "glide-detuned-bell-84-right", "detuned-bell-84-right"],
+    ["96",    "left",  "detuned-bell-96", 117, "glide-detuned-bell-84-left",  "detuned-bell-96-left"],
+    ["96",    "right", "detuned-bell-96", 117, "glide-detuned-bell-84-right", "detuned-bell-96-right"],
+]
+
+[[instrument]]
+number = 24
+name = "Synth pluck, bright"
+zones = [
+    ["36-71", "left",  "synth-pluck-36", 81,  "flat-3",  "detuned-bell-72-left"],
+    ["36-71", "right", "synth-pluck-36", 81,  "sharp-3", "synth-pluck-36-right"],
+    ["72-83", "left",  "synth-pluck-72", 93,  "flat-3",  "detuned-bell-72-left"],
+    ["72-83", "right", "synth-pluck-72", 93,  "sharp-3", "synth-pluck-36-right"],
+    ["84-95", "left",  "synth-pluck-84", 105, "flat-3",  "detuned-bell-72-left"],
+    ["84-95", "right", "synth-pluck-84", 105, "sharp-3", "synth-pluck-36-right"],
+    ["96",    "left",  "synth-pluck-96", 117, "flat-3",  "detuned-bell-72-left"],
+    ["96",    "right", "synth-pluck-96", 117, "sharp-3", "synth-pluck-36-right"],
+]
+
+[[instrument]]
+number = 25
+name = "Mallet left, chiming piano right"
+zones = [
+    ["36-47", "left",  "mallet-36", 69,  "flat-3", "round-e-piano-36-right"],
+    ["36-47", "right", "chime-36",  69,  "steady", "chime-piano-36"],
+    ["48-59", "left",  "mallet-48", 81,  "flat-3", "round-e-piano-36-right"],
+    ["48-59", "right", "chime-36",  69,  "steady", "chime-piano-36"],
+    ["60-70", "left",  "mallet-60", 93,  "flat-3", "round-e-piano-36-right"],
+    ["60-70", "right", "chime-60",  81,  "steady", "chime-piano-60"],
+    ["71-83", "left",  "mallet-71", 105, "flat-3", "round-e-piano-36-right"],
+    ["71-83", "right", "chime-72",  93,  "steady", "chime-piano-72"],
+    ["84-96", "left",  "mallet-71", 105, "flat-3", "round-e-piano-36-right"],
+    ["84-96", "right", "chime-84",  105, "steady", "chime-piano-84"],
+]
+
+[[instrument]]
+number = 26
+name = "Bell left, chiming piano right"
+zones = [
+    ["36-59", "left",  "detuned-bell-36",    69,  "glide-detuned-bell-36-left", "detuned-bell-36-left"],
+    ["36-59", "right", "bell-pluck-36-left", 69,  "steady",                     "bell-chime-36-right"],
+    ["60-71", "left",  "detuned-bell-60",    81,  "glide-detuned-bell-60-left", "detuned-bell-60-left"],
+    ["60-71", "right", "chime-36",           81,  "steady",                     "bell-chime-60-right"],
+    ["72-83", "left",  "detuned-bell-72",    93,  "glide-detuned-bell-72-left", "detuned-bell-72-left"],
+    ["72-83", "right", "chime-60",           93,  "steady",                     "bell-chime-72-right"],
+    ["84-95", "left",  "detuned-bell-84",    105, "glide-detuned-bell-84-left", "detuned-bell-84-left"],
+    ["84-95", "right", "chime-72",           105, "steady",                     "bell-chime-84-right"],
+    ["96",    "left",  "detuned-bell-96",    117, "glide-detuned-bell-84-left", "detuned-bell-96-left"],
+    ["96",    "right", "chime-84",           117, "steady",                     "bell-chime-96-right"],
+]
+
+[[instrument]]
+number = 27
+name = "Bell left, bright strike right"
+zones = [
+    ["36-59", "left",  "bell-pluck-36-left", 69,  "flat-3", "bell-strike-36-left"],
+    ["36-59", "right", "bright-strike-36",   81,  "steady", "bell-strike-36-right"],
+    ["60-71", "left",  "chime-36",           81,  "flat-3", "bell-strike-36-left"],
+    ["60-71", "right", "bright-strike-60",   93,  "steady", "bell-strike-60-right"],
+    ["72-83", "left",  "chime-60",           93,  "flat-3", "bell-strike-72-left"],
+    ["72-83", "right", "bright-strike-72",   105, "steady", "bell-strike-72-right"],
+    ["84-92", "left",  "chime-72",           105, "flat-3", "bell-strike-84-left"],
+    ["84-92", "right", "bright-strike-84",   117, "steady", "bell-strike-84-right"],
+    ["93-96", "left",  "chime-84",           117, "flat-3", "bell-strike-93-left"],
+    ["93-96", "right", "bright-strike-93",   117, "steady", "bell-strike-84-right"],
+]
+
+[[instrument]]
+number = 28
+name = "Chime left, moving ensemble right"
+zones = [
+    ["36-59", "left",  "chime-36",                  69,  "flat-3",                          "chime-ensemble-36-left"],
+    ["36-59", "right", "ensemble-synth-36-b-right", 69,  "vibrato-chime-ensemble-36-right", "chime-ensemble-36-right"],
+    ["60-71", "left",  "chime-60",                  81,  "flat-3",                          "chime-ensemble-60-left"],
+    ["60-71", "right", "ensemble-synth-51-b-right", 93,  "vibrato-chime-ensemble-36-right", "chime-ensemble-60-right"],
+    ["72-83", "left",  "chime-72",                  93,  "flat-3",                          "chime-ensemble-72-left"],
+    ["72-83", "right", "ensemble-synth-63-b-right", 105, "vibrato-chime-ensemble-36-right", "chime-ensemble-60-right"],
+    ["84-92", "left",  "chime-84",                  105, "flat-3",                          "bell-chime-96-right"],
+    ["84-92", "right", "ensemble-synth-75-b-right", 105, "vibrato-chime-ensemble-36-right", "chime-ensemble-60-right"],
+    ["93-96", "left",  "chime-96",                  117, "flat-3",                          "chime-ensemble-93-left"],
+    ["93-96", "right", "ensemble-synth-87-b-right", 117, "vibrato-chime-ensemble-36-right", "chime-ensemble-60-right"],
+]
+
+[[instrument]]
+number = 29
+name = "Bell left, string ensemble right"
+zones = [
+    ["36-59", "left",  "chime-36",     69,  "steady", "bell-strings-36-left"],
+    ["36-59", "right", "strings-low",  81,  "steady", "piano-strings-36-right"],
+    ["60-64", "left",  "chime-60",     81,  "steady", "bell-strings-60-left"],
+    ["60-64", "right", "strings-low",  81,  "steady", "piano-strings-36-right"],
+    ["65-71", "left",  "chime-60",     81,  "steady", "bell-strings-60-left"],
+    ["65-71", "right", "strings-mid",  91,  "steady", "piano-strings-65-right"],
+    ["72-76", "left",  "chime-72",     93,  "steady", "chime-piano-60"],
+    ["72-76", "right", "strings-mid",  91,  "steady", "piano-strings-65-right"],
+    ["77-83", "left",  "chime-72",     93,  "steady", "chime-piano-60"],
+    ["77-83", "right", "strings-high", 99,  "steady", "piano-strings-77-right"],
+    ["84-95", "left",  "chime-84",     105, "steady", "bell-strings-84-left"],
+    ["84-95", "right", "strings-high", 99,  "steady", "piano-strings-77-right"],
+    ["96",    "left",  "chime-96",     117, "steady", "chime-piano-96"],
+    ["96",    "right", "strings-high", 99,  "steady", "piano-strings-77-right"],
+]
+
+[[instrument]]
+number = 30
+name = "Mallet, rounded"
+zones = [
+    ["36-63", "both", "round-mallet-36", 81,  "steady", "round-mallet-36"],
+    ["64-76", "both", "effects-76",      93,  "steady", "effects-36"],
+    ["77-88", "both", "round-mallet-77", 105, "steady", "round-mallet-77"],
+    ["89-96", "both", "effects-90",      117, "steady", "effects-90"],
+]
+
+[[instrument]]
+number = 31
+name = "Organ with a percussive attack"
+zones = [
+    ["36-63", "left",  "soft-organ-36-a",  81,  "flat-3",  "click-organ-36-a"],
+    ["36-63", "right", "soft-organ-36-a",  81,  "sharp-3", "click-organ-36-a"],
+    ["36-63", "left",  "click-organ-36-b", 81,  "flat-6",  "click-organ-36-b"],
+    ["36-63", "right", "click-organ-36-b", 81,  "sharp-6", "click-organ-36-b"],
+    ["64-75", "left",  "soft-organ-64-a",  93,  "flat-3",  "click-organ-36-a"],
+    ["64-75", "right", "soft-organ-64-a",  93,  "sharp-3", "click-organ-36-a"],
+    ["64-75", "left",  "click-organ-64-b", 93,  "flat-6",  "click-organ-36-b"],
+    ["64-75", "right", "click-organ-64-b", 93,  "sharp-6", "click-organ-36-b"],
+    ["76-87", "left",  "soft-organ-76-a",  117, "flat-3",  "click-organ-36-a"],
+    ["76-87", "right", "soft-organ-76-a",  117, "sharp-3", "click-organ-36-a"],
+    ["76-87", "left",  "click-organ-76-b", 105, "flat-6",  "click-organ-36-b"],
+    ["76-87", "right", "click-organ-76-b", 105, "sharp-6", "click-organ-36-b"],
+    ["88-96", "left",  "soft-organ-88-a",  117, "flat-3",  "click-organ-36-a"],
+    ["88-96", "right", "soft-organ-88-a",  117, "sharp-3", "click-organ-36-a"],
+    ["88-96", "left",  "click-organ-88-b", 117, "flat-6",  "click-organ-36-b"],
+    ["88-96", "right", "click-organ-88-b", 117, "sharp-6", "click-organ-36-b"],
+]
+
+[[instrument]]
+number = 32
+name = "Mallet, simple and bright"
+zones = [
+    ["36-50", "both", "bright-mallet-36", 81,  "steady", "effects-92"],
+    ["51-62", "both", "bright-mallet-51", 93,  "steady", "bright-mallet-51"],
+    ["63-74", "both", "bright-mallet-63", 105, "steady", "bright-mallet-63"],
+    ["75-86", "both", "bright-mallet-75", 117, "steady", "bright-mallet-75"],
+    ["87-96", "both", "bright-mallet-87", 117, "steady", "bright-mallet-87"],
+]
+
+[[instrument]]
+number = 33
+name = "Organ, stops with different curves"
+zones = [
+    ["36-63", "left",  "soft-organ-36-a",   81,  "flat-3",  "uneven-organ-36-a-left"],
+    ["36-63", "right", "soft-organ-36-a",   81,  "sharp-3", "soft-organ-36-a"],
+    ["36-63", "left",  "uneven-organ-36-b", 81,  "flat-3",  "uneven-organ-36-b-left"],
+    ["36-63", "right", "uneven-organ-36-b", 81,  "sharp-3", "soft-organ-36-b"],
+    ["64-75", "left",  "soft-organ-64-a",   93,  "flat-3",  "uneven-organ-36-a-left"],
+    ["64-75", "right", "soft-organ-64-a",   93,  "sharp-3", "soft-organ-36-a"],
+    ["64-75", "left",  "uneven-organ-64-b", 93,  "flat-3",  "uneven-organ-36-b-left"],
+    ["64-75", "right", "uneven-organ-64-b", 93,  "sharp-3", "soft-organ-36-b"],
+    ["76-87", "left",  "soft-organ-76-a",   117, "flat-3",  "uneven-organ-36-a-left"],
+    ["76-87", "right", "soft-organ-76-a",   117, "sharp-3", "soft-organ-36-a"],
+    ["76-87", "left",  "uneven-organ-76-b", 105, "flat-3",  "uneven-organ-36-b-left"],
+    ["76-87", "right", "uneven-organ-76-b", 105, "sharp-3", "soft-organ-36-b"],
+    ["88-96", "left",  "soft-organ-88-a",   117, "flat-3",  "uneven-organ-36-a-left"],
+    ["88-96", "right", "soft-organ-88-a",   117, "sharp-3", "soft-organ-36-a"],
+    ["88-96", "left",  "uneven-organ-88-b", 117, "flat-3",  "uneven-organ-36-b-left"],
+    ["88-96", "right", "uneven-organ-88-b", 117, "sharp-3", "soft-organ-36-b"],
+]
+
+[[instrument]]
+number = 34
+name = "Mallet, high and hollow"
+zones = [
+    ["36-62", "both", "hollow-mallet-36", 81,  "steady", "effects-84"],
+    ["63-74", "both", "hollow-mallet-63", 93,  "steady", "effects-84"],
+    ["75-86", "both", "effects-84",       105, "steady", "effects-84"],
+    ["87-96", "both", "hollow-mallet-87", 117, "steady", "effects-84"],
+]
+
+[[instrument]]
+number = 35
+name = "Mallet, metallic"
+zones = [
+    ["36-50", "both", "metal-mallet-36", 81,  "steady", "metal-mallet-36"],
+    ["51-62", "both", "effects-80",      93,  "steady", "metal-mallet-51"],
+    ["63-74", "both", "effects-80",      93,  "steady", "effects-80"],
+    ["75-86", "both", "metal-mallet-75", 105, "steady", "effects-80"],
+    ["87-96", "both", "metal-mallet-87", 117, "steady", "metal-mallet-87"],
+]
+
+[[instrument]]
+number = 36
+name = "Synth pluck, delayed and detuned"
+zones = [
+    ["36-58", "left",  "late-pluck-36", 81,  "flat-6",  "late-pluck-36-left"],
+    ["36-58", "right", "late-pluck-36", 81,  "sharp-6", "late-pluck-36-right"],
+    ["59-80", "left",  "late-pluck-59", 93,  "flat-6",  "late-pluck-36-left"],
+    ["59-80", "right", "late-pluck-59", 93,  "sharp-6", "late-pluck-36-right"],
+    ["81-96", "left",  "late-pluck-81", 117, "flat-6",  "late-pluck-36-left"],
+    ["81-96", "right", "late-pluck-81", 117, "sharp-6", "late-pluck-36-right"],
+]
+
+[[instrument]]
+number = 37
+name = "Struck tone, hollow"
+zones = [
+    ["36-62", "left",  "hollow-strike-36", 81,  "flat-3", "hollow-strike-36-left"],
+    ["36-62", "right", "hollow-strike-36", 81,  "steady", "hollow-strike-36-right"],
+    ["63-74", "left",  "hollow-strike-63", 93,  "flat-3", "hollow-strike-36-left"],
+    ["63-74", "right", "hollow-strike-63", 93,  "steady", "hollow-strike-36-right"],
+    ["75-86", "left",  "hollow-strike-75", 105, "flat-3", "hollow-strike-36-left"],
+    ["75-86", "right", "hollow-strike-75", 105, "steady", "hollow-strike-36-right"],
+    ["87-96", "left",  "hollow-strike-87", 117, "flat-3", "hollow-strike-36-left"],
+    ["87-96", "right", "hollow-strike-87", 117, "steady", "hollow-strike-36-right"],
+]
+
+[[instrument]]
+number = 38
+name = "Synth, pulsing"
+zones = [
+    ["36-62", "left",  "pulse-36", 81,  "flat-9", "pulse-36-left"],
+    ["36-62", "right", "pulse-36", 81,  "steady", "pulse-36-right"],
+    ["63-74", "left",  "pulse-63", 93,  "flat-9", "pulse-36-left"],
+    ["63-74", "right", "pulse-63", 93,  "steady", "pulse-36-right"],
+    ["75-86", "left",  "pulse-75", 105, "flat-9", "pulse-36-left"],
+    ["75-86", "right", "pulse-75", 105, "steady", "pulse-36-right"],
+    ["87-96", "left",  "pulse-87", 117, "flat-9", "pulse-36-left"],
+    ["87-96", "right", "pulse-87", 117, "steady", "pulse-36-right"],
+]
+
+[[instrument]]
+number = 39
+name = "Drum kit"
+zones = [
+    ["36-38", "both",  "kick",       64,  "steady", "drums-36"],
+    ["39-42", "both",  "snare",      70,  "steady", "drums-36"],
+    ["43-44", "both",  "low-snare",  74,  "steady", "drums-36"],
+    ["45-48", "left",  "closed-hat", 68,  "steady", "drums-45-left"],
+    ["45-48", "right", "closed-hat", 68,  "steady", "drums-45-right"],
+    ["49-51", "left",  "open-hat",   74,  "steady", "drums-49-left"],
+    ["49-51", "right", "open-hat",   74,  "steady", "drums-49-right"],
+    ["52-55", "left",  "cymbal",     77,  "steady", "drums-52-left"],
+    ["52-55", "right", "cymbal",     77,  "steady", "drums-52-right"],
+    ["56-61", "left",  "crash",      86,  "steady", "drums-56-left"],
+    ["56-61", "right", "crash",      86,  "steady", "drums-56-right"],
+    ["62-64", "left",  "tom",        90,  "steady", "drums-62-left"],
+    ["62-64", "right", "tom",        90,  "steady", "drums-36"],
+    ["65-66", "left",  "tom",        94,  "steady", "drums-65-left"],
+    ["65-66", "right", "tom",        94,  "steady", "drums-65-right"],
+    ["67-68", "left",  "tom",        99,  "steady", "drums-67-left"],
+    ["67-68", "right", "tom",        99,  "steady", "drums-36"],
+    ["69-70", "left",  "tom",        106, "steady", "drums-36"],
+    ["69-70", "right", "tom",        106, "steady", "drums-62-left"],
+    ["71-72", "both",  "cowbell",    101, "steady", "drums-71"],
+    ["73-80", "left",  "high-tom",   110, "steady", "drums-62-left"],
+    ["73-80", "right", "high-tom",   110, "steady", "drums-36"],
+    ["81-86", "left",  "soft-hat",   107, "steady", "drums-81-left"],
+    ["81-86", "right", "soft-hat",   107, "steady", "drums-81-right"],
+    ["87-95", "left",  "effects-90", 119, "steady", "drums-87-left"],
+    ["87-95", "right", "effects-90", 119, "steady", "drums-87-right"],
+    ["96",    "both",  "rimshot",    125, "steady", "drums-36"],
+]
+
+[[instrument]]
+number = 40
+name = "Plucked zither, hard attack and long decay"
+zones = [
+    ["36-47", "left",  "zither-36", 81,  "flat-3", "zither-36"],
+    ["36-47", "right", "zither-36", 81,  "steady", "zither-36"],
+    ["48-59", "left",  "zither-48", 81,  "flat-3", "zither-36"],
+    ["48-59", "right", "zither-48", 81,  "steady", "zither-36"],
+    ["60-71", "left",  "zither-60", 93,  "flat-3", "zither-60"],
+    ["60-71", "right", "zither-60", 93,  "steady", "zither-60"],
+    ["72-83", "left",  "zither-72", 93,  "flat-3", "zither-60"],
+    ["72-83", "right", "zither-72", 93,  "steady", "zither-60"],
+    ["84-95", "left",  "zither-84", 105, "flat-3", "zither-84"],
+    ["84-95", "right", "zither-84", 105, "steady", "zither-84"],
+    ["96",    "left",  "zither-96", 117, "flat-3", "zither-84"],
+    ["96",    "right", "zither-96", 117, "steady", "zither-84"],
+]
+
+[[instrument]]
+number = 41
+name = "Short bright pluck, falling in stages"
+zones = [
+    ["36-59", "left",  "banjo-36", 81,  "flat-3", "banjo-36-left"],
+    ["36-59", "right", "banjo-36", 81,  "steady", "banjo-36-right"],
+    ["60-69", "left",  "banjo-60", 93,  "flat-3", "banjo-60-left"],
+    ["60-69", "right", "banjo-60", 93,  "steady", "banjo-60-right"],
+    ["70-95", "left",  "banjo-70", 105, "flat-3", "banjo-70-left"],
+    ["70-95", "right", "banjo-70", 105, "steady", "banjo-70-right"],
+    ["96",    "left",  "banjo-96", 117, "flat-3", "banjo-70-left"],
+    ["96",    "right", "banjo-96", 117, "steady", "banjo-70-right"],
+]
+
+[[instrument]]
+number = 42
+name = "Bright pluck with a longer attack"
+zones = [
+    ["36-59", "left",  "long-pluck-36", 81,  "steady", "long-pluck-36-left"],
+    ["36-59", "right", "long-pluck-36", 81,  "steady", "long-pluck-36-right"],
+    ["60-83", "left",  "long-pluck-60", 93,  "steady", "long-pluck-36-left"],
+    ["60-83", "right", "long-pluck-60", 93,  "steady", "long-pluck-36-right"],
+    ["84-96", "left",  "long-pluck-84", 105, "steady", "long-pluck-84-left"],
+    ["84-96", "right", "long-pluck-84", 105, "steady", "long-pluck-84-right"],
+]
+
+[[instrument]]
+number = 43
+name = "Strings, two overlapping registers"
+zones = [
+    ["36-59", "left",  "dark-strings-36-left",  81,  "flat-6",  "dark-strings-36-left"],
+    ["36-59", "right", "dark-strings-36-right", 81,  "sharp-3", "dark-strings-36-right"],
+    ["60-71", "left",  "dark-strings-36-right", 93,  "flat-6",  "dark-strings-60-left"],
+    ["60-71", "right", "dark-strings-60-right", 93,  "sharp-3", "dark-strings-60-right"],
+    ["72-83", "left",  "dark-strings-60-right", 105, "flat-6",  "dark-strings-72-left"],
+    ["72-83", "right", "dark-strings-72-right", 105, "sharp-3", "dark-strings-72-right"],
+    ["84-96", "left",  "dark-strings-72-right", 117, "flat-6",  "dark-strings-72-left"],
+    ["84-96", "right", "dark-strings-84-right", 117, "sharp-3", "dark-strings-72-right"],
+]
+
+[[instrument]]
+number = 44
+name = "Ensemble, simple body with a bright layer"
+zones = [
+    ["36-47", "both",  "bright-ensemble-36-a", 81,  "steady", "bright-ensemble-36-a"],
+    ["36-47", "left",  "bright-ensemble-36-b", 69,  "flat-6", "bright-ensemble-36-b"],
+    ["36-47", "right", "bright-ensemble-36-b", 69,  "flat-3", "bright-ensemble-36-b"],
+    ["48-59", "both",  "bright-ensemble-48-a", 93,  "steady", "bright-ensemble-48-a"],
+    ["48-59", "left",  "bright-ensemble-48-b", 81,  "flat-6", "bright-ensemble-36-b"],
+    ["48-59", "right", "bright-ensemble-48-b", 81,  "flat-3", "bright-ensemble-36-b"],
+    ["60-70", "both",  "bright-ensemble-60-a", 105, "steady", "bright-ensemble-60-a"],
+    ["60-70", "left",  "bright-ensemble-60-b", 105, "flat-6", "bright-ensemble-60-b"],
+    ["60-70", "right", "bright-ensemble-60-b", 105, "flat-3", "bright-ensemble-60-b"],
+    ["71-83", "both",  "bright-ensemble-71-a", 105, "steady", "bright-ensemble-71-a"],
+    ["71-83", "left",  "bright-ensemble-71-b", 105, "flat-6", "bright-ensemble-71-b"],
+    ["71-83", "right", "bright-ensemble-71-b", 105, "flat-3", "bright-ensemble-71-b"],
+    ["84-96", "both",  "bright-ensemble-84-a", 117, "steady", "bright-ensemble-84-a"],
+    ["84-96", "left",  "bright-ensemble-84-b", 117, "flat-6", "bright-ensemble-84-b"],
+    ["84-96", "right", "bright-ensemble-84-b", 117, "flat-3", "bright-ensemble-84-b"],
+]
+
+[[instrument]]
+number = 45
+name = "Electric guitar, with feedback growing in"
+zones = [
+    ["36-59", "both", "guitar-fuzz",   81,  "vibrato-feedback-guitar-36-a", "feedback-guitar-36-a"],
+    ["36-59", "both", "feedback-low",  81,  "vibrato-feedback-guitar-36-b", "feedback-guitar-36-b"],
+    ["60-71", "both", "guitar-mid",    89,  "vibrato-feedback-guitar-36-b", "feedback-guitar-60-a"],
+    ["60-71", "both", "feedback-low",  81,  "vibrato-feedback-guitar-36-b", "feedback-guitar-60-b"],
+    ["72-83", "both", "guitar-high",   97,  "vibrato-feedback-guitar-36-b", "feedback-guitar-72-a"],
+    ["72-83", "both", "feedback-mid",  93,  "vibrato-feedback-guitar-36-b", "feedback-guitar-72-b"],
+    ["84-96", "both", "guitar-top",    106, "vibrato-feedback-guitar-36-b", "feedback-guitar-84-a"],
+    ["84-96", "both", "feedback-high", 105, "vibrato-feedback-guitar-36-b", "feedback-guitar-84-b"],
+]
+
+[[instrument]]
+number = 46
+name = "Synth pluck, short"
+zones = [
+    ["36-50", "left",  "bright-ensemble-36-a", 81,  "flat-3", "short-synth-pluck"],
+    ["36-50", "right", "bright-ensemble-36-a", 81,  "steady", "short-synth-pluck"],
+    ["51-62", "left",  "bright-ensemble-48-a", 93,  "flat-3", "short-synth-pluck"],
+    ["51-62", "right", "bright-ensemble-48-a", 93,  "steady", "short-synth-pluck"],
+    ["63-74", "left",  "bright-ensemble-60-a", 105, "flat-3", "short-synth-pluck"],
+    ["63-74", "right", "bright-ensemble-60-a", 105, "steady", "short-synth-pluck"],
+    ["75-86", "left",  "bright-ensemble-71-a", 105, "flat-3", "short-synth-pluck"],
+    ["75-86", "right", "bright-ensemble-71-a", 105, "steady", "short-synth-pluck"],
+    ["87-96", "left",  "bright-ensemble-84-a", 117, "flat-3", "short-synth-pluck"],
+    ["87-96", "right", "bright-ensemble-84-a", 117, "steady", "short-synth-pluck"],
+]
+
+[[instrument]]
+number = 47
+name = "Mallet, bright and dying away"
+zones = [
+    ["36-50", "both", "decaying-mallet-36", 81,  "steady", "decaying-mallet-36"],
+    ["51-62", "both", "decaying-mallet-51", 93,  "steady", "decaying-mallet-36"],
+    ["63-74", "both", "decaying-mallet-51", 93,  "steady", "decaying-mallet-63"],
+    ["75-86", "both", "decaying-mallet-75", 105, "steady", "decaying-mallet-75"],
+    ["87-96", "both", "decaying-mallet-87", 117, "steady", "decaying-mallet-75"],
+]
+
+[[instrument]]
+number = 48
+name = "Bright strike left, string ensemble right"
+zones = [
+    ["36-59", "left",  "bright-strike-36", 81,  "steady", "strike-strings-36-left"],
+    ["36-59", "right", "strings-low",      81,  "steady", "piano-strings-36-right"],
+    ["60-64", "left",  "bright-strike-60", 93,  "steady", "strike-strings-60-left"],
+    ["60-64", "right", "strings-low",      81,  "steady", "piano-strings-36-right"],
+    ["65-71", "left",  "bright-strike-60", 93,  "steady", "strike-strings-60-left"],
+    ["65-71", "right", "strings-mid",      91,  "steady", "piano-strings-65-right"],
+    ["72-76", "left",  "bright-strike-72", 105, "steady", "strike-strings-72-left"],
+    ["72-76", "right", "strings-mid",      91,  "steady", "piano-strings-65-right"],
+    ["77-83", "left",  "bright-strike-72", 105, "steady", "strike-strings-72-left"],
+    ["77-83", "right", "strings-high",     99,  "steady", "piano-strings-77-right"],
+    ["84-92", "left",  "bright-strike-84", 117, "steady", "strike-strings-84-left"],
+    ["84-92", "right", "strings-high",     99,  "steady", "piano-strings-77-right"],
+    ["93-96", "left",  "bright-strike-93", 117, "steady", "strike-strings-93-left"],
+    ["93-96", "right", "strings-high",     99,  "steady", "piano-strings-77-right"],
+]
+
+[[instrument]]
+number = 49
+name = "Electric guitar, fuzzed and sustained"
+zones = [
+    ["36-59", "left",  "guitar-fuzz-late", 81,  "vibrato-fuzz-guitar-36-left",  "fuzz-guitar-36"],
+    ["36-59", "right", "guitar-fuzz-late", 81,  "vibrato-fuzz-guitar-36-right", "fuzz-guitar-36"],
+    ["60-71", "both",  "guitar-mid",       89,  "vibrato-fuzz-guitar-60",       "fuzz-guitar-60"],
+    ["72-83", "both",  "guitar-high",      97,  "vibrato-fuzz-guitar-60",       "fuzz-guitar-72"],
+    ["84-96", "both",  "guitar-top",       106, "vibrato-fuzz-guitar-60",       "fuzz-guitar-84"],
+]
+
+[[instrument]]
+number = 50
+name = "Reed organ with a first accent"
+zones = [
+    ["36-59", "both", "reed-organ-36", 81,  "steady", "reed-organ"],
+    ["60-71", "both", "reed-organ-60", 93,  "steady", "reed-organ"],
+    ["72-83", "both", "reed-organ-72", 105, "steady", "reed-organ"],
+    ["84-96", "both", "reed-organ-84", 117, "steady", "reed-organ"],
+]
+
+[[instrument]]
+number = 51
+name = "Wind, slow and rounded"
+zones = [
+    ["36-67", "both", "slow-wind-36", 81,  "vibrato-slow-wind", "slow-wind"],
+    ["68-88", "both", "slow-wind-68", 93,  "vibrato-slow-wind", "slow-wind"],
+    ["89-96", "both", "slow-wind-89", 117, "vibrato-slow-wind", "slow-wind"],
+]
+
+[[instrument]]
+number = 52
+name = "Reed with vibrato"
+zones = [
+    ["36-47", "both", "reed-vibrato-36", 81,  "vibrato-reed-vibrato", "reed-vibrato"],
+    ["48-71", "both", "reed-vibrato-48", 93,  "vibrato-reed-vibrato", "reed-vibrato"],
+    ["72-83", "both", "reed-vibrato-72", 105, "vibrato-reed-vibrato", "reed-vibrato"],
+    ["84-96", "both", "reed-vibrato-84", 117, "vibrato-reed-vibrato", "reed-vibrato"],
+]
+
+[[instrument]]
+number = 53
+name = "Brass, swelling with vibrato"
+zones = [
+    ["36-51", "left",  "swell-brass-36", 81,  "vibrato-swell-brass-36-left",  "swell-brass-36"],
+    ["36-51", "right", "swell-brass-36", 81,  "vibrato-swell-brass-36-right", "swell-brass-36"],
+    ["52-63", "left",  "swell-brass-36", 81,  "vibrato-swell-brass-36-left",  "swell-brass-52"],
+    ["52-63", "right", "swell-brass-36", 81,  "vibrato-swell-brass-36-right", "swell-brass-52"],
+    ["64-75", "left",  "swell-brass-64", 93,  "vibrato-swell-brass-36-left",  "swell-brass-36"],
+    ["64-75", "right", "swell-brass-64", 93,  "vibrato-swell-brass-36-right", "swell-brass-36"],
+    ["76-87", "left",  "swell-brass-76", 105, "vibrato-swell-brass-36-left",  "swell-brass-36"],
+    ["76-87", "right", "swell-brass-76", 105, "vibrato-swell-brass-36-right", "swell-brass-36"],
+    ["88-96", "left",  "swell-brass-88", 117, "vibrato-swell-brass-36-left",  "swell-brass-36"],
+    ["88-96", "right", "swell-brass-88", 117, "vibrato-swell-brass-36-right", "swell-brass-36"],
+]
+
+[[instrument]]
+number = 54
+name = "Brass, stronger swell and vibrato"
+zones = [
+    ["36-50", "both", "strong-swell-brass-36", 81,  "vibrato-swell-brass-36-right", "strong-swell-brass"],
+    ["51-62", "both", "strong-swell-brass-51", 93,  "vibrato-swell-brass-36-right", "strong-swell-brass"],
+    ["63-75", "both", "strong-swell-brass-63", 93,  "vibrato-swell-brass-36-right", "strong-swell-brass"],
+    ["76-86", "both", "strong-swell-brass-76", 105, "vibrato-swell-brass-36-right", "strong-swell-brass"],
+    ["87-96", "both", "strong-swell-brass-87", 117, "vibrato-swell-brass-36-right", "strong-swell-brass"],
+]
+
+[[instrument]]
+number = 55
+name = "Reed left, slow wind right"
+zones = [
+    ["36-62", "left",  "reed-e-piano-36-left", 81,  "vibrato-reed-e-piano-36-left", "reed-e-piano-36-left"],
+    ["36-62", "right", "slow-wind-36",         81,  "vibrato-slow-wind",            "slow-wind"],
+    ["63-86", "left",  "reed-e-piano-65-left", 105, "vibrato-reed-e-piano-36-left", "reed-e-piano-65-left"],
+    ["63-86", "right", "slow-wind-68",         93,  "vibrato-slow-wind",            "slow-wind"],
+    ["87-96", "left",  "reed-e-piano-77-left", 117, "steady",                       "reed-e-piano-65-left"],
+    ["87-96", "right", "slow-wind-89",         117, "vibrato-slow-wind",            "slow-wind"],
+]
+
+[[instrument]]
+number = 56
+name = "Brass that falls and rises again"
+zones = [
+    ["36-51", "both", "two-swell-brass-36", 81,  "vibrato-two-swell-brass", "two-swell-brass"],
+    ["52-75", "both", "two-swell-brass-52", 93,  "vibrato-two-swell-brass", "two-swell-brass"],
+    ["76-87", "both", "two-swell-brass-76", 105, "vibrato-two-swell-brass", "two-swell-brass"],
+    ["88-96", "both", "two-swell-brass-88", 117, "vibrato-two-swell-brass", "two-swell-brass"],
+]
+
+[[instrument]]
+number = 57
+name = "Bass string with a pitch bend"
+zones = [
+    ["36-50", "both", "ensemble-synth-36-a", 81,  "glide-bent-bass-36", "bent-bass-36"],
+    ["51-62", "both", "ensemble-synth-51-a", 93,  "glide-bent-bass-51", "bent-bass-36"],
+    ["63-74", "both", "ensemble-synth-63-a", 93,  "glide-bent-bass-63", "bent-bass-36"],
+    ["75-87", "both", "ensemble-synth-75-a", 117, "glide-bent-bass-75", "bent-bass-36"],
+    ["88-96", "both", "ensemble-synth-87-a", 117, "glide-bent-bass-75", "bent-bass-88"],
+]
+
+[[instrument]]
+number = 58
+name = "Wind and strings, detuned"
+zones = [
+    ["36-62", "left",  "detuned-wind-36", 81,  "glide-detuned-wind-36-left",  "detuned-wind"],
+    ["36-62", "right", "detuned-wind-36", 81,  "glide-detuned-wind-36-right", "detuned-wind"],
+    ["63-74", "left",  "detuned-wind-63", 93,  "glide-detuned-wind-36-left",  "detuned-wind"],
+    ["63-74", "right", "detuned-wind-63", 93,  "glide-detuned-wind-36-right", "detuned-wind"],
+    ["75-86", "left",  "detuned-wind-75", 105, "flat-6",                      "detuned-wind"],
+    ["75-86", "right", "detuned-wind-75", 105, "sharp-6",                     "detuned-wind"],
+    ["87-96", "left",  "detuned-wind-87", 117, "flat-6",                      "detuned-wind"],
+    ["87-96", "right", "detuned-wind-87", 117, "sharp-6",                     "detuned-wind"],
+]
+
+[[instrument]]
+number = 59
+name = "Synth, rising and falling in stages"
+zones = [
+    ["36-50", "both", "rising-synth-36", 81,  "steady", "rising-synth-36"],
+    ["51-62", "both", "rising-synth-51", 81,  "steady", "rising-synth-51"],
+    ["63-74", "both", "rising-synth-63", 93,  "steady", "rising-synth-63"],
+    ["75-86", "both", "rising-synth-75", 105, "steady", "rising-synth-63"],
+    ["87-96", "both", "rising-synth-87", 117, "steady", "rising-synth-63"],
+]
+
+[[instrument]]
+number = 60
+name = "Synth lead, quick swell"
+zones = [
+    ["36-63", "both", "quick-lead-36", 81,  "vibrato-quick-lead", "quick-lead"],
+    ["64-75", "both", "quick-lead-64", 93,  "vibrato-quick-lead", "quick-lead"],
+    ["76-87", "both", "quick-lead-76", 105, "vibrato-quick-lead", "quick-lead"],
+    ["88-96", "both", "quick-lead-88", 117, "vibrato-quick-lead", "quick-lead"],
+]
+
+[[instrument]]
+number = 61
+name = "Synth lead with vibrato"
+zones = [
+    ["36-50", "left",  "vibrato-lead-36",  69,  "flat-3",                      "vibrato-lead"],
+    ["36-50", "right", "vibrato-lead-36",  69,  "glide-vibrato-lead-36-right", "vibrato-lead"],
+    ["51-62", "left",  "vibrato-lead-51",  81,  "flat-3",                      "vibrato-lead"],
+    ["51-62", "right", "vibrato-lead-51",  81,  "glide-vibrato-lead-36-right", "vibrato-lead"],
+    ["63-74", "left",  "vibrato-lead-63",  93,  "flat-3",                      "vibrato-lead"],
+    ["63-74", "right", "vibrato-lead-63",  93,  "glide-vibrato-lead-36-right", "vibrato-lead"],
+    ["75-86", "left",  "vibrato-lead-75",  105, "flat-3",                      "vibrato-lead"],
+    ["75-86", "right", "vibrato-lead-75",  105, "glide-vibrato-lead-36-right", "vibrato-lead"],
+    ["87-96", "left",  "hollow-strike-87", 129, "flat-3",                      "vibrato-lead"],
+    ["87-96", "right", "hollow-strike-87", 129, "glide-vibrato-lead-36-right", "vibrato-lead"],
+]
+
+[[instrument]]
+number = 62
+name = "Synth, long growth in steps"
+zones = [
+    ["36-51", "left",  "growing-synth-36", 81,  "vibrato-soft-brass",           "growing-synth-36-left"],
+    ["36-51", "right", "growing-synth-36", 81,  "glide-growing-synth-36-right", "growing-synth-36-right"],
+    ["52-63", "left",  "growing-synth-36", 81,  "vibrato-soft-brass",           "growing-synth-36-left"],
+    ["52-63", "right", "growing-synth-36", 81,  "glide-growing-synth-52-right", "growing-synth-36-right"],
+    ["64-75", "left",  "growing-synth-64", 93,  "vibrato-soft-brass",           "growing-synth-36-left"],
+    ["64-75", "right", "growing-synth-64", 93,  "glide-growing-synth-64-right", "growing-synth-36-right"],
+    ["76-87", "left",  "growing-synth-76", 105, "vibrato-soft-brass",           "growing-synth-36-left"],
+    ["76-87", "right", "growing-synth-76", 105, "glide-growing-synth-64-right", "growing-synth-36-right"],
+    ["88-96", "left",  "growing-synth-88", 117, "vibrato-soft-brass",           "growing-synth-36-left"],
+    ["88-96", "right", "growing-synth-88", 117, "glide-growing-synth-64-right", "growing-synth-36-right"],
+]
+
+[[instrument]]
+number = 63
+name = "Synth lead, softer"
+zones = [
+    ["36-50", "both", "soft-lead-36", 81,  "vibrato-quick-lead", "soft-lead"],
+    ["51-74", "both", "soft-lead-51", 93,  "vibrato-quick-lead", "soft-lead"],
+    ["75-86", "both", "soft-lead-75", 105, "vibrato-quick-lead", "soft-lead"],
+    ["87-96", "both", "soft-lead-87", 117, "vibrato-quick-lead", "soft-lead"],
+]
+
+[[instrument]]
+number = 64
+name = "Synth, round and bright layers"
+zones = [
+    ["36-50", "left",  "round-bright-synth-36-a", 81,  "flat-3", "round-bright-synth-36-a"],
+    ["36-50", "right", "round-bright-synth-36-a", 81,  "steady", "round-bright-synth-36-a"],
+    ["36-50", "both",  "round-bright-synth-36-b", 69,  "steady", "round-bright-synth-36-b"],
+    ["51-62", "left",  "round-bright-synth-36-a", 81,  "flat-3", "round-bright-synth-36-a"],
+    ["51-62", "right", "round-bright-synth-36-a", 81,  "steady", "round-bright-synth-36-a"],
+    ["51-62", "both",  "round-bright-synth-51-b", 81,  "steady", "round-bright-synth-36-b"],
+    ["63-74", "left",  "round-bright-synth-63-a", 93,  "flat-3", "round-bright-synth-36-a"],
+    ["63-74", "right", "round-bright-synth-63-a", 93,  "steady", "round-bright-synth-36-a"],
+    ["63-74", "both",  "round-bright-synth-63-b", 93,  "steady", "round-bright-synth-36-b"],
+    ["75-86", "left",  "round-bright-synth-75-a", 105, "flat-3", "round-bright-synth-36-a"],
+    ["75-86", "right", "round-bright-synth-75-a", 105, "steady", "round-bright-synth-36-a"],
+    ["75-86", "both",  "round-bright-synth-75-b", 105, "steady", "round-bright-synth-36-b"],
+    ["87-96", "left",  "round-bright-synth-87-a", 117, "flat-3", "round-bright-synth-36-a"],
+    ["87-96", "right", "round-bright-synth-87-a", 117, "steady", "round-bright-synth-36-a"],
+    ["87-96", "both",  "round-bright-synth-87-b", 117, "steady", "round-bright-synth-36-b"],
+]
+
+[[instrument]]
+number = 65
+name = "Reed, plain"
+zones = [
+    ["36-59", "both", "reed-e-piano-36-left", 81,  "vibrato-reed-e-piano-36-left", "reed-e-piano-36-left"],
+    ["60-83", "both", "plain-reed-60",        105, "vibrato-reed-e-piano-36-left", "plain-reed-60"],
+    ["84-96", "both", "reed-e-piano-77-left", 117, "vibrato-reed-e-piano-36-left", "plain-reed-60"],
+]
+
+[[instrument]]
+number = 66
+name = "Synth lead with a pitch bend"
+zones = [
+    ["36-50", "both", "soft-organ-36-a", 69,  "vibrato-bent-lead", "bent-lead-36"],
+    ["51-62", "both", "bent-lead-51",    93,  "vibrato-bent-lead", "bent-lead-51"],
+    ["63-74", "both", "soft-organ-76-a", 105, "vibrato-bent-lead", "bent-lead-36"],
+    ["75-86", "both", "metal-mallet-87", 117, "vibrato-bent-lead", "bent-lead-36"],
+    ["87-96", "both", "bent-lead-87",    117, "vibrato-bent-lead", "bent-lead-36"],
+]
+
+[[instrument]]
+number = 67
+name = "Organ and synth, two stops"
+zones = [
+    ["36-50", "both", "organ-synth-36-a", 81,  "steady", "organ-synth-36-a"],
+    ["36-50", "both", "bent-lead-51",     81,  "steady", "organ-synth-36-b"],
+    ["51-62", "both", "organ-synth-51-a", 93,  "steady", "organ-synth-36-a"],
+    ["51-62", "both", "organ-synth-51-b", 93,  "steady", "organ-synth-36-b"],
+    ["63-74", "both", "organ-synth-63-a", 93,  "steady", "organ-synth-36-a"],
+    ["63-74", "both", "organ-synth-63-b", 105, "steady", "organ-synth-36-b"],
+    ["75-86", "both", "organ-synth-75-a", 105, "steady", "organ-synth-36-a"],
+    ["75-86", "both", "organ-synth-75-b", 117, "steady", "organ-synth-36-b"],
+    ["87-96", "both", "organ-synth-87-a", 117, "steady", "organ-synth-36-a"],
+    ["87-96", "both", "organ-synth-75-b", 129, "steady", "organ-synth-36-b"],
+]
+
+[[instrument]]
+number = 68
+name = "Organ, hollow"
+zones = [
+    ["36-50", "both", "hollow-organ-36", 81,  "glide-hollow-organ", "hollow-organ-36"],
+    ["51-62", "both", "hollow-organ-51", 93,  "glide-hollow-organ", "hollow-organ-36"],
+    ["63-74", "both", "hollow-organ-63", 105, "glide-hollow-organ", "hollow-organ-63"],
+    ["75-86", "both", "hollow-organ-63", 105, "glide-hollow-organ", "hollow-organ-36"],
+    ["87-96", "both", "hollow-organ-87", 117, "glide-hollow-organ", "hollow-organ-36"],
+]
+
+[[instrument]]
+number = 69
+name = "Synth, detuned and bright"
+zones = [
+    ["36-62", "left",  "detuned-synth-36", 81,  "flat-9",  "detuned-synth"],
+    ["36-62", "right", "detuned-synth-36", 81,  "sharp-6", "detuned-synth"],
+    ["63-74", "left",  "detuned-synth-63", 93,  "flat-9",  "detuned-synth"],
+    ["63-74", "right", "detuned-synth-63", 93,  "sharp-6", "detuned-synth"],
+    ["75-86", "left",  "detuned-synth-75", 105, "flat-9",  "detuned-synth"],
+    ["75-86", "right", "detuned-synth-75", 105, "sharp-6", "detuned-synth"],
+    ["87-96", "left",  "detuned-synth-87", 117, "flat-9",  "detuned-synth"],
+    ["87-96", "right", "detuned-synth-87", 117, "sharp-6", "detuned-synth"],
+]
+
+[[instrument]]
+number = 70
+name = "Synth, detuned and round"
+zones = [
+    ["36-59", "left",  "round-detuned-synth-36", 81,  "flat-9",  "round-detuned-synth"],
+    ["36-59", "right", "round-detuned-synth-36", 81,  "sharp-6", "round-detuned-synth"],
+    ["60-80", "left",  "round-detuned-synth-60", 93,  "flat-9",  "round-detuned-synth"],
+    ["60-80", "right", "round-detuned-synth-60", 93,  "sharp-6", "round-detuned-synth"],
+    ["81-96", "left",  "round-detuned-synth-81", 105, "flat-9",  "round-detuned-synth"],
+    ["81-96", "right", "round-detuned-synth-81", 105, "sharp-6", "round-detuned-synth"],
+]
+
+[[instrument]]
+number = 71
+name = "Synth strings with an attack"
+zones = [
+    ["36-50", "left",  "synth-strings-36-left",  81,  "flat-3",  "synth-strings"],
+    ["36-50", "right", "synth-strings-36-right", 81,  "sharp-3", "synth-strings"],
+    ["51-62", "left",  "synth-strings-51",       93,  "flat-3",  "synth-strings"],
+    ["51-62", "right", "synth-strings-51",       93,  "sharp-3", "synth-strings"],
+    ["63-74", "left",  "synth-strings-63",       105, "flat-3",  "synth-strings"],
+    ["63-74", "right", "synth-strings-63",       105, "sharp-3", "synth-strings"],
+    ["75-93", "left",  "synth-strings-75",       117, "flat-3",  "synth-strings"],
+    ["75-93", "right", "synth-strings-75",       117, "sharp-3", "synth-strings"],
+    ["94-96", "left",  "synth-strings-94",       129, "flat-3",  "synth-strings"],
+    ["94-96", "right", "synth-strings-94",       129, "sharp-3", "synth-strings"],
+]
+
+[[instrument]]
+number = 72
+name = "Organ, detuned"
+zones = [
+    ["36-50", "left",  "detuned-organ-36", 81,  "flat-3",  "detuned-organ-36"],
+    ["36-50", "right", "detuned-organ-36", 81,  "sharp-3", "detuned-organ-36"],
+    ["51-62", "left",  "detuned-organ-51", 93,  "flat-3",  "detuned-organ-36"],
+    ["51-62", "right", "detuned-organ-51", 93,  "sharp-3", "detuned-organ-36"],
+    ["63-74", "left",  "detuned-organ-63", 105, "flat-3",  "detuned-organ-36"],
+    ["63-74", "right", "detuned-organ-63", 105, "sharp-3", "detuned-organ-36"],
+    ["75-86", "left",  "detuned-organ-75", 117, "flat-3",  "detuned-organ-36"],
+    ["75-86", "right", "detuned-organ-75", 117, "sharp-3", "detuned-organ-36"],
+    ["87-96", "left",  "detuned-organ-75", 117, "flat-3",  "detuned-organ-87"],
+    ["87-96", "right", "detuned-organ-75", 117, "sharp-3", "detuned-organ-87"],
+]
+
+[[instrument]]
+number = 73
+name = "Organ, octaves left and right"
+zones = [
+    ["36-51", "left",  "octave-organ-36", 81,  "flat-3",  "octave-organ-36"],
+    ["36-51", "right", "octave-organ-36", 69,  "sharp-3", "octave-organ-36"],
+    ["52-78", "left",  "octave-organ-52", 93,  "flat-3",  "octave-organ-36"],
+    ["52-78", "right", "octave-organ-52", 81,  "sharp-3", "octave-organ-36"],
+    ["79-96", "left",  "octave-organ-79", 117, "flat-3",  "octave-organ-79"],
+    ["79-96", "right", "octave-organ-79", 105, "sharp-3", "octave-organ-79"],
+]
+
+[[instrument]]
+number = 74
+name = "Synth with moving pitch"
+zones = [
+    ["36-50", "left",  "moving-synth-36", 81,  "vibrato-moving-synth-36-left",  "moving-synth"],
+    ["36-50", "right", "moving-synth-36", 81,  "vibrato-moving-synth-36-right", "moving-synth"],
+    ["51-74", "left",  "moving-synth-51", 93,  "vibrato-moving-synth-36-left",  "moving-synth"],
+    ["51-74", "right", "moving-synth-51", 93,  "vibrato-moving-synth-36-right", "moving-synth"],
+    ["75-86", "left",  "moving-synth-75", 105, "vibrato-moving-synth-36-left",  "moving-synth"],
+    ["75-86", "right", "moving-synth-75", 105, "vibrato-moving-synth-36-right", "moving-synth"],
+    ["87-96", "left",  "moving-synth-87", 117, "vibrato-moving-synth-36-left",  "moving-synth"],
+    ["87-96", "right", "moving-synth-87", 117, "vibrato-moving-synth-36-right", "moving-synth"],
+]
+
+[[instrument]]
+number = 75
+name = "Organ, steady"
+zones = [
+    ["36-62", "both", "steady-organ-36", 81,  "steady", "steady-organ"],
+    ["63-74", "both", "steady-organ-63", 93,  "steady", "steady-organ"],
+    ["75-86", "both", "steady-organ-75", 105, "steady", "steady-organ"],
+    ["87-96", "both", "steady-organ-87", 117, "steady", "steady-organ"],
+]
+
+[[instrument]]
+number = 76
+name = "Synth ensemble, bright and detuned"
+zones = [
+    ["36-50", "left",  "bright-synth-ensemble-36",       81,  "flat-3",  "bright-synth-ensemble"],
+    ["36-50", "right", "bright-synth-ensemble-36",       81,  "sharp-3", "bright-synth-ensemble"],
+    ["51-62", "left",  "bright-synth-ensemble-51",       93,  "flat-3",  "bright-synth-ensemble"],
+    ["51-62", "right", "bright-synth-ensemble-51",       93,  "sharp-3", "bright-synth-ensemble"],
+    ["63-74", "left",  "bright-synth-ensemble-63-left",  93,  "flat-3",  "bright-synth-ensemble"],
+    ["63-74", "right", "bright-synth-ensemble-63-right", 105, "sharp-3", "bright-synth-ensemble"],
+    ["75-86", "left",  "bright-synth-ensemble-63-right", 105, "flat-3",  "bright-synth-ensemble"],
+    ["75-86", "right", "bright-synth-ensemble-63-right", 105, "sharp-3", "bright-synth-ensemble"],
+    ["87-96", "left",  "bright-synth-ensemble-87",       117, "flat-3",  "bright-synth-ensemble"],
+    ["87-96", "right", "bright-synth-ensemble-87",       117, "sharp-3", "bright-synth-ensemble"],
+]
+
+[[instrument]]
+number = 77
+name = "Organ, two overlapping registers"
+zones = [
+    ["36-50", "left",  "paired-organ-36-left",  81,  "flat-3", "paired-organ"],
+    ["36-50", "right", "paired-organ-36-right", 81,  "steady", "paired-organ"],
+    ["51-62", "left",  "paired-organ-51-left",  81,  "flat-3", "paired-organ"],
+    ["51-62", "right", "paired-organ-36-left",  93,  "steady", "paired-organ"],
+    ["63-74", "left",  "paired-organ-63-left",  93,  "flat-3", "paired-organ"],
+    ["63-74", "right", "paired-organ-51-left",  93,  "steady", "paired-organ"],
+    ["75-86", "left",  "paired-organ-75-left",  105, "flat-3", "paired-organ"],
+    ["75-86", "right", "paired-organ-63-left",  105, "steady", "paired-organ"],
+    ["87-96", "left",  "paired-organ-87-left",  117, "flat-3", "paired-organ"],
+    ["87-96", "right", "paired-organ-75-left",  117, "steady", "paired-organ"],
+]
+
+[[instrument]]
+number = 78
+name = "Organ, rounded"
+zones = [
+    ["36-56", "left",  "round-organ-36", 81,  "flat-3", "round-organ"],
+    ["36-56", "right", "round-organ-36", 81,  "steady", "round-organ"],
+    ["57-80", "left",  "round-organ-57", 93,  "flat-3", "round-organ"],
+    ["57-80", "right", "round-organ-57", 93,  "steady", "round-organ"],
+    ["81-96", "left",  "round-organ-81", 117, "flat-3", "round-organ"],
+    ["81-96", "right", "round-organ-81", 117, "steady", "round-organ"],
+]
+
+[[instrument]]
+number = 79
+name = "Synth, bright and sustained"
+zones = [
+    ["36-50", "left",  "sharp-synth-36", 81,  "flat-6",  "sharp-synth"],
+    ["36-50", "right", "sharp-synth-36", 81,  "sharp-3", "sharp-synth"],
+    ["51-74", "left",  "sharp-synth-51", 93,  "flat-6",  "sharp-synth"],
+    ["51-74", "right", "sharp-synth-51", 93,  "sharp-3", "sharp-synth"],
+    ["75-86", "left",  "sharp-synth-75", 105, "flat-6",  "sharp-synth"],
+    ["75-86", "right", "sharp-synth-75", 105, "sharp-3", "sharp-synth"],
+    ["87-96", "left",  "sharp-synth-87", 117, "flat-6",  "sharp-synth"],
+    ["87-96", "right", "sharp-synth-87", 117, "sharp-3", "sharp-synth"],
+]
+
+[[instrument]]
+number = 80
+name = "Bass, warm and plucked"
+zones = [
+    ["36-71", "both", "warm-bass-36-a", 81,  "flat-9",  "warm-bass-36-a"],
+    ["36-71", "both", "warm-bass-36-b", 81,  "flat-9",  "warm-bass-36-b"],
+    ["72-96", "both", "warm-bass-72-a", 117, "flat-38", "warm-bass-72-a"],
+    ["72-96", "both", "warm-bass-72-b", 117, "flat-38", "warm-bass-36-b"],
+]
+
+[[instrument]]
+number = 81
+name = "Bass, short attack"
+zones = [
+    ["36-59", "both", "punch-bass-36", 81,  "flat-3", "punch-bass-36"],
+    ["60-83", "both", "punch-bass-60", 105, "steady", "punch-bass-60"],
+    ["84-96", "both", "punch-bass-84", 117, "steady", "punch-bass-60"],
+]
+
+[[instrument]]
+number = 82
+name = "Bass left, strings right"
+zones = [
+    ["36-47", "left",  "punch-bass-36",     81,  "flat-3",  "bass-strings-36-left"],
+    ["36-47", "right", "buzzing-string-36", 81,  "sharp-3", "bass-strings-36-right"],
+    ["48-59", "left",  "punch-bass-36",     81,  "flat-3",  "bass-strings-36-left"],
+    ["48-59", "right", "buzzing-string-36", 93,  "sharp-3", "bass-strings-36-right"],
+    ["60-83", "left",  "punch-bass-60",     105, "steady",  "bass-strings-60-left"],
+    ["60-83", "right", "buzzing-string-60", 93,  "sharp-3", "bass-strings-60-right"],
+    ["84-96", "left",  "punch-bass-84",     117, "steady",  "bass-strings-84-left"],
+    ["84-96", "right", "buzzing-string-84", 117, "sharp-3", "bass-strings-36-right"],
+]
+
+[[instrument]]
+number = 83
+name = "Bass, different curves left and right"
+zones = [
+    ["36-59", "left",  "uneven-bass-36", 81,  "flat-3", "uneven-bass-36-left"],
+    ["36-59", "right", "uneven-bass-36", 81,  "flat-3", "uneven-bass-36-right"],
+    ["60-83", "left",  "uneven-bass-60", 105, "steady", "uneven-bass-60-left"],
+    ["60-83", "right", "uneven-bass-60", 105, "steady", "uneven-bass-60-right"],
+    ["84-96", "left",  "uneven-bass-84", 117, "steady", "uneven-bass-60-left"],
+    ["84-96", "right", "uneven-bass-84", 117, "steady", "uneven-bass-60-right"],
+]
+
+[[instrument]]
+number = 84
+name = "Metallic electric piano"
+zones = [
+    ["36-62", "left",  "metal-e-piano-36", 81,  "flat-3",  "metal-e-piano"],
+    ["36-62", "right", "metal-e-piano-36", 81,  "sharp-3", "metal-e-piano"],
+    ["63-74", "left",  "metal-e-piano-63", 105, "flat-3",  "metal-e-piano"],
+    ["63-74", "right", "metal-e-piano-63", 105, "sharp-3", "metal-e-piano"],
+    ["75-96", "left",  "metal-e-piano-75", 117, "flat-3",  "metal-e-piano"],
+    ["75-96", "right", "metal-e-piano-75", 117, "sharp-3", "metal-e-piano"],
+]
+
+[[instrument]]
+number = 85
+name = "Bass below, piano above"
+zones = [
+    ["36-59", "both",  "bass-piano-36", 69,  "flat-9",  "bass-piano-36"],
+    ["60-65", "left",  "piano-60",      88,  "flat-3",  "piano-60"],
+    ["60-65", "right", "piano-60",      88,  "steady",  "piano-60"],
+    ["66-71", "left",  "piano-66",      93,  "flat-3",  "piano-66"],
+    ["66-71", "right", "piano-66",      93,  "steady",  "piano-66"],
+    ["72-77", "left",  "piano-72",      100, "flat-3",  "piano-72"],
+    ["72-77", "right", "piano-72",      100, "steady",  "piano-72"],
+    ["78-83", "left",  "piano-78",      105, "flat-3",  "piano-78"],
+    ["78-83", "right", "piano-78",      105, "steady",  "piano-78"],
+    ["84-89", "left",  "piano-84",      112, "steady",  "piano-84"],
+    ["84-89", "right", "piano-84",      112, "sharp-3", "piano-84"],
+    ["90-96", "left",  "piano-84",      112, "flat-3",  "piano-90"],
+    ["90-96", "right", "piano-84",      112, "steady",  "piano-90"],
+]
+
+[[instrument]]
+number = 86
+name = "Bass below, sustained synth above"
+zones = [
+    ["36-47", "both",  "bass-e-piano-36", 69,  "flat-3",  "bass-e-piano-36"],
+    ["48-59", "both",  "bass-e-piano-48", 93,  "steady",  "bass-e-piano-36"],
+    ["60-71", "left",  "sharp-synth-51",  93,  "flat-6",  "sharp-synth"],
+    ["60-71", "right", "sharp-synth-51",  93,  "sharp-3", "sharp-synth"],
+    ["72-83", "left",  "sharp-synth-75",  105, "flat-6",  "sharp-synth"],
+    ["72-83", "right", "sharp-synth-75",  105, "sharp-3", "sharp-synth"],
+    ["84-96", "left",  "sharp-synth-87",  117, "flat-6",  "sharp-synth"],
+    ["84-96", "right", "sharp-synth-87",  117, "sharp-3", "sharp-synth"],
+]
+
+[[instrument]]
+number = 87
+name = "Bass below, moving synth above"
+zones = [
+    ["36-47", "left",  "buzzing-string-36",          81,  "flat-6",                             "buzzing-string-36"],
+    ["36-47", "right", "buzzing-string-36",          81,  "sharp-3",                            "buzzing-string-36"],
+    ["48-59", "left",  "buzzing-string-60",          81,  "flat-6",                             "buzzing-string-36"],
+    ["48-59", "right", "buzzing-string-60",          81,  "sharp-3",                            "buzzing-string-36"],
+    ["60-71", "left",  "bass-moving-synth-60-left",  93,  "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["60-71", "right", "bass-moving-synth-60-right", 93,  "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+    ["72-83", "left",  "bass-moving-synth-72-left",  105, "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["72-83", "right", "bass-moving-synth-72-right", 105, "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+    ["84-96", "left",  "bass-moving-synth-84-left",  117, "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["84-96", "right", "bass-moving-synth-84-right", 117, "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+]
+
+[[instrument]]
+number = 88
+name = "Bass below, organ above"
+zones = [
+    ["36-59", "both",  "bass-piano-36",   69,  "flat-9",  "bass-piano-36"],
+    ["36-59", "both",  "bass-piano-36",   69,  "flat-9",  "bass-organ-36-b"],
+    ["60-71", "left",  "soft-organ-64-a", 93,  "flat-3",  "soft-organ-36-a"],
+    ["60-71", "right", "soft-organ-64-a", 93,  "sharp-3", "soft-organ-36-a"],
+    ["60-71", "left",  "soft-organ-64-b", 93,  "flat-3",  "soft-organ-36-b"],
+    ["60-71", "right", "soft-organ-64-b", 93,  "sharp-3", "soft-organ-36-b"],
+    ["72-83", "left",  "soft-organ-76-a", 117, "flat-3",  "soft-organ-36-a"],
+    ["72-83", "right", "soft-organ-76-a", 117, "sharp-3", "soft-organ-36-a"],
+    ["72-83", "left",  "soft-organ-76-b", 105, "flat-3",  "soft-organ-36-b"],
+    ["72-83", "right", "soft-organ-76-b", 105, "sharp-3", "soft-organ-36-b"],
+    ["84-96", "left",  "soft-organ-88-a", 117, "flat-3",  "soft-organ-36-a"],
+    ["84-96", "right", "soft-organ-88-a", 117, "sharp-3", "soft-organ-36-a"],
+    ["84-96", "left",  "soft-organ-88-b", 117, "flat-3",  "soft-organ-36-b"],
+    ["84-96", "right", "soft-organ-88-b", 117, "sharp-3", "soft-organ-36-b"],
+]
+
+[[instrument]]
+number = 89
+name = "Electric guitar, low keys as bass"
+zones = [
+    ["36-59", "both",  "guitar-low",  81,  "sharp-9", "bass-guitar-36"],
+    ["60-71", "left",  "guitar-mid",  89,  "sharp-3", "picked-guitar-58-left"],
+    ["60-71", "right", "guitar-mid",  89,  "sharp-6", "picked-guitar-58-right"],
+    ["72-83", "left",  "guitar-high", 97,  "sharp-3", "picked-guitar-72-left"],
+    ["72-83", "right", "guitar-high", 97,  "sharp-6", "picked-guitar-72-right"],
+    ["84-96", "left",  "guitar-top",  106, "sharp-3", "picked-guitar-72-left"],
+    ["84-96", "right", "guitar-top",  106, "sharp-6", "picked-guitar-84-right"],
+]
+
+[[instrument]]
+number = 90
+name = "Plucked synth that sustains"
+zones = [
+    ["36-50", "left",  "sustained-pluck-36", 81,  "steady", "sustained-pluck-36-left"],
+    ["36-50", "right", "sustained-pluck-36", 81,  "steady", "sustained-pluck-36-right"],
+    ["51-62", "left",  "sustained-pluck-51", 93,  "steady", "sustained-pluck-36-left"],
+    ["51-62", "right", "sustained-pluck-51", 93,  "steady", "sustained-pluck-36-right"],
+    ["63-74", "left",  "sustained-pluck-63", 105, "steady", "sustained-pluck-36-left"],
+    ["63-74", "right", "sustained-pluck-63", 105, "steady", "sustained-pluck-36-right"],
+    ["75-86", "left",  "sustained-pluck-75", 117, "steady", "sustained-pluck-36-left"],
+    ["75-86", "right", "sustained-pluck-75", 117, "steady", "sustained-pluck-36-right"],
+    ["87-96", "left",  "sustained-pluck-87", 129, "steady", "sustained-pluck-36-left"],
+    ["87-96", "right", "sustained-pluck-87", 129, "steady", "sustained-pluck-36-right"],
+]
+
+[[instrument]]
+number = 91
+name = "Synth sweep, delayed"
+zones = [
+    ["36-51", "left",  "bright-ensemble-36-b", 69,  "vibrato-sweep-synth-36-left",  "sweep-synth-36-left"],
+    ["36-51", "right", "bright-ensemble-36-b", 69,  "vibrato-sweep-synth-36-right", "sweep-synth-36-right"],
+    ["52-63", "left",  "bright-ensemble-48-b", 81,  "vibrato-sweep-synth-36-left",  "sweep-synth-36-left"],
+    ["52-63", "right", "bright-ensemble-48-b", 81,  "vibrato-sweep-synth-36-right", "sweep-synth-36-right"],
+    ["64-75", "left",  "bright-ensemble-60-b", 105, "vibrato-sweep-synth-36-left",  "sweep-synth-36-left"],
+    ["64-75", "right", "bright-ensemble-60-b", 105, "vibrato-sweep-synth-36-right", "sweep-synth-36-right"],
+    ["76-87", "left",  "bright-ensemble-71-b", 105, "vibrato-sweep-synth-36-left",  "sweep-synth-36-left"],
+    ["76-87", "right", "bright-ensemble-71-b", 105, "vibrato-sweep-synth-36-right", "sweep-synth-36-right"],
+    ["88-96", "left",  "bright-ensemble-84-b", 117, "vibrato-sweep-synth-36-left",  "sweep-synth-36-left"],
+    ["88-96", "right", "bright-ensemble-84-b", 117, "vibrato-sweep-synth-36-right", "sweep-synth-36-right"],
+]
+
+[[instrument]]
+number = 92
+name = "Struck keyboard with a pitch bend"
+zones = [
+    ["36-47", "left",  "bent-e-piano-36", 81,  "glide-bent-e-piano-36-left",  "bent-e-piano"],
+    ["36-47", "right", "bent-e-piano-36", 81,  "glide-bent-e-piano-36-right", "bent-e-piano"],
+    ["48-59", "left",  "bent-e-piano-48", 93,  "glide-bent-e-piano-36-left",  "bent-e-piano"],
+    ["48-59", "right", "bent-e-piano-48", 93,  "glide-bent-e-piano-36-right", "bent-e-piano"],
+    ["60-67", "left",  "bent-e-piano-60", 93,  "glide-bent-e-piano-36-left",  "bent-e-piano"],
+    ["60-67", "right", "bent-e-piano-60", 93,  "glide-bent-e-piano-36-right", "bent-e-piano"],
+    ["68-90", "left",  "bent-e-piano-68", 105, "glide-bent-e-piano-36-left",  "bent-e-piano"],
+    ["68-90", "right", "bent-e-piano-68", 105, "glide-bent-e-piano-36-right", "bent-e-piano"],
+    ["91-96", "left",  "bent-e-piano-91", 117, "glide-bent-e-piano-36-left",  "bent-e-piano"],
+    ["91-96", "right", "bent-e-piano-91", 117, "glide-bent-e-piano-36-right", "bent-e-piano"],
+]
+
+[[instrument]]
+number = 93
+name = "Struck synth, bright and detuned"
+zones = [
+    ["36-51", "left",  "struck-synth-36", 69,  "flat-9", "struck-synth"],
+    ["36-51", "right", "struck-synth-36", 69,  "steady", "struck-synth"],
+    ["52-63", "left",  "struck-synth-52", 81,  "flat-9", "struck-synth"],
+    ["52-63", "right", "struck-synth-52", 81,  "steady", "struck-synth"],
+    ["64-75", "left",  "struck-synth-64", 93,  "flat-9", "struck-synth"],
+    ["64-75", "right", "struck-synth-64", 93,  "steady", "struck-synth"],
+    ["76-86", "left",  "struck-synth-76", 105, "flat-9", "struck-synth"],
+    ["76-86", "right", "struck-synth-76", 105, "steady", "struck-synth"],
+    ["87-96", "left",  "struck-synth-87", 117, "flat-9", "struck-synth"],
+    ["87-96", "right", "struck-synth-87", 117, "steady", "struck-synth"],
+]
+
+[[instrument]]
+number = 94
+name = "Synth, wavering"
+zones = [
+    ["36-50", "both", "wavering-synth-36", 69,  "glide-wavering-synth", "wavering-synth"],
+    ["51-63", "both", "wavering-synth-51", 81,  "glide-wavering-synth", "wavering-synth"],
+    ["64-75", "both", "wavering-synth-64", 93,  "glide-wavering-synth", "wavering-synth"],
+    ["76-87", "both", "wavering-synth-76", 105, "glide-wavering-synth", "wavering-synth"],
+    ["88-96", "both", "wavering-synth-88", 117, "glide-wavering-synth", "wavering-synth"],
+]
+
+[[instrument]]
+number = 95
+name = "Effects, buzzes and noise"
+zones = [
+    ["36-59", "left",  "buzz-effects-36", 48, "vibrato-buzz-effects-36-left",  "buzz-effects-36"],
+    ["36-59", "right", "buzz-effects-36", 48, "vibrato-buzz-effects-36-right", "buzz-effects-36"],
+    ["60-83", "left",  "effects-36",      48, "vibrato-buzz-effects-60-left",  "buzz-effects-60"],
+    ["60-83", "right", "effects-36",      48, "vibrato-buzz-effects-60-right", "buzz-effects-60"],
+    ["84-96", "left",  "effects-92",      48, "vibrato-effects-36",            "buzz-effects-36"],
+    ["84-96", "right", "effects-92",      48, "vibrato-effects-92-right",      "buzz-effects-36"],
+]
+
+[[instrument]]
+number = 96
+name = "Synth, delayed pulses"
+zones = [
+    ["36-50", "left",  "bright-ensemble-36-b", 69,  "flat-3",  "delayed-pulse-36-left"],
+    ["36-50", "right", "bright-ensemble-36-b", 69,  "sharp-3", "delayed-pulse-36-right"],
+    ["51-62", "left",  "bright-ensemble-48-b", 81,  "flat-3",  "delayed-pulse-36-left"],
+    ["51-62", "right", "bright-ensemble-48-b", 81,  "sharp-3", "delayed-pulse-36-right"],
+    ["63-74", "left",  "bright-ensemble-60-b", 105, "flat-3",  "delayed-pulse-36-left"],
+    ["63-74", "right", "bright-ensemble-60-b", 105, "sharp-3", "delayed-pulse-36-right"],
+    ["75-86", "left",  "bright-ensemble-71-b", 105, "flat-3",  "delayed-pulse-36-left"],
+    ["75-86", "right", "bright-ensemble-71-b", 105, "sharp-3", "delayed-pulse-36-right"],
+    ["87-96", "left",  "bright-ensemble-84-b", 117, "flat-3",  "delayed-pulse-36-left"],
+    ["87-96", "right", "bright-ensemble-84-b", 117, "sharp-3", "delayed-pulse-36-right"],
+]
+
+[[instrument]]
+number = 97
+name = "Effects, sweeps"
+zones = [
+    ["36-59", "left",  "sweep-effects-36", 48, "vibrato-sweep-effects-36-left",  "sweep-effects-36"],
+    ["36-59", "right", "sweep-effects-36", 48, "vibrato-sweep-effects-36-right", "sweep-effects-36"],
+    ["60-83", "left",  "sweep-effects-36", 48, "vibrato-sweep-effects-60-left",  "sweep-effects-60"],
+    ["60-83", "right", "sweep-effects-36", 48, "vibrato-sweep-effects-60-right", "sweep-effects-60"],
+    ["84-96", "left",  "sweep-effects-36", 48, "vibrato-sweep-effects-84-left",  "sweep-effects-84"],
+    ["84-96", "right", "sweep-effects-36", 48, "vibrato-sweep-effects-84-right", "sweep-effects-84"],
+]
+
+[[instrument]]
+number = 98
+name = "Struck synth, one hit"
+zones = [
+    ["36-52", "both", "bright-ensemble-36-b", 69,  "glide-one-shot-synth", "one-shot-synth"],
+    ["53-64", "both", "bright-ensemble-48-b", 81,  "glide-one-shot-synth", "one-shot-synth"],
+    ["65-76", "both", "bright-ensemble-60-b", 105, "glide-one-shot-synth", "one-shot-synth"],
+    ["77-88", "both", "bright-ensemble-71-b", 105, "glide-one-shot-synth", "one-shot-synth"],
+    ["89-96", "both", "bright-ensemble-84-b", 117, "glide-one-shot-synth", "one-shot-synth"],
+]
+
+[[instrument]]
+number = 99
+name = "Struck synth, dying away"
+zones = [
+    ["36-50", "both", "harmonic-strike-36", 81,  "vibrato-harmonic-strike", "harmonic-strike"],
+    ["51-74", "both", "harmonic-strike-51", 93,  "vibrato-harmonic-strike", "harmonic-strike"],
+    ["75-86", "both", "harmonic-strike-75", 105, "vibrato-harmonic-strike", "harmonic-strike"],
+    ["87-96", "both", "harmonic-strike-87", 117, "vibrato-harmonic-strike", "harmonic-strike"],
+]
+
+[[instrument]]
+number = 100
+name = "String ensemble"
+zones = [
+    ["36-64", "both", "strings-low",  81, "steady", "strings-36"],
+    ["65-76", "both", "strings-mid",  91, "steady", "strings-36"],
+    ["77-96", "both", "strings-high", 99, "steady", "strings-77"],
+]
+
+[[instrument]]
+number = 101
+name = "Synth sweep, left against right"
+zones = [
+    ["36-51", "left",  "stereo-sweep-36", 81,  "vibrato-stereo-sweep-36-left",  "stereo-sweep-36-left"],
+    ["36-51", "right", "stereo-sweep-36", 81,  "vibrato-stereo-sweep-36-right", "stereo-sweep-36-right"],
+    ["52-63", "left",  "stereo-sweep-52", 93,  "vibrato-stereo-sweep-36-left",  "stereo-sweep-36-left"],
+    ["52-63", "right", "stereo-sweep-52", 93,  "vibrato-stereo-sweep-36-right", "stereo-sweep-36-right"],
+    ["64-75", "left",  "stereo-sweep-64", 93,  "vibrato-stereo-sweep-36-left",  "stereo-sweep-36-left"],
+    ["64-75", "right", "stereo-sweep-64", 93,  "vibrato-stereo-sweep-36-right", "stereo-sweep-36-right"],
+    ["76-87", "left",  "stereo-sweep-76", 105, "vibrato-stereo-sweep-36-left",  "stereo-sweep-36-left"],
+    ["76-87", "right", "stereo-sweep-76", 105, "vibrato-stereo-sweep-36-right", "stereo-sweep-36-right"],
+    ["88-96", "left",  "octave-organ-79", 117, "vibrato-stereo-sweep-36-left",  "stereo-sweep-36-left"],
+    ["88-96", "right", "octave-organ-79", 117, "vibrato-stereo-sweep-36-right", "stereo-sweep-36-right"],
+]
+
+[[instrument]]
+number = 102
+name = "Synth ensemble, delayed"
+zones = [
+    ["36-51", "left",  "ensemble-synth-36-b-right", 69,  "glide-late-ensemble-36-left",    "late-ensemble-36-left"],
+    ["36-51", "right", "ensemble-synth-36-b-right", 69,  "vibrato-late-ensemble-36-right", "late-ensemble-36-right"],
+    ["52-63", "left",  "ensemble-synth-51-b-right", 93,  "glide-late-ensemble-36-left",    "late-ensemble-36-left"],
+    ["52-63", "right", "ensemble-synth-51-b-right", 93,  "vibrato-late-ensemble-52-right", "late-ensemble-36-right"],
+    ["64-75", "left",  "ensemble-synth-63-b-right", 105, "glide-late-ensemble-36-left",    "late-ensemble-36-left"],
+    ["64-75", "right", "ensemble-synth-63-b-right", 105, "vibrato-late-ensemble-36-right", "late-ensemble-36-right"],
+    ["76-87", "left",  "ensemble-synth-75-b-right", 105, "glide-late-ensemble-76-left",    "late-ensemble-36-left"],
+    ["76-87", "right", "ensemble-synth-75-b-right", 105, "vibrato-late-ensemble-36-right", "late-ensemble-76-right"],
+    ["88-96", "left",  "ensemble-synth-87-b-right", 117, "glide-late-ensemble-76-left",    "late-ensemble-36-left"],
+    ["88-96", "right", "ensemble-synth-87-b-right", 117, "vibrato-late-ensemble-36-right", "late-ensemble-36-right"],
+]
+
+[[instrument]]
+number = 103
+name = "Synth, moving in stages left and right"
+zones = [
+    ["36-50", "left",  "stereo-synth-36-left",       69,  "glide-bent-bass-75",                 "stereo-synth-36-left"],
+    ["36-50", "right", "stereo-synth-36-right",      81,  "glide-bent-bass-36",                 "bass-moving-synth-60-right"],
+    ["51-62", "left",  "stereo-synth-51-left",       81,  "glide-bent-bass-75",                 "stereo-synth-51-left"],
+    ["51-62", "right", "stereo-synth-51-right",      81,  "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+    ["63-74", "left",  "bass-moving-synth-60-left",  93,  "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["63-74", "right", "bass-moving-synth-60-right", 93,  "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+    ["75-86", "left",  "bass-moving-synth-72-left",  105, "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["75-86", "right", "bass-moving-synth-72-right", 105, "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+    ["87-96", "left",  "bass-moving-synth-84-left",  117, "glide-bent-bass-75",                 "bass-moving-synth-60-left"],
+    ["87-96", "right", "bass-moving-synth-84-right", 117, "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-right"],
+]
+
+[[instrument]]
+number = 104
+name = "Synth, left and right bending apart"
+zones = [
+    ["36-50", "left",  "stereo-synth-36-left",      69,  "vibrato-crossing-synth-36-left",     "stereo-synth-36-left"],
+    ["36-50", "right", "stereo-synth-36-left",      69,  "glide-crossing-synth-36-right",      "stereo-synth-36-left"],
+    ["51-62", "left",  "stereo-synth-51-left",      81,  "vibrato-crossing-synth-36-left",     "stereo-synth-51-left"],
+    ["51-62", "right", "stereo-synth-51-left",      81,  "glide-crossing-synth-36-right",      "stereo-synth-51-left"],
+    ["63-74", "left",  "bass-moving-synth-60-left", 93,  "vibrato-crossing-synth-36-left",     "bass-moving-synth-60-left"],
+    ["63-74", "right", "bass-moving-synth-60-left", 93,  "glide-crossing-synth-36-right",      "bass-moving-synth-60-left"],
+    ["75-86", "left",  "bass-moving-synth-72-left", 105, "vibrato-bass-moving-synth-60-right", "bass-moving-synth-60-left"],
+    ["75-86", "right", "bass-moving-synth-72-left", 105, "glide-crossing-synth-36-right",      "bass-moving-synth-60-left"],
+    ["87-96", "left",  "bass-moving-synth-84-left", 117, "vibrato-crossing-synth-87-left",     "bass-moving-synth-60-left"],
+    ["87-96", "right", "bass-moving-synth-84-left", 117, "glide-crossing-synth-36-right",      "bass-moving-synth-60-left"],
+]
+
+[[instrument]]
+number = 105
+name = "Synth, four voices that cross"
+zones = [
+    ["36-50", "left",  "four-voice-synth-36-a-left", 81,  "glide-bent-bass-63",                 "four-voice-synth-36-a-left"],
+    ["36-50", "right", "stereo-synth-36-left",       69,  "vibrato-crossing-synth-36-left",     "four-voice-synth-36-a-right"],
+    ["36-50", "left",  "stereo-synth-36-left",       69,  "vibrato-crossing-synth-36-left",     "four-voice-synth-36-a-right"],
+    ["36-50", "right", "four-voice-synth-36-a-left", 81,  "glide-crossing-synth-36-right",      "bass-moving-synth-60-left"],
+    ["51-62", "left",  "four-voice-synth-51-a-left", 93,  "glide-bent-bass-63",                 "four-voice-synth-36-a-left"],
+    ["51-62", "right", "stereo-synth-51-left",       81,  "vibrato-crossing-synth-36-left",     "four-voice-synth-51-a-right"],
+    ["51-62", "left",  "stereo-synth-51-left",       81,  "vibrato-crossing-synth-36-left",     "four-voice-synth-51-a-right"],
+    ["51-62", "right", "four-voice-synth-51-a-left", 93,  "glide-crossing-synth-36-right",      "bass-moving-synth-60-left"],
+    ["63-74", "left",  "four-voice-synth-63-a-left", 105, "glide-bent-bass-63",                 "four-voice-synth-36-a-left"],
+    ["63-74", "right", "bass-moving-synth-60-left",  93,  "vibrato-crossing-synth-36-left",     "four-voice-synth-36-a-right"],
+    ["63-74", "left",  "bass-moving-synth-60-left",  93,  "vibrato-crossing-synth-36-left",     "four-voice-synth-36-a-right"],
+    ["63-74", "right", "four-voice-synth-63-a-left", 105, "glide-crossing-synth-36-right",      "stereo-synth-36-left"],
+    ["75-86", "left",  "four-voice-synth-75-a-left", 105, "glide-four-voice-synth-75-a-left",   "four-voice-synth-36-a-left"],
+    ["75-86", "right", "bass-moving-synth-72-left",  105, "vibrato-bass-moving-synth-60-right", "four-voice-synth-36-a-right"],
+    ["75-86", "left",  "bass-moving-synth-72-left",  105, "vibrato-bass-moving-synth-60-right", "four-voice-synth-36-a-right"],
+    ["75-86", "right", "four-voice-synth-75-a-left", 105, "glide-crossing-synth-36-right",      "stereo-synth-36-left"],
+    ["87-96", "left",  "four-voice-synth-87-a-left", 117, "glide-four-voice-synth-75-a-left",   "four-voice-synth-87-a-left"],
+    ["87-96", "right", "bass-moving-synth-84-left",  117, "vibrato-crossing-synth-87-left",     "four-voice-synth-87-a-right"],
+    ["87-96", "left",  "bass-moving-synth-84-left",  117, "vibrato-crossing-synth-87-left",     "four-voice-synth-51-a-right"],
+    ["87-96", "right", "four-voice-synth-87-a-left", 117, "glide-crossing-synth-36-right",      "stereo-synth-51-left"],
+]
+
+[[instrument]]
+number = 106
+name = "Reed left, moving synth right"
+zones = [
+    ["36-50", "left",  "reed-vibrato-36", 81,  "vibrato-reed-vibrato", "reed-moving-synth-36-left"],
+    ["36-50", "right", "rising-synth-36", 81,  "steady",               "rising-synth-36"],
+    ["51-62", "left",  "reed-vibrato-48", 93,  "vibrato-reed-vibrato", "reed-moving-synth-51-left"],
+    ["51-62", "right", "rising-synth-51", 81,  "steady",               "rising-synth-51"],
+    ["63-74", "left",  "reed-vibrato-48", 93,  "vibrato-reed-vibrato", "reed-moving-synth-36-left"],
+    ["63-74", "right", "rising-synth-63", 93,  "steady",               "rising-synth-63"],
+    ["75-86", "left",  "reed-vibrato-72", 105, "vibrato-reed-vibrato", "reed-moving-synth-75-left"],
+    ["75-86", "right", "rising-synth-75", 105, "steady",               "rising-synth-63"],
+    ["87-96", "left",  "reed-vibrato-84", 117, "vibrato-reed-vibrato", "reed-moving-synth-75-left"],
+    ["87-96", "right", "rising-synth-87", 117, "steady",               "rising-synth-63"],
+]
+
+[[instrument]]
+number = 107
+name = "Reed pair, delayed"
+zones = [
+    ["36-47", "left",  "reed-36",         81,  "flat-3",               "late-reed-36-left"],
+    ["36-47", "right", "reed-vibrato-36", 81,  "vibrato-reed-vibrato", "late-reed-36-right"],
+    ["48-71", "left",  "reed-48",         93,  "flat-3",               "late-reed-36-left"],
+    ["48-71", "right", "reed-vibrato-48", 93,  "vibrato-reed-vibrato", "late-reed-48-right"],
+    ["72-83", "left",  "reed-72-left",    105, "flat-3",               "late-reed-72-left"],
+    ["72-83", "right", "reed-vibrato-72", 105, "vibrato-reed-vibrato", "late-reed-36-right"],
+    ["84-96", "left",  "reed-84-left",    117, "flat-3",               "late-reed-36-left"],
+    ["84-96", "right", "reed-vibrato-84", 117, "vibrato-reed-vibrato", "late-reed-36-right"],
+]
+
+[[instrument]]
+number = 108
+name = "Moving synth left, string ensemble right"
+zones = [
+    ["36-52", "left",  "stereo-sweep-36", 81,  "vibrato-quick-lead", "moving-strings-36-left"],
+    ["36-52", "right", "strings-low",     81,  "steady",             "piano-strings-36-right"],
+    ["53-64", "left",  "stereo-sweep-52", 93,  "vibrato-quick-lead", "moving-strings-36-left"],
+    ["53-64", "right", "strings-low",     81,  "steady",             "piano-strings-36-right"],
+    ["65-76", "left",  "stereo-sweep-64", 93,  "vibrato-quick-lead", "moving-strings-36-left"],
+    ["65-76", "right", "strings-mid",     91,  "steady",             "piano-strings-65-right"],
+    ["77-88", "left",  "stereo-sweep-76", 105, "vibrato-quick-lead", "moving-strings-36-left"],
+    ["77-88", "right", "strings-high",    99,  "steady",             "piano-strings-77-right"],
+    ["89-96", "left",  "octave-organ-79", 117, "vibrato-quick-lead", "moving-strings-36-left"],
+    ["89-96", "right", "strings-high",    99,  "steady",             "piano-strings-77-right"],
+]
+
+[[instrument]]
+number = 109
+name = "Struck body with a string ensemble"
+zones = [
+    ["36-59", "left",  "round-mallet-36",     81,  "flat-12",                           "mallet-strings-36-a-left"],
+    ["36-59", "right", "round-mallet-36",     81,  "flat-6",                            "mallet-strings-36-a-right"],
+    ["36-59", "left",  "mallet-strings-36-b", 81,  "vibrato-mallet-strings-36-b-left",  "mallet-strings-36-b-left"],
+    ["36-59", "right", "mallet-strings-36-b", 81,  "vibrato-mallet-strings-36-b-right", "mallet-strings-36-b-right"],
+    ["60-76", "left",  "effects-76",          93,  "flat-9",                            "mallet-strings-60-a-left"],
+    ["60-76", "right", "effects-76",          93,  "flat-3",                            "effects-36"],
+    ["60-76", "left",  "mallet-strings-36-b", 81,  "vibrato-mallet-strings-60-b-left",  "mallet-strings-60-b-left"],
+    ["60-76", "right", "mallet-strings-36-b", 81,  "vibrato-mallet-strings-60-b-right", "mallet-strings-36-b-right"],
+    ["77-88", "left",  "round-mallet-77",     105, "steady",                            "mallet-strings-77-a-left"],
+    ["77-88", "right", "round-mallet-77",     105, "sharp-6",                           "effects-76"],
+    ["77-88", "left",  "mallet-strings-77-b", 117, "vibrato-mallet-strings-77-b-left",  "mallet-strings-36-b-left"],
+    ["77-88", "right", "mallet-strings-77-b", 117, "vibrato-mallet-strings-77-b-right", "mallet-strings-77-b-right"],
+    ["89-96", "left",  "mallet-strings-89-a", 117, "steady",                            "mallet-strings-89-a-left"],
+    ["89-96", "right", "mallet-strings-89-a", 117, "sharp-6",                           "effects-90"],
+    ["89-96", "left",  "mallet-strings-77-b", 117, "vibrato-mallet-strings-77-b-left",  "mallet-strings-36-b-left"],
+    ["89-96", "right", "mallet-strings-77-b", 117, "vibrato-mallet-strings-77-b-right", "mallet-strings-36-b-right"],
+]

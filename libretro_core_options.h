@@ -1,6 +1,7 @@
 #ifndef LIBRETRO_CORE_OPTIONS_H__
 #define LIBRETRO_CORE_OPTIONS_H__
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -38,12 +39,28 @@ struct retro_core_option_v2_category option_cats_us[] = {
       "Speed-up options for slower hardware."
    },
    {
+      "system",
+      "System",
+      "Which BIOS files to use."
+   },
+   {
       "debug",
       "Debugging",
       "Logging for testing homebrew."
    },
    { NULL, NULL, NULL },
 };
+
+/* The two BIOS options say which file is in use once content is loaded */
+#define BIOS_INFO "Automatic uses the original loopy_bios.bin when it is found, and the built-in BIOS otherwise. Takes effect when content is loaded."
+#define SOUND_BIOS_INFO "Automatic uses the original loopy_soundbios.bin when it is found, and the built-in sound BIOS otherwise. Takes effect when content is loaded."
+static char firmware_info[2][320] = { BIOS_INFO, SOUND_BIOS_INFO };
+
+static inline void libretro_describe_firmware(const char *bios, const char *sound_bios)
+{
+   snprintf(firmware_info[0], sizeof(firmware_info[0]), "Now using: %s. %s", bios, BIOS_INFO);
+   snprintf(firmware_info[1], sizeof(firmware_info[1]), "Now using: %s. %s", sound_bios, SOUND_BIOS_INFO);
+}
 
 struct retro_core_option_v2_definition option_defs_us[] = {
    /* Video */
@@ -186,6 +203,51 @@ struct retro_core_option_v2_definition option_defs_us[] = {
          { NULL, NULL },
       },
       "disabled"
+   },
+
+   /* System */
+   {
+      "loopy_bios",
+      "System > BIOS",
+      "BIOS",
+      firmware_info[0],
+      NULL,
+      "system",
+      {
+         { "auto",    "Automatic" },
+         { "builtin", "Built-in" },
+         { NULL, NULL },
+      },
+      "auto"
+   },
+   {
+      "loopy_soundbios",
+      "System > Sound BIOS",
+      "Sound BIOS",
+      firmware_info[1],
+      NULL,
+      "system",
+      {
+         { "auto",    "Automatic" },
+         { "builtin", "Built-in" },
+         { NULL, NULL },
+      },
+      "auto"
+   },
+
+   {
+      "loopy_bios_status",
+      "System > Show BIOS Status",
+      "Show BIOS Status",
+      "Show which BIOS files are in use when a game starts.",
+      NULL,
+      "system",
+      {
+         { "enabled",  NULL },
+         { "disabled", NULL },
+         { NULL, NULL },
+      },
+      "enabled"
    },
 
    /* Debugging */

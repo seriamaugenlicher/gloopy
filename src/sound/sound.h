@@ -81,4 +81,7 @@ void wav_stop();
 void save_state(SaveState::Snapshot& ss);
 void load_state(SaveState::Snapshot& ss);
 
+// Call after loading a state made with a different sound ROM
+void reload_instruments();
+
 }  // namespace Sound

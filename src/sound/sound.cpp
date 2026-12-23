@@ -418,6 +418,14 @@ void save_state(SaveState::Snapshot& ss)
 	}
 }
 
+void reload_instruments()
+{
+	if (sound_engine)
+	{
+		sound_engine->reload_instruments();
+	}
+}
+
 void load_state(SaveState::Snapshot& ss)
 {
 	ss.expect_section(SaveState::fourcc("SND "));

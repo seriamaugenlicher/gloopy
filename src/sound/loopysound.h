@@ -159,6 +159,7 @@ public:
 	void process_midi_now(char midi_byte);
 	void save_state(SaveState::Snapshot& ss);
 	void load_state(SaveState::Snapshot& ss);
+	void reload_instruments();
 private:
 	int read_rom_8(int offset);
 	int read_rom_16(int offset);
@@ -170,6 +171,7 @@ private:
 	void note_on(int channel, int note);
 	void note_off(int channel, int note);
 	void prog_chg(int channel, int prog);
+	void load_instrument(UPD937_ChannelState* ch);
 	void pitch_bend(int channel, int bend_byte);
 	void control_chg_sustain(int channel, bool sustain);
 	int midi_prog_to_bank(int prog, int bank_select);
@@ -255,6 +257,7 @@ public:
 	void set_mix_level(float level);
 	void save_state(SaveState::Snapshot& ss);
 	void load_state(SaveState::Snapshot& ss);
+	void reload_instruments();
 private:
 	bool enqueue_midi_byte(char midi_byte, int timestamp);
 	void handle_midi_event();

@@ -35,6 +35,11 @@ static void map_pagetable(std::vector<uint8_t*>& table, uint8_t* data, uint32_t 
 	}
 }
 
+void set_bios(const std::vector<uint8_t>& bios_rom)
+{
+	memcpy(state->bios, bios_rom.data(), BIOS_SIZE);
+}
+
 void initialize(std::vector<uint8_t>& bios_rom)
 {
 	if (!state_storage)
@@ -44,7 +49,7 @@ void initialize(std::vector<uint8_t>& bios_rom)
 	state = state_storage.get();
 	memset(state->ram, 0, RAM_SIZE);
 
-	memcpy(state->bios, bios_rom.data(), BIOS_SIZE);
+	set_bios(bios_rom);
 
 	state->sh2_pagetable.resize(SH2_PAGETABLE_SIZE);
 	std::fill(state->sh2_pagetable.begin(), state->sh2_pagetable.end(), nullptr);

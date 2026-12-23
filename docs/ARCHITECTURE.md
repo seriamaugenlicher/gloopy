@@ -45,6 +45,20 @@ To build every platform at once into `dist/`, put your toolchain paths in
 
 `.github/workflows/build.yml` builds all seven targets on CI, macOS included.
 
+### Releases and the libretro buildbot
+
+The libretro buildbot builds `main` every night from libretro's mirror of this repository, using
+`.gitlab-ci.yml` and `Makefile.libretro`; RetroArch's Core Downloader serves those builds. Tags
+and GitHub releases don't affect it, so `main` is what users of the Core Downloader get and
+should always build and run.
+
+A tagged release (`vX.Y.Z`) makes CI attach zips for every platform to a draft GitHub release.
+The version lives in three places that change together: `CORE_VERSION` in `libretro.cpp`,
+`display_version` in `gloopy_libretro.info`, and the status line in the README. The Core
+Downloader shows the copy of the `.info` kept in
+[libretro-super](https://github.com/libretro/libretro-super/tree/master/dist/info), so a version
+bump or any other `.info` change also needs a pull request there.
+
 ## Layout
 
 - `libretro.cpp`, `libretro_core_options.h`: the libretro frontend layer: options, input,
@@ -78,14 +92,16 @@ frontend's directories allow:
 
 ### BIOS lookup
 
-The core checks, in order, taking the first file of the right size:
+The core checks, in order, taking the first file whose CRC-32 is the original's:
 
 1. `<system>/loopy_bios.bin`
 2. `<system>/loopy/loopy_bios.bin`
 3. `<rom folder>/loopy_bios.bin`
 4. `<rom folder>/loopy/loopy_bios.bin`
 
-and the same for `loopy_soundbios.bin`.
+and the same for `loopy_soundbios.bin`. If there is no such file, the core uses the compiled
+version of its built-in replacement, `bios/gloopy_bios.bin` or `soundbank/gloopy_soundbank.bin`.
+The source of both is in the same folders, each with a README on how to build it.
 
 ### Input devices
 
