@@ -9,6 +9,8 @@ These follow the 2024 No-Intro release (the big-endian Casio Loopy set). They ar
 the preferred files: one `.bin` per game, in the console's own byte order. Gloopy is tested with
 exactly these. File names don't matter.
 
+Almost all Loopy homebrew and fan translations are big-endian.
+
 | Game | Size | CRC32 | MD5 |
 | --- | --- | --- | --- |
 | Anime Land | 2,097,152 bytes | `3FD9713B` | `c6779a2f73e376cfb145da1a11d950b9` |
