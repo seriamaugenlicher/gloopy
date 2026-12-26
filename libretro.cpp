@@ -26,6 +26,7 @@ this fork makes, and NOTICES.md for attribution.
 #include <exception>
 #include <fstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <common/bswp.h>
@@ -54,7 +55,7 @@ this fork makes, and NOTICES.md for attribution.
 #endif
 
 #define CORE_NAME "Gloopy"
-#define CORE_VERSION "1.4.0" GIT_VERSION
+#define CORE_VERSION "1.4.1" GIT_VERSION
 
 static constexpr int AUDIO_FRAMES_PER_VIDEO_FRAME = Sound::SAMPLES_PER_FRAME;
 
@@ -867,7 +868,7 @@ static void session_log_open(const struct retro_game_info* game)
 		Log::warn("[libretro] could not open debug log %s", path.c_str());
 		return;
 	}
-	const uint8_t* rom = (const uint8_t*)game->data;
+	const uint8_t* rom = config.cart.rom.data();
 	uint32_t checksum = ((uint32_t)rom[8] << 24) | ((uint32_t)rom[9] << 16) | ((uint32_t)rom[10] << 8) | rom[11];
 	fprintf(session_log, "gloopy %s debug log - %s, %u bytes, header checksum %08X, %.4f Hz\n", CORE_VERSION,
 			content_stem().c_str(), (unsigned)game->size, checksum, Timing::frame_rate());
@@ -1243,6 +1244,33 @@ static void load_bios_files()
 	show_firmware_in_use(bios, sound_bios);
 }
 
+//Loopy dumps circulate in two byte orders: the console's own (big-endian) and one
+//with every pair of bytes swapped. The first four bytes of the cartridge header are
+//the same on every game, so they tell the two apart. A dump with no header (Magical
+//Shop) is judged by its code: RTS and NOP are common in one order and rare in the
+//other. Anything unclear is left as it is.
+static bool rom_is_byte_swapped(const std::vector<uint8_t>& rom)
+{
+	static const uint8_t HEADER[4] = {0x0E, 0x00, 0x00, 0x80};
+	static const uint8_t HEADER_SWAPPED[4] = {0x00, 0x0E, 0x80, 0x00};
+	if (!memcmp(rom.data(), HEADER, 4))
+	{
+		return false;
+	}
+	if (!memcmp(rom.data(), HEADER_SWAPPED, 4))
+	{
+		return true;
+	}
+
+	size_t normal = 0, swapped = 0;
+	for (size_t i = 0; i + 1 < rom.size(); i += 2)
+	{
+		normal += rom[i] == 0x00 && (rom[i + 1] == 0x09 || rom[i + 1] == 0x0B);
+		swapped += rom[i + 1] == 0x00 && (rom[i] == 0x09 || rom[i] == 0x0B);
+	}
+	return swapped >= 64 && swapped > normal * 4;
+}
+
 static bool load_game(const struct retro_game_info* game)
 {
 	if (!game || !game->data || game->size < 0x18)
@@ -1267,6 +1295,14 @@ static bool load_game(const struct retro_game_info* game)
 
 	const uint8_t* rom = (const uint8_t*)game->data;
 	config.cart.rom.assign(rom, rom + game->size);
+	if (rom_is_byte_swapped(config.cart.rom))
+	{
+		Log::info("[libretro] byte-swapped ROM; swapping it back");
+		for (size_t i = 0; i + 1 < config.cart.rom.size(); i += 2)
+		{
+			std::swap(config.cart.rom[i], config.cart.rom[i + 1]);
+		}
+	}
 
 	//The expansion module locates Wanwan's PCM samples relative to the ROM path.
 	//Nothing else reads this. The expansion chip is offered to every cart but only

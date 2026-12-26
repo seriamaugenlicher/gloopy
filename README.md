@@ -4,7 +4,7 @@
 frontends. It is a fork of [LoopyMSE](https://github.com/LoopyMSE/LoopyMSE) by PSI, kasami and
 partlyhuman, whose emulator and reverse engineering it is built on (see [`NOTICES.md`](NOTICES.md)).
 
-**Status:** version 1.4.0 runs the full commercial library. It is provided as-is, and
+**Status:** version 1.4.1 runs the full commercial library. It is provided as-is, and
 without warranty. It is GPL v3, so you are free to fork, rebuild and redistribute it.
 
 ## Features
@@ -26,7 +26,8 @@ without warranty. It is GPL v3, so you are free to fork, rebuild and redistribut
    folder and `gloopy_libretro.info` in its `info` folder. On Android, use RetroArch's
    **Load Core → Install or Restore a Core** instead.
 3. Optional: add the original BIOS files (below).
-4. Load a Loopy ROM (`.bin`) with the Gloopy core.
+4. Load a Loopy ROM (`.bin`) with the Gloopy core. [`ROMS.md`](ROMS.md) lists
+   the checksums of good dumps.
 
 ## BIOS
 

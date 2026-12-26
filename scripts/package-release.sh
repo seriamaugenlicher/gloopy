@@ -67,7 +67,7 @@ while IFS='|' read -r key src canon; do
 	fi
 	stage="$(mktemp -d)"
 	cp "$DIST/$src" "$stage/$canon"
-	cp gloopy_libretro.info README.md LICENSE NOTICES.md "$stage/"
+	cp gloopy_libretro.info README.md ROMS.md LICENSE NOTICES.md "$stage/"
 	# The Windows core is statically linked with the mingw-w64 runtime, whose notices go with it
 	case "$key" in windows-*) cp licenses/mingw-w64.txt "$stage/LICENSE-mingw-w64.txt" ;; esac
 	pack "$stage" "gloopy_libretro-$key.zip"
